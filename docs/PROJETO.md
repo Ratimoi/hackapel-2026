@@ -192,17 +192,17 @@ Tudo é TypeScript (`strict`); sem `.js`/`.jsx`, exceto configs. Por domínio: `
 
 "Coberto" = há implementação e teste. **Nenhum requisito está concluído** até o critério ser executado no banco remoto e na interface.
 
-| Req   | Situação    | Lacuna                                                                                    |
-| ----- | ----------- | ----------------------------------------------------------------------------------------- |
-| RF-01 | Coberto     | —                                                                                         |
-| RF-02 | Coberto     | — (migration `lacunas_p0`: checa bloqueio e dá mensagens claras)                          |
-| RF-03 | **Parcial** | Banco pronto (`necessidades_ativas`: urgência, distância); falta a tela consumir (Felipe) |
-| RF-04 | Coberto     | `reservar` usa `for update`, mas o teste de concorrência é sequencial                     |
-| RF-05 | Coberto     | —                                                                                         |
-| RF-06 | Coberto     | Teste de necessidade expirada incluído                                                    |
-| RF-07 | Coberto     | —                                                                                         |
-| RF-08 | Coberto     | —                                                                                         |
-| RF-09 | **Parcial** | Banco pronto (`fonte`, `verificado_em`, `definir_origem`); falta a interface exibir       |
+| Req   | Situação    | Lacuna                                                                                                        |
+| ----- | ----------- | ------------------------------------------------------------------------------------------------------------- |
+| RF-01 | Coberto     | —                                                                                                             |
+| RF-02 | Coberto     | — (migration `lacunas_p0`: checa bloqueio e dá mensagens claras)                                              |
+| RF-03 | Coberto     | `/locais` consome `necessidades_ativas` (urgência, depois distância) e tem o botão "Ordenar por perto de mim" |
+| RF-04 | Coberto     | `reservar` usa `for update`, mas o teste de concorrência é sequencial                                         |
+| RF-05 | Coberto     | —                                                                                                             |
+| RF-06 | Coberto     | Teste de necessidade expirada incluído                                                                        |
+| RF-07 | Coberto     | —                                                                                                             |
+| RF-08 | Coberto     | —                                                                                                             |
+| RF-09 | **Parcial** | Banco pronto (`fonte`, `verificado_em`, `definir_origem`); falta a interface exibir                           |
 
 ### Fases
 
