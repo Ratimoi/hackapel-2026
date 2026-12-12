@@ -1,8 +1,0 @@
-name: Funcionalidade
-description: Sugerir uma melhoria
-labels: [enhancement]
-body:
-  - type: textarea
-    id: what
-    attributes: { label: Qual a proposta e o problema que resolve? }
-    validations: { required: true }

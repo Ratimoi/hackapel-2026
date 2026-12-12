@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Organização dos agentes
 
-Donos por área e regras de trabalho em equipe: [docs/GOVERNANCA.md](docs/GOVERNANCA.md). Antes de mexer numa área que não é sua, avise o dono. Plano e requisitos: `docs/PLANO_IMPLEMENTACAO.md` e `docs/REQUIREMENTS.md`.
+Donos por área e fluxo: [README.md](README.md). Antes de mexer numa área que não é sua, avise o dono. Conceito, requisitos e plano: `docs/PROJETO.md`.
 
 ## Comandos
 
@@ -27,7 +27,7 @@ Next.js (App Router, `src/app`) + TypeScript + Tailwind v4 + Vitest + Prettier. 
 - Checks obrigatórios (nomes exatos): `ci`, `CodeQL`, `pr-title`, `Vercel`. Não há aprovação obrigatória (admin tem bypass via PR). A branch precisa estar atualizada com a `main` para mergear.
 - O título do PR segue Conventional Commits (`feat:`, `fix:`, `chore:`...), pois vira a mensagem do squash.
 - Release (CD): tag `vX.Y.Z` dispara `release.yml`; o job de release espera aprovação do environment `production`. Tags `v*` são imutáveis, então corrija com uma nova versão.
-- Regras detalhadas: `docs/GOVERNANCA.md`.
+- Regras detalhadas: `README.md` (seção Fluxo).
 
 ## Autenticação (Supabase)
 

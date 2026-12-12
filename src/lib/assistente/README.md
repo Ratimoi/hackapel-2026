@@ -48,4 +48,4 @@ Chave gratuita em https://aistudio.google.com/apikey. Na Vercel, cadastrar a mes
 
 - `buscarNecessidadesAtivas()` lê `necessidades` do Supabase com a sessão do visitante (nunca a `service_role`). O filtro `categoria <> medicamento` é explícito: se quem pergunta for da Defesa Civil, a RLS devolveria medicamentos, e eles não podem ir ao Gemini.
 - O limite por visitante fica em memória: na Vercel cada instância tem o seu, então é uma proteção aproximada.
-- Q3 do `REQUIREMENTS.md`: confirmar se API de IA externa conta como software livre. A troca de provedor fica restrita a `gemini.ts`.
+- Q3 do `docs/PROJETO.md`: confirmar se API de IA externa conta como software livre. A troca de provedor fica restrita a `gemini.ts`.
