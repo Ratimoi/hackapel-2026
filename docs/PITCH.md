@@ -8,7 +8,7 @@ Só mostramos funcionando o que está rodando no dia. O resto é dito como **pr�
 
 | Pode dizer "funciona"                                                       | Só como "próximo passo" ou "simulado"                                         |
 | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Assistente de IA na tela inicial; recusa remédio e Pix                      | LoRa: **simulado** até existir o simulador; hardware real é P2                |
+| Assistente de IA na tela inicial; recusa remédio e Pix                      | LoRa: **simulado** (lógica pronta, tela em andamento); hardware real é P2     |
 | Criar local com foto e abrir necessidade com meta e validade                | Funcionar sem internet (modo offline, RF-13)                                  |
 | Mapa e lista só com o que falta, ordenados por urgência                     | Vagas de voluntário e check-in (RF-10): banco pronto, tela ainda não          |
 | Reserva com QR e código de 6 dígitos                                        | Painel público de transparência (RF-12): tela pronta, mas ainda exige login   |
