@@ -157,7 +157,6 @@ Os passos 5 a 7 entram se o P1 estiver estável.
 
 ### Pendências conhecidas (núcleo P0)
 
-- `locais.criado_por` é legível por anônimos e liga locais do mesmo autor; avaliar expor só `autor_nome`.
 - Bucket de fotos é público e pode mostrar pessoas (Q4).
 - Cadastro de informante (CPF) existe só no banco ([RFC-CPF](RFC-CPF.md)); falta a tela de cadastro e a de verificação pela Defesa Civil. O CPF é autodeclarado: a conferência do documento é humana.
 
