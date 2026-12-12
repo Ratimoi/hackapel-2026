@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { login, signup, type FormState } from "./actions";
+import { login, signup } from "./actions";
 import {
   Aviso,
   Campo,
@@ -11,6 +11,7 @@ import {
   cartaoCls,
   inputCls,
 } from "@/components/ui";
+import type { FormState } from "@/lib/form";
 
 const initial: FormState = {};
 

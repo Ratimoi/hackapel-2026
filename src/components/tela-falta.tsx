@@ -1,7 +1,7 @@
-import { rotuloExpira } from "@/lib/expira";
 import { type Coordenada } from "@/lib/ordenar";
 import { createClient } from "@/lib/supabase/server";
 import { ListaFalta, type PedidoTela } from "./lista-falta";
+import { rotuloExpira } from "@/lib/formato";
 
 // Fora do componente: a hora atual muda a cada requisição (a página é dinâmica).
 const agoraMs = () => Date.now();

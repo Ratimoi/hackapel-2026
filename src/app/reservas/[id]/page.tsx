@@ -6,14 +6,7 @@ import { cancelarReserva } from "@/app/locais/actions";
 import { BotaoImprimir } from "@/components/botao-imprimir";
 import { Selo } from "@/components/local-ui";
 import { createClient } from "@/lib/supabase/server";
-
-const dataCurta = new Intl.DateTimeFormat("pt-BR", {
-  weekday: "short",
-  day: "2-digit",
-  month: "2-digit",
-  hour: "2-digit",
-  minute: "2-digit",
-});
+import { dataCurta } from "@/lib/formato";
 
 function Passos({ status }: { status: string }) {
   const entregue = status === "entregue";
@@ -115,7 +108,7 @@ async function Reserva({ id }: { id: string }) {
           </div>
           {aberta && r.necessidade && (
             <span className="text-xs text-mudo">
-              Entregar até {dataCurta.format(new Date(r.expira_em))}
+              Entregar até {dataCurta(r.expira_em)}
             </span>
           )}
         </div>

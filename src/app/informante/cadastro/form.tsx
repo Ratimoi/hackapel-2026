@@ -1,8 +1,9 @@
 "use client";
 
 import { useActionState } from "react";
-import { cadastrarInformante, type FormState } from "../actions";
+import { cadastrarInformante } from "../actions";
 import { Aviso, Campo, botaoCls, inputCls } from "@/components/ui";
+import type { FormState } from "@/lib/form";
 
 export function FormCadastro({ nomeInicial }: { nomeInicial: string }) {
   const [state, action, pending] = useActionState<FormState, FormData>(

@@ -4,8 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { mensagemErro } from "@/lib/rotulos";
 import { createClient } from "@/lib/supabase/server";
-
-export type FormState = { error?: string; message?: string };
+import type { FormState } from "@/lib/form";
 
 export async function cadastrarInformante(
   _prev: FormState,

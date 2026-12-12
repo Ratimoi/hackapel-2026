@@ -3,20 +3,12 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { FormReservarItem } from "./form";
 import { Icone, Selo } from "@/components/local-ui";
-import { rotuloExpira } from "@/lib/expira";
 import { getPerfil } from "@/lib/perfil";
 import { createClient } from "@/lib/supabase/server";
+import { dataCurta, rotuloExpira } from "@/lib/formato";
 
 // Fora do componente: a hora atual muda a cada requisição (a página é dinâmica).
 const agoraMs = () => Date.now();
-
-const dataCurta = new Intl.DateTimeFormat("pt-BR", {
-  weekday: "short",
-  day: "2-digit",
-  month: "2-digit",
-  hour: "2-digit",
-  minute: "2-digit",
-});
 
 async function Reservar({
   id,
@@ -111,8 +103,7 @@ async function Reservar({
           <p className="rounded-[18px] bg-amarelo-claro px-3.5 py-3 text-[12.5px] leading-snug text-[#5c4400]">
             Este pedido expira em{" "}
             <b>{rotuloExpira(n.validade, agora).replace("Expira em ", "")}</b> (
-            {dataCurta.format(new Date(n.validade))}). Entregue dentro desse
-            prazo.
+            {dataCurta(n.validade)}). Entregue dentro desse prazo.
           </p>
         </section>
 
@@ -121,7 +112,7 @@ async function Reservar({
           <FormReservarItem
             necessidade={n.id}
             saldo={saldo}
-            entregarAte={dataCurta.format(new Date(n.validade))}
+            entregarAte={dataCurta(n.validade)}
           />
         </section>
       </div>

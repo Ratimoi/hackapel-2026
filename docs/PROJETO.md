@@ -168,6 +168,7 @@ Os passos 5 a 7 entram se o P1 estiver estável.
 ### Pendências conhecidas (núcleo P0)
 
 - Bucket de fotos é público e pode mostrar pessoas (Q4).
+- Falta `not-found.tsx` e `error.tsx` em português (hoje aparece a tela padrão do Next) e o toque dos filtros da tela inicial é menor que 44 px.
 - Cadastro de informante (CPF) existe só no banco ([RFC-CPF](RFC-CPF.md)); falta a tela de cadastro e a de verificação pela Defesa Civil. O CPF é autodeclarado: a conferência do documento é humana.
 
 ## 4. Plano de implementação

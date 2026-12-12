@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { fazerCheckin } from "@/app/tarefas/actions";
-import type { FormState } from "@/app/tarefas/actions";
+import type { FormState } from "@/lib/form";
 import { Aviso, Campo, botaoCls, inputCls } from "@/components/ui";
 
 export function CheckinVoluntario() {
