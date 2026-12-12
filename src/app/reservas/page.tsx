@@ -1,81 +1,54 @@
-import QRCode from "qrcode";
-import Link from "next/link";
 import { Suspense } from "react";
-import { cancelarReserva } from "@/app/locais/actions";
-import { Etiqueta, botaoSecCls } from "@/components/ui";
+import { ListaReservas, type ReservaTela } from "@/components/lista-reservas";
 import { createClient } from "@/lib/supabase/server";
 
-async function Lista() {
+const dia = new Intl.DateTimeFormat("pt-BR", {
+  day: "2-digit",
+  month: "2-digit",
+});
+const diaHora = new Intl.DateTimeFormat("pt-BR", {
+  weekday: "short",
+  day: "2-digit",
+  month: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+});
+
+async function Reservas() {
   const supabase = await createClient();
-  const { data: reservas } = await supabase
+  const { data } = await supabase
     .from("reservas")
     .select(
-      "id, quantidade, codigo, status, criado_em, necessidade:necessidades(item, local:locais(id, nome, endereco))",
+      "id, quantidade, codigo, status, criado_em, necessidade:necessidades(item, validade, local:locais(nome, tipo))",
     )
     .order("criado_em", { ascending: false });
 
-  if (!reservas?.length)
-    return (
-      <p className="text-sm">
-        Você ainda não reservou nada.{" "}
-        <Link href="/locais" className="underline">
-          Ver onde ajudar
-        </Link>
-      </p>
-    );
+  const reservas: ReservaTela[] = (data ?? []).map((r) => ({
+    id: r.id,
+    quantidade: r.quantidade,
+    item: r.necessidade?.item ?? "item já atendido",
+    codigo: r.codigo,
+    status: r.status as ReservaTela["status"],
+    localNome: r.necessidade?.local?.nome ?? "—",
+    localTipo: r.necessidade?.local?.tipo ?? "",
+    quando: dia.format(new Date(r.criado_em)),
+    entregarAte: r.necessidade
+      ? diaHora.format(new Date(r.necessidade.validade))
+      : null,
+  }));
 
-  const qrs = await Promise.all(
-    reservas.map((r) =>
-      r.status === "reservada"
-        ? QRCode.toDataURL(r.codigo, { margin: 1, width: 220 })
-        : null,
-    ),
-  );
-
-  return (
-    <ul className="flex flex-col gap-4">
-      {reservas.map((r, i) => (
-        <li key={r.id} className="rounded border border-zinc-300 p-3">
-          <p className="font-medium">
-            {r.quantidade} × {r.necessidade?.item ?? "item já atendido"}
-          </p>
-          <p className="text-sm text-zinc-600">
-            {r.necessidade?.local
-              ? `${r.necessidade.local.nome} · ${r.necessidade.local.endereco ?? "ver no local"}`
-              : "—"}
-          </p>
-          <Etiqueta>{r.status}</Etiqueta>
-          {qrs[i] && (
-            <div className="mt-3 flex flex-col items-center gap-2">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={qrs[i]}
-                alt={`QR da reserva, código ${r.codigo}`}
-                width={220}
-                height={220}
-              />
-              <p className="text-2xl font-mono tracking-widest">{r.codigo}</p>
-              <p className="text-xs text-zinc-600">
-                Mostre o QR ou diga o código ao coordenador na entrega.
-              </p>
-              <form action={cancelarReserva}>
-                <input type="hidden" name="reserva" value={r.id} />
-                <button className={botaoSecCls}>Cancelar reserva</button>
-              </form>
-            </div>
-          )}
-        </li>
-      ))}
-    </ul>
-  );
+  return <ListaReservas reservas={reservas} />;
 }
 
 export default function ReservasPage() {
   return (
-    <main className="mx-auto flex max-w-md flex-col gap-4 p-4">
-      <h1 className="text-2xl font-semibold">Minhas reservas</h1>
-      <Suspense fallback={<p className="text-sm">Carregando…</p>}>
-        <Lista />
+    <main className="flex flex-1 flex-col px-5 pb-5">
+      <Suspense
+        fallback={
+          <div className="h-64 animate-pulse rounded-[28px] bg-white/60" />
+        }
+      >
+        <Reservas />
       </Suspense>
     </main>
   );
