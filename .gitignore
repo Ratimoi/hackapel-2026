@@ -10,3 +10,7 @@ coverage/
 Thumbs.db
 .vscode/
 .idea/
+.next/
+next-env.d.ts
+.claude/
+*.tsbuildinfo

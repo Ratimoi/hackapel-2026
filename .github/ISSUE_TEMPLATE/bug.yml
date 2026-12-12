@@ -4,5 +4,9 @@ labels: [bug]
 body:
   - type: textarea
     id: what
-    attributes: { label: O que aconteceu?, description: Inclua passos para reproduzir e o esperado }
+    attributes:
+      {
+        label: O que aconteceu?,
+        description: Inclua passos para reproduzir e o esperado,
+      }
     validations: { required: true }
