@@ -851,5 +851,183 @@ begin
 end;
 $$;
 
+-- Tarefas, entrada avulsa e sinais (RF-10, RF-16, RF-15; issues #37.4 e #38.3).
+insert into auth.users (id, email, aud, role) values
+  ('00000000-0000-0000-0000-0000000000b1', 'tv@teste.local', 'authenticated', 'authenticated'),
+  ('00000000-0000-0000-0000-0000000000b2', 'v1@teste.local', 'authenticated', 'authenticated'),
+  ('00000000-0000-0000-0000-0000000000b3', 'v2@teste.local', 'authenticated', 'authenticated'),
+  ('00000000-0000-0000-0000-0000000000b4', 'v3@teste.local', 'authenticated', 'authenticated');
+
+do $$
+declare
+  dc  constant uuid := '00000000-0000-0000-0000-0000000000d1';
+  tv  constant uuid := '00000000-0000-0000-0000-0000000000b1';
+  v1  constant uuid := '00000000-0000-0000-0000-0000000000b2';
+  v2  constant uuid := '00000000-0000-0000-0000-0000000000b3';
+  v3  constant uuid := '00000000-0000-0000-0000-0000000000b4';
+  loc uuid; tar uuid; nec uuid; i1 uuid; i1b uuid; i2 uuid; i3 uuid; c2 text; a1 uuid; a2 uuid;
+  n integer; ent integer;
+begin
+  update public.profiles set papel = 'informante' where id = tv;
+
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', tv, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  loc := public.criar_local('ponto_coleta', 'Ginásio Tarefas', 'Rua T, 1', null, null, tv || '/foto.jpg');
+  begin
+    perform public.criar_tarefa(loc, 'Triagem', 5, now(), now() - interval '1 hour');
+    raise exception 'FALHA: RF-10 aceitou tarefa que já terminou';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  begin
+    perform public.criar_tarefa(loc, 'Triagem', 0, now(), now() + interval '2 hours');
+    raise exception 'FALHA: RF-10 aceitou 0 vagas';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  tar := public.criar_tarefa(loc, 'Triagem de doações', 2, now(), now() + interval '2 hours');
+
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', v1, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  begin
+    perform public.criar_tarefa(loc, 'Intrusa', 1, now(), now() + interval '1 hour');
+    raise exception 'FALHA: RF-10 cidadão criou tarefa';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  select inscricao_id into i1 from public.inscrever_tarefa(tar);
+  select inscricao_id into i1b from public.inscrever_tarefa(tar);
+  if i1 is distinct from i1b then raise exception 'FALHA: RF-10 inscrever duas vezes duplicou a inscrição'; end if;
+
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', v2, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  select inscricao_id, codigo_inscricao into i2, c2 from public.inscrever_tarefa(tar);
+
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', v3, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  begin
+    perform public.inscrever_tarefa(tar);
+    raise exception 'FALHA: RF-10 passou das vagas';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  if exists (select 1 from public.inscricoes_tarefa where user_id <> v3) then
+    raise exception 'FALHA: RF-10 voluntário enxerga inscrição de outro';
+  end if;
+
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', v1, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  perform public.cancelar_inscricao(i1);
+  perform public.cancelar_inscricao(i1);  -- idempotente
+  execute 'reset role';
+  select inscritas into n from public.tarefas where id = tar;
+  if n <> 1 then raise exception 'FALHA: RF-10 cancelar não liberou a vaga (inscritas=%)', n; end if;
+
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', v3, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  select inscricao_id into i3 from public.inscrever_tarefa(tar);
+
+  -- anônimo vê a tarefa aberta
+  execute 'reset role';
+  perform set_config('request.jwt.claims', '', true);
+  execute 'set local role anon';
+  if not exists (select 1 from public.tarefas where id = tar) then
+    raise exception 'FALHA: RF-10 anônimo não vê tarefa aberta';
+  end if;
+  if exists (select 1 from public.inscricoes_tarefa) then
+    raise exception 'FALHA: RF-10 anônimo vê inscrições';
+  end if;
+
+  -- check-in só pelo coordenador, uma vez
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', v2, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  begin
+    perform public.fazer_checkin(c2);
+    raise exception 'FALHA: RF-10 voluntário fez check-in';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', tv, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  perform public.fazer_checkin(c2);
+  begin
+    perform public.fazer_checkin(c2);
+    raise exception 'FALHA: RF-10 check-in repetido aceito';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+
+  -- vagas: tarefa vencida some para o público e não aceita inscrição
+  execute 'reset role';
+  update public.tarefas set fim = now() - interval '1 minute', inicio = now() - interval '2 hours' where id = tar;
+  perform set_config('request.jwt.claims', '', true);
+  execute 'set local role anon';
+  if exists (select 1 from public.tarefas where id = tar) then
+    raise exception 'FALHA: RF-10 tarefa vencida ainda aparece';
+  end if;
+
+  -------------------------------------------------------------- RF-16
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', tv, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  nec := public.criar_necessidade(loc, 'Cobertor', 'geral', 10, now() + interval '1 day');
+  a1 := public.registrar_entrada_avulsa(nec, 6, 'doação no balcão');
+  a2 := public.registrar_entrada_avulsa(nec, 6, null);
+  execute 'reset role';
+  select entregue into ent from public.necessidades where id = nec;
+  if ent <> 0 then raise exception 'FALHA: RF-16 entrada avulsa contou antes de confirmar'; end if;
+
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', v1, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  begin
+    perform public.registrar_entrada_avulsa(nec, 1, null);
+    raise exception 'FALHA: RF-16 cidadão registrou entrada avulsa';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', tv, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  begin
+    perform public.confirmar_avulsas(array[a1, a2]);
+    raise exception 'FALHA: RF-16 lote passou do saldo';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  execute 'reset role';
+  select entregue into ent from public.necessidades where id = nec;
+  if ent <> 0 then raise exception 'FALHA: RF-16 lote recusado deixou resíduo (entregue=%)', ent; end if;
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', tv, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  if public.confirmar_avulsas(array[a1]) <> 1 then raise exception 'FALHA: RF-16 não confirmou a entrada'; end if;
+  if public.confirmar_avulsas(array[a1]) <> 0 then raise exception 'FALHA: RF-16 confirmar de novo não é idempotente'; end if;
+  execute 'reset role';
+  select entregue into ent from public.necessidades where id = nec;
+  if ent <> 6 then raise exception 'FALHA: RF-16 entregue deveria ser 6 (é %)', ent; end if;
+
+  -------------------------------------------------------------- RF-15
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', v1, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  begin
+    perform public.registrar_sinais('[]'::jsonb);
+    raise exception 'FALHA: RF-15 cidadão registrou sinais';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', dc, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  if public.registrar_sinais(jsonb_build_array(jsonb_build_object(
+       'tipo', 'duplicado', 'ids', jsonb_build_array(loc::text), 'explicacao', 'teste'))) <> 1 then
+    raise exception 'FALHA: RF-15 sinal novo não foi gravado';
+  end if;
+  if public.registrar_sinais(jsonb_build_array(jsonb_build_object(
+       'tipo', 'duplicado', 'ids', jsonb_build_array(loc::text), 'explicacao', 'teste'))) <> 0 then
+    raise exception 'FALHA: RF-15 sinal repetido foi duplicado';
+  end if;
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', v1, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  if exists (select 1 from public.sinais) then
+    raise exception 'FALHA: RF-15 cidadão lê sinais';
+  end if;
+  execute 'reset role';
+end;
+$$;
+
 select 'testes P0 ok' as resultado;
 rollback;
