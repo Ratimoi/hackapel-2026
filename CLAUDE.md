@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Organização dos agentes
 
-Papéis, protocolo de handoff e revisão cruzada (opcional) do hackathon estão em [docs/AGENTS_HACKAPEL.md](docs/AGENTS_HACKAPEL.md). Leia antes de começar qualquer tarefa.
+Donos por área e regras de trabalho em equipe: [docs/GOVERNANCA.md](docs/GOVERNANCA.md). Antes de mexer numa área que não é sua, avise o dono. Plano e requisitos: `docs/PLANO_IMPLEMENTACAO.md` e `docs/REQUIREMENTS.md`.
 
 ## Comandos
 

@@ -1,6 +1,6 @@
 # Plano de implementação e estrutura de pastas
 
-Deriva de [PROPOSTA.md](PROPOSTA.md) e [REQUIREMENTS.md](REQUIREMENTS.md) (IDs RF-xx). Decisões em [DECISIONS.md](DECISIONS.md). A estrutura abaixo é o **alvo**: cada pasta só é criada quando o primeiro código dela existir (sem `.gitkeep`). O front (design final) ainda não começou: as telas atuais em `src/app` são exemplos.
+Deriva de [PROPOSTA.md](PROPOSTA.md) e [REQUIREMENTS.md](REQUIREMENTS.md) (IDs RF-xx). Decisões em [REQUIREMENTS.md](REQUIREMENTS.md#decisões-vigentes). A estrutura abaixo é o **alvo**: cada pasta só é criada quando o primeiro código dela existir (sem `.gitkeep`). O front (design final) ainda não começou: as telas atuais em `src/app` são exemplos.
 
 ## 1. Estado atual (main)
 
@@ -62,12 +62,12 @@ Coordenação com branches abertas: `feat/assistente-ia` já usa `src/lib/assist
 
 ## 3. Fases
 
-Cada tarefa: responsável sugerido (DEC-06) → critério. Marcar concluída só após executar o critério (REQUIREMENTS §3).
+Cada tarefa: dono da área ([GOVERNANCA.md](GOVERNANCA.md)) → critério. Marcar concluída só após executar o critério (REQUIREMENTS §3).
 
 ### Fase 0 — Fundação (antes de qualquer tela nova)
 
 1. Instalar/rodar CI localmente; confirmar `.env` e projeto Supabase. → `npm run typecheck && npm test && npm run build` verdes.
-2. Decidir biblioteca de validação (sugestão: `zod`) e registrar em DECISIONS. → DEC aprovada.
+2. Decidir biblioteca de validação (sugestão: `zod`) e registrar em §Decisões de REQUIREMENTS. → decisão registrada.
 3. Revisar o esquema atual contra RF-01…RF-09 e listar lacunas. → lista em issue.
 4. Seed simulado com rótulo `origem = simulado` (RF-09). → seed roda do zero.
 
