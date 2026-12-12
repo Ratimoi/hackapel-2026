@@ -219,15 +219,15 @@ Tudo é TypeScript (`strict`); sem `.js`/`.jsx`, exceto configs. Por domínio: `
 
 ### Situação do P1 (2026-12-12, depois de #54 a #62)
 
-| Req   | Situação      | O que falta                                                                                                                        |
-| ----- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| RF-10 | Só banco      | Telas de tarefas, inscrição e check-in (RPCs prontas no #62)                                                                       |
-| RF-11 | Parcial       | Selos existem e a Defesa Civil altera; falta o fluxo "Confirmado pela comunidade"                                                  |
-| RF-12 | **Bloqueado** | Tela `/transparencia` pronta, mas exige login; falta incluí-la nas rotas públicas do proxy                                         |
-| RF-13 | Não iniciado  | PWA offline, fila e sincronização                                                                                                  |
-| RF-14 | Só lógica     | Interpretador e RPCs `lora_*` prontos (#65; só Defesa Civil, tudo como `simulado`); falta a tela do simulador (Ramiro, próximo PR) |
-| RF-15 | Só lógica     | Panorama e sinais prontos (#55; gravação dos sinais no #63); falta o componente na `/defesa`                                       |
-| RF-16 | Só banco      | Telas de entrada avulsa e confirmação em lote (RPCs prontas no #62)                                                                |
+| Req   | Situação           | O que falta                                                                                                                      |
+| ----- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| RF-10 | Só banco           | Telas de tarefas, inscrição e check-in (RPCs prontas no #62)                                                                     |
+| RF-11 | Parcial            | Selos existem e a Defesa Civil altera; falta o fluxo "Confirmado pela comunidade"                                                |
+| RF-12 | **Bloqueado**      | Tela `/transparencia` pronta, mas exige login; falta incluí-la nas rotas públicas do proxy                                       |
+| RF-13 | Não iniciado       | PWA offline, fila e sincronização                                                                                                |
+| RF-14 | Coberto (simulado) | Tela `/defesa/lora` (#67) sobre o interpretador e as RPCs `lora_*` (#65); falta percorrer logado como Defesa Civil num navegador |
+| RF-15 | Só lógica          | Panorama e sinais prontos (#55; gravação dos sinais no #63); falta o componente na `/defesa`                                     |
+| RF-16 | Só banco           | Telas de entrada avulsa e confirmação em lote (RPCs prontas no #62)                                                              |
 
 ### Fases
 
