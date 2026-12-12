@@ -1,8 +1,8 @@
 /** Mensagens curtas do rádio LoRa (RF-14). Formato em docs/PROJETO.md, seção LoRa. */
 
-export type TipoLocal = "alojamento" | "ponto_coleta" | "area_recuperacao";
+type TipoLocal = "alojamento" | "ponto_coleta" | "area_recuperacao";
 
-export type Comando =
+type Comando =
   | { cmd: "NOVO"; tipo: TipoLocal; nome: string; endereco: string }
   | {
       cmd: "NEC";
