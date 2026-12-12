@@ -214,6 +214,7 @@ export type Database = {
           codigo: string
           criado_em: string
           entregue_em: string | null
+          expira_em: string
           id: string
           necessidade_id: string
           quantidade: number
@@ -225,6 +226,7 @@ export type Database = {
           codigo: string
           criado_em?: string
           entregue_em?: string | null
+          expira_em?: string
           id?: string
           necessidade_id: string
           quantidade: number
@@ -235,6 +237,7 @@ export type Database = {
           codigo?: string
           criado_em?: string
           entregue_em?: string | null
+          expira_em?: string
           id?: string
           necessidade_id?: string
           quantidade?: number
@@ -364,6 +367,19 @@ export type Database = {
           saldo: number
           urgente: boolean
           validade_em: string
+        }[]
+      }
+      painel_publico: {
+        Args: never
+        Returns: {
+          r_abertas: number
+          r_entregue: number
+          r_local: string
+          r_meta: number
+          r_nome: string
+          r_origem: string
+          r_reservado: number
+          r_tipo: string
         }[]
       }
       ver_cpf_informante: {

@@ -2,7 +2,7 @@
 
 import { useActionState, useState, useTransition } from "react";
 import { criarLocal, type FormState } from "@/app/locais/actions";
-import { Campo, botaoCls, botaoSecCls, inputCls } from "@/components/ui";
+import { Aviso, Campo, botaoCls, botaoSecCls, inputCls } from "@/components/ui";
 import { createClient } from "@/lib/supabase/client";
 
 export function FormLocal() {
@@ -94,7 +94,7 @@ export function FormLocal() {
       <button type="button" onClick={usarLocalizacao} className={botaoSecCls}>
         Usar minha localização
       </button>
-      {geoMsg && <p className="text-sm text-zinc-600">{geoMsg}</p>}
+      {geoMsg && <p className="text-sm text-mudo">{geoMsg}</p>}
       <Campo rotulo="Foto do local (obrigatória)">
         <input
           name="foto"
@@ -105,13 +105,9 @@ export function FormLocal() {
           className={inputCls}
         />
       </Campo>
-      {state.error && (
-        <p role="alert" className="text-sm text-red-700">
-          {state.error}
-        </p>
-      )}
+      <Aviso erro={state.error} />
       <button disabled={pending} className={botaoCls}>
-        Criar local
+        {pending ? "Criando…" : "Criar local"}
       </button>
     </form>
   );
