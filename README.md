@@ -18,7 +18,8 @@ Antes de abrir PR: `npm run format:check && npm run lint && npm run typecheck &&
 2. PR com título em Conventional Commits (`feat: ...`). O merge é sempre squash, sem push direto.
 3. Checks obrigatórios: `ci`, `CodeQL`, `pr-title`, `Vercel`, com a branch em dia com a `main`. Não exige aprovação.
 4. Merge na `main` publica em produção. Release opcional: tag `vX.Y.Z` (precisa de aprovação do ambiente `production`).
-5. Regras vivem no ruleset do GitHub e em `.github/`; se mudar uma, mude só este arquivo.
+5. **Uma sessão (pessoa ou Claude Code) por pasta.** Trabalho em paralelo usa um worktree próprio: `git worktree add ../hackapel-<tema> -b <branch> origin/main` e `npm ci` lá (link para `node_modules` quebra o build). Antes de `git reset`, `checkout` ou `commit`, confira `git branch --show-current`.
+6. Regras vivem no ruleset do GitHub e em `.github/`; se mudar uma, mude só este arquivo.
 
 ## Donos por área
 
