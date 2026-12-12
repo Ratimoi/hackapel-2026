@@ -1,0 +1,89 @@
+import { responderFaq } from "./faq";
+import { montarInstrucao } from "./regras";
+import type {
+  Mensagem,
+  NecessidadeResumo,
+  PedidoAssistente,
+  RespostaAssistente,
+} from "./tipos";
+
+export const LIMITE_PERGUNTA = 500;
+export const LIMITE_HISTORICO = 6;
+
+export class PedidoInvalido extends Error {}
+
+/** Valida o corpo recebido pela rota. Lança PedidoInvalido. */
+export function validarPedido(corpo: unknown): PedidoAssistente {
+  if (typeof corpo !== "object" || corpo === null) {
+    throw new PedidoInvalido("Corpo da requisição inválido.");
+  }
+  const { pergunta, historico } = corpo as Record<string, unknown>;
+
+  if (typeof pergunta !== "string" || pergunta.trim() === "") {
+    throw new PedidoInvalido("Escreva uma pergunta.");
+  }
+  if (pergunta.length > LIMITE_PERGUNTA) {
+    throw new PedidoInvalido(
+      `A pergunta pode ter no máximo ${LIMITE_PERGUNTA} caracteres.`,
+    );
+  }
+
+  let mensagens: Mensagem[] = [];
+  if (historico !== undefined) {
+    if (!Array.isArray(historico)) {
+      throw new PedidoInvalido("Histórico inválido.");
+    }
+    mensagens = historico.slice(-LIMITE_HISTORICO).map((m) => {
+      const { papel, texto } = (m ?? {}) as Record<string, unknown>;
+      if (
+        (papel !== "usuario" && papel !== "assistente") ||
+        typeof texto !== "string"
+      ) {
+        throw new PedidoInvalido("Histórico inválido.");
+      }
+      return { papel, texto: texto.slice(0, LIMITE_PERGUNTA * 2) };
+    });
+  }
+
+  return { pergunta: pergunta.trim(), historico: mensagens };
+}
+
+/** Remove CPF, telefone e e-mail antes de enviar texto a um serviço externo. */
+export function ocultarDadosPessoais(texto: string): string {
+  return texto
+    .replace(/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g, "[CPF removido]")
+    .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, "[e-mail removido]")
+    .replace(
+      /(\+?55\s?)?\(?\d{2}\)?\s?9?\d{4}[-\s]?\d{4}\b/g,
+      "[telefone removido]",
+    );
+}
+
+export type Dependencias = {
+  gerar: (instrucao: string, mensagens: Mensagem[]) => Promise<string>;
+  necessidades: () => Promise<NecessidadeResumo[]>;
+};
+
+/** Tenta a IA; em qualquer falha, responde pelo FAQ. Nunca lança. */
+export async function responder(
+  pedido: PedidoAssistente,
+  deps: Dependencias,
+): Promise<RespostaAssistente> {
+  try {
+    const instrucao = montarInstrucao(await deps.necessidades());
+    const conversa: Mensagem[] = [
+      ...(pedido.historico ?? []),
+      { papel: "usuario", texto: pedido.pergunta },
+    ];
+    const mensagens = conversa.map((m) => ({
+      ...m,
+      texto: ocultarDadosPessoais(m.texto),
+    }));
+
+    const resposta = await deps.gerar(instrucao, mensagens);
+    return { resposta, fonte: "ia" };
+  } catch (erro) {
+    console.warn("[assistente] usando FAQ:", (erro as Error).message);
+    return { resposta: responderFaq(pedido.pergunta), fonte: "faq" };
+  }
+}
