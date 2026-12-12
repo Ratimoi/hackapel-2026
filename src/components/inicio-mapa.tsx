@@ -92,7 +92,7 @@ export function InicioMapa({
   ];
 
   return (
-    <div className="relative -mt-[76px] h-dvh overflow-hidden bg-[#efebe3]">
+    <div className="relative -mt-[var(--nav-h)] h-dvh overflow-hidden bg-[#efebe3]">
       <MapaLocais
         pontos={pontos}
         selecionadoId={selecionado?.id ?? null}
@@ -198,7 +198,7 @@ export function InicioMapa({
       </aside>
 
       {selecionado && (
-        <div className="vidro absolute inset-x-3 top-[92px] z-[1000] flex flex-col gap-3 rounded-3xl p-3.5 md:inset-x-auto md:top-auto md:bottom-5 md:left-[372px] md:w-[300px]">
+        <div className="vidro absolute inset-x-3 top-[calc(var(--nav-h)+16px)] z-[1000] flex flex-col gap-3 rounded-3xl p-3.5 md:inset-x-auto md:top-auto md:bottom-5 md:left-[372px] md:w-[300px]">
           <div className="flex items-center gap-3">
             <Icone tipo={selecionado.tipo} tamanho="lg" />
             <div className="flex min-w-0 flex-col gap-1.5">

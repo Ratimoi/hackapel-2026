@@ -64,7 +64,7 @@ export function Assistente() {
   }
 
   return (
-    <div className="fixed top-[92px] right-3 z-[1050] flex flex-col items-end gap-2">
+    <div className="fixed top-[calc(var(--nav-h)+12px)] right-3 z-[1050] md:top-[92px] flex flex-col items-end gap-2">
       <button
         type="button"
         className={botaoCls}

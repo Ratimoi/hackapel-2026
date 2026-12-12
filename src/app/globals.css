@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root {
+  /* altura do menu flutuante: duas linhas no celular, uma a partir de md */
+  --nav-h: 132px;
   --azul: #0f6fdb;
   --azul-claro: #dcebff;
   --azul-escuro: #0b4fa8;
@@ -23,6 +25,12 @@
   --papel: #f6f7f8;
   --linha: rgba(20, 30, 50, 0.1);
   --sombra: 0 12px 40px rgba(30, 45, 70, 0.14);
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --nav-h: 76px;
+  }
 }
 
 @theme inline {

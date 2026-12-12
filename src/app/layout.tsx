@@ -21,7 +21,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={null}>
           <Nav />
         </Suspense>
-        <div className="flex flex-1 flex-col pt-[76px]">{children}</div>
+        <div className="flex flex-1 flex-col pt-[var(--nav-h)]">{children}</div>
       </body>
     </html>
   );

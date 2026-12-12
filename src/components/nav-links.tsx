@@ -24,7 +24,7 @@ export function NavLinks({ itens }: { itens: ItemNav[] }) {
   return (
     <nav
       aria-label="Principal"
-      className="vidro pointer-events-auto flex flex-wrap justify-center gap-0.5 rounded-full p-1.5"
+      className="vidro pointer-events-auto order-3 flex w-full gap-0.5 overflow-x-auto rounded-full p-1.5 md:order-none md:w-auto md:flex-wrap md:justify-center md:overflow-visible"
     >
       {itens.map(({ rotulo, href, tambem = [] }) => {
         if (!href)
