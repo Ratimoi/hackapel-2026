@@ -1,4 +1,4 @@
--- Testes do núcleo P0 (RF-01 a RF-08). Roda numa transação que termina em ROLLBACK,
+-- Testes do núcleo P0. Roda numa transação que termina em ROLLBACK,
 -- então não deixa dados no banco:
 --   npx supabase db query --remote=<ref> --file supabase/tests/p0.sql
 -- Qualquer falha aborta com "FALHA: ...".
@@ -497,14 +497,20 @@ $$;
 -- necessidade expirada, origem real com fonte e privilégios padrão.
 insert into auth.users (id, email, aud, role) values
   ('00000000-0000-0000-0000-0000000000e1', 'dc5@teste.local', 'authenticated', 'authenticated'),
-  ('00000000-0000-0000-0000-0000000000e2', 'inf5@teste.local', 'authenticated', 'authenticated');
+  ('00000000-0000-0000-0000-0000000000e2', 'inf5@teste.local', 'authenticated', 'authenticated'),
+  ('00000000-0000-0000-0000-0000000000e3', 'camila5@teste.local', 'authenticated', 'authenticated');
 
 do $$
 declare
   dc  constant uuid := '00000000-0000-0000-0000-0000000000e1';
   inf constant uuid := '00000000-0000-0000-0000-0000000000e2';
-  perto uuid; longe uuid; n_urg uuid; n_perto uuid; n_longe uuid; n_exp uuid;
-  ids uuid[]; n integer;
+  camila constant uuid := '00000000-0000-0000-0000-0000000000e3';
+  perto uuid; longe uuid; n_urg uuid; n_perto uuid; n_longe uuid; n_exp uuid; n_pausa uuid;
+  ids uuid[];
+  pedidos_testados uuid[];
+  pedidos_visiveis uuid[];
+  depois_da_mudanca boolean;
+  papel_publico text;
 begin
   update public.profiles set papel = 'defesa_civil' where id = dc;
   update public.profiles set papel = 'informante' where id = inf;
@@ -536,6 +542,7 @@ begin
   n_perto := public.criar_necessidade(perto, 'Água', 'geral', 10, now() + interval '2 days');
   n_urg   := public.criar_necessidade(longe, 'Leite', 'geral', 10, now() + interval '2 days', true);
   n_exp   := public.criar_necessidade(perto, 'Arroz', 'geral', 10, now() + interval '2 days');
+  n_pausa := public.criar_necessidade(perto, 'Feijão', 'geral', 10, now() + interval '2 days');
 
   ---------------------------------------------------------------- RF-03
   execute 'reset role';
@@ -552,17 +559,48 @@ begin
     from public.necessidades_ativas() a where a.necessidade_id in (n_longe, n_perto, n_urg);
   if ids[1] <> n_urg then raise exception 'FALHA: RF-03 urgente deveria vir primeiro sem localização'; end if;
 
-  ---------------------------------------------------------------- RF-06
-  execute 'reset role';
-  update public.necessidades set validade = now() - interval '1 minute' where id = n_exp;
-  execute 'set local role anon';
-  select count(*) into n from public.necessidades_ativas() a where a.necessidade_id = n_exp;
-  if n <> 0 then raise exception 'FALHA: RF-06 necessidade expirada continua na lista'; end if;
-  select count(*) into n from public.necessidades where id = n_exp;
-  if n <> 0 then raise exception 'FALHA: RF-06 necessidade expirada visível ao anônimo'; end if;
-  if exists (select 1 from public.necessidades_ativas() a where a.saldo < 0) then
-    raise exception 'FALHA: RF-06 saldo negativo na lista';
-  end if;
+  ---------------------------------------------------------------- RF-03, RF-06 e RF-09
+  pedidos_testados := array(select unnest(array[n_perto, n_exp, n_pausa]) order by 1);
+  pedidos_visiveis := pedidos_testados;
+  foreach depois_da_mudanca in array array[false, true] loop
+    if depois_da_mudanca then
+      execute 'reset role';
+      update public.necessidades set validade = now() - interval '1 minute' where id = n_exp;
+      perform set_config('request.jwt.claims', json_build_object('sub', dc, 'role', 'authenticated')::text, true);
+      execute 'set local role authenticated';
+      perform public.alterar_status_necessidade(n_pausa, 'pausada');
+      perform public.definir_origem('necessidade', n_perto, 'simulado');
+      pedidos_visiveis := array[n_perto];
+    end if;
+
+    -- Valdir consulta sem login. Camila consulta com uma conta comum de doadora.
+    foreach papel_publico in array array['anon', 'authenticated'] loop
+      execute 'reset role';
+      perform set_config('request.jwt.claims', case when papel_publico = 'anon' then ''
+        else json_build_object('sub', camila, 'role', 'authenticated')::text end, true);
+      execute format('set local role %I', papel_publico);
+
+      select array_agg(a.necessidade_id order by a.necessidade_id) into ids
+        from public.necessidades_ativas() a where a.necessidade_id = any(pedidos_testados);
+      if ids is distinct from pedidos_visiveis then
+        raise exception 'FALHA: RF-06 lista incorreta para % (após pausa e vencimento: %)',
+          papel_publico, depois_da_mudanca;
+      end if;
+      select array_agg(id order by id) into ids
+        from public.necessidades where id = any(pedidos_testados);
+      if ids is distinct from pedidos_visiveis then
+        raise exception 'FALHA: RF-06 visibilidade dos pedidos incorreta para % (após pausa e vencimento: %)',
+          papel_publico, depois_da_mudanca;
+      end if;
+      if depois_da_mudanca and (select a.origem from public.necessidades_ativas() a
+                               where a.necessidade_id = n_perto) is distinct from 'simulado' then
+        raise exception 'FALHA: RF-09 origem simulada ausente na lista para %', papel_publico;
+      end if;
+      if exists (select 1 from public.necessidades_ativas() a where a.saldo < 0) then
+        raise exception 'FALHA: RF-06 saldo negativo na lista';
+      end if;
+    end loop;
+  end loop;
 
   -- medicamento fica fora da lista, até para a Defesa Civil
   execute 'reset role';
