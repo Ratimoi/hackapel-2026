@@ -90,6 +90,14 @@ begin
   exception when others then
     if sqlerrm like 'FALHA%' then raise; end if;
   end;
+  begin
+    perform criado_por from public.locais limit 1;
+    raise exception 'FALHA: anônimo leu locais.criado_por';
+  exception when insufficient_privilege then
+    null; -- esperado: a coluna não é pública
+  end;
+  select count(*) into n from public.locais where nome is not null;
+  if n < 1 then raise exception 'FALHA: anônimo deixou de ver os locais públicos'; end if;
 
   execute 'reset role';
   perform set_config('request.jwt.claims', json_build_object('sub', dc, 'role', 'authenticated')::text, true);
@@ -612,6 +620,19 @@ begin
     raise exception 'FALHA: tabela nova nasceu com escrita para anon/authenticated';
   end if;
   drop table public.zz_futura;
+
+  ---------------------------------------------------------------- RF-04/05 concorrência (guarda estrutural)
+  -- Uma transação com ROLLBACK não prova corrida entre duas sessões. O que garante a
+  -- atomicidade é o bloqueio de linha dentro das funções; este teste falha se alguém o
+  -- remover. A corrida real é conferida à mão (ver docs/PROJETO.md).
+  if exists (
+    select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+     where n.nspname = 'public'
+       and p.proname in ('reservar', 'confirmar_entrega', 'cancelar_reserva')
+       and pg_get_functiondef(p.oid) !~* 'for update'
+  ) then
+    raise exception 'FALHA: RF-04/05 função de reserva sem select ... for update';
+  end if;
 end;
 $$;
 
