@@ -1,7 +1,7 @@
 # O último padrão que casa vence. Sem aprovação obrigatória: dono é pedido como revisor.
 *                              @Ratimoi
-/src/app/                      @arthurfborges
-/src/components/               @arthurfborges
+/src/app/                      @Felipe-Mareque
+/src/components/               @Felipe-Mareque
 /src/app/login/                @Ratimoi
 /src/app/auth/                 @Ratimoi
 /src/app/api/assistente/       @MMullerdR
@@ -9,7 +9,7 @@
 /src/lib/supabase/             @Ratimoi
 /supabase/                     @Ratimoi
 /.github/                      @Ratimoi
-/docs/                         @Felipe-Mareque
+/docs/                         @arthurfborges
 /supabase/tests/               @VictorMorales37
 /supabase/seed.sql             @VictorMorales37
 *.test.ts                      @VictorMorales37

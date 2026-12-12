@@ -28,8 +28,8 @@ Quem conduz a área é pedido como revisor (`.github/CODEOWNERS`). Avise o dono 
 | ---------------------------------- | ------ |
 | Banco, login, deploy e CI          | Ramiro |
 | Assistente de IA                   | Miguel |
-| Plano, requisitos e produto (docs) | Felipe |
-| Telas e mapa                       | Arthur |
+| Plano, requisitos e produto (docs) | Arthur |
+| Telas e mapa                       | Felipe |
 | Testes e dados simulados           | Victor |
 
 ## Documentos
