@@ -15,12 +15,12 @@ function Aviso({ state }: { state: FormState }) {
   return (
     <>
       {state.error && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-vermelho-escuro">
           {state.error}
         </p>
       )}
       {state.message && (
-        <p role="status" className="text-sm text-green-800">
+        <p role="status" className="text-sm text-[#0a6b46]">
           {state.message}
         </p>
       )}
@@ -37,7 +37,7 @@ export function FormReservar({
 }) {
   const [state, action, pending] = useActionState(reservar, inicial);
   return (
-    <form action={action} className="mt-2 flex flex-col gap-2">
+    <form action={action} className="flex flex-col gap-2">
       <input type="hidden" name="necessidade" value={necessidade} />
       <Campo rotulo="Quantidade que vou levar">
         <input
