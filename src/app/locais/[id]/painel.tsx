@@ -1,12 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import {
-  confirmarEntrega,
-  criarNecessidade,
-  reservar,
-  type FormState,
-} from "../actions";
+import { confirmarEntrega, criarNecessidade, type FormState } from "../actions";
 import { Campo, botaoCls, inputCls } from "@/components/ui";
 
 const inicial: FormState = {};
@@ -25,37 +20,6 @@ function Aviso({ state }: { state: FormState }) {
         </p>
       )}
     </>
-  );
-}
-
-export function FormReservar({
-  necessidade,
-  saldo,
-}: {
-  necessidade: string;
-  saldo: number;
-}) {
-  const [state, action, pending] = useActionState(reservar, inicial);
-  return (
-    <form action={action} className="flex flex-col gap-2">
-      <input type="hidden" name="necessidade" value={necessidade} />
-      <Campo rotulo="Quantidade que vou levar">
-        <input
-          name="quantidade"
-          type="number"
-          min={1}
-          max={saldo}
-          defaultValue={1}
-          required
-          inputMode="numeric"
-          className={inputCls}
-        />
-      </Campo>
-      <Aviso state={state} />
-      <button disabled={pending || saldo <= 0} className={botaoCls}>
-        {saldo <= 0 ? "Tudo reservado" : "Reservar"}
-      </button>
-    </form>
   );
 }
 

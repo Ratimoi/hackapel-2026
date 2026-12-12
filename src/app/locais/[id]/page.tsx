@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { alterarStatusNecessidade } from "../actions";
-import { FormConfirmar, FormNecessidade, FormReservar } from "./painel";
+import { FormConfirmar, FormNecessidade } from "./painel";
 import { Icone, Selo } from "@/components/local-ui";
 import { botaoSecCls } from "@/components/ui";
 import { rotuloExpira } from "@/lib/expira";
@@ -163,8 +163,13 @@ async function Detalhe({ id }: { id: string }) {
                   </div>
                 </div>
 
-                {ativa && user && papel && (
-                  <FormReservar necessidade={n.id} saldo={saldo} />
+                {ativa && user && papel && saldo > 0 && (
+                  <Link
+                    href={`/locais/${local.id}/reservar?n=${n.id}`}
+                    className="flex min-h-11 items-center justify-center rounded-full bg-azul px-4 text-[13px] font-semibold text-white"
+                  >
+                    Reservar
+                  </Link>
                 )}
                 {ativa && !user && (
                   <Link
