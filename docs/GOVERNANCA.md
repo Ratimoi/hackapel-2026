@@ -2,7 +2,7 @@
 
 | Regra                                              | O que faz                                                                                       | Onde está configurada                              |
 | -------------------------------------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| PR obrigatório + 1 aprovação                       | Sem push direto; todo PR precisa de 1 aprovação (admin pode usar bypass, só via PR)             | Ruleset `protect-main`                             |
+| PR obrigatório (sem aprovação exigida)             | Sem push direto; todo PR passa pelos checks, mas não exige aprovação (admin tem bypass via PR)  | Ruleset `protect-main`                             |
 | Status checks `ci`, `CodeQL`, `pr-title`, `Vercel` | Merge só com lint/testes/build, análise de segurança, título válido e preview da Vercel prontos | Ruleset + `.github/workflows/` + integração Vercel |
 | Branch atualizada                                  | O PR precisa estar em dia com a `main` antes do merge                                           | Ruleset (strict)                                   |
 | Conversas resolvidas                               | Comentários de review precisam ser fechados                                                     | Ruleset                                            |
