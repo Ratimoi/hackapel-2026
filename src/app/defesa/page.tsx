@@ -197,9 +197,14 @@ export default function DefesaPage() {
       titulo="Defesa Civil"
       subtitulo="Pause, edite ou remova qualquer local ou pedido. Tudo fica registrado."
     >
-      <Link href="/defesa/lora" className={`${botaoSecCls} self-start`}>
-        Simulador LoRa
-      </Link>
+      <div className="flex flex-wrap gap-2">
+        <Link href="/defesa/lora" className={botaoSecCls}>
+          Simulador LoRa
+        </Link>
+        <Link href="/defesa/avulsas" className={botaoSecCls}>
+          Entradas avulsas
+        </Link>
+      </div>
       <Suspense
         fallback={
           <div className="h-32 animate-pulse rounded-[22px] bg-white" />
