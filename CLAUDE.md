@@ -20,7 +20,7 @@ Next.js (App Router, `src/app`) + TypeScript + Tailwind v4 + Vitest + Prettier. 
 ## Fluxo do repositório
 
 - A `main` é protegida por ruleset: nada de push direto; só PR com squash merge e histórico linear.
-- Checks obrigatórios (nomes exatos): `ci`, `CodeQL`, `pr-title`. A branch precisa estar atualizada com a `main` para mergear.
+- Checks obrigatórios (nomes exatos): `ci`, `CodeQL`, `pr-title`, `Vercel`. Cada PR precisa de 1 aprovação (admin tem bypass via PR). A branch precisa estar atualizada com a `main` para mergear.
 - O título do PR segue Conventional Commits (`feat:`, `fix:`, `chore:`...), pois vira a mensagem do squash.
 - Release (CD): tag `vX.Y.Z` dispara `release.yml`; o job de release espera aprovação do environment `production`. Tags `v*` são imutáveis, então corrija com uma nova versão.
 - Regras detalhadas: `docs/GOVERNANCA.md`.
