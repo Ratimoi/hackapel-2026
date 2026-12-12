@@ -205,18 +205,18 @@ Tudo é TypeScript (`strict`); sem `.js`/`.jsx`, exceto configs. Por domínio: `
 
 "Coberto" = há implementação e teste. **Nenhum requisito está concluído** até o critério ser executado no banco remoto e na interface.
 
-| Req   | Situação    | Lacuna                                                                                                                                                                       |
-| ----- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| RF-01 | Coberto     | —                                                                                                                                                                            |
-| RF-02 | Coberto     | — (migration `lacunas_p0`: checa bloqueio e dá mensagens claras)                                                                                                             |
-| RF-03 | **Parcial** | `/locais` consome `necessidades_ativas` (urgência, depois distância) e tem o botão "Ordenar por perto de mim"; falta o banco aplicar a regra de vencimento em 24 h da DEC-08 |
-| RF-04 | Coberto     | `reservar` usa `for update` (guarda estrutural no teste); a corrida entre duas sessões não cabe numa transação com rollback e é conferida à mão                              |
-| RF-05 | Coberto     | —                                                                                                                                                                            |
-| RF-06 | Coberto     | Teste de necessidade expirada incluído                                                                                                                                       |
-| RF-07 | Coberto     | —                                                                                                                                                                            |
-| RF-08 | Coberto     | —                                                                                                                                                                            |
-| RF-09 | **Parcial** | Detalhe do local usa os textos da DEC-09; mapa, Defesa Civil e transparência ainda mostram os rótulos antigos de `ORIGEM` (Felipe)                                           |
-| RF-17 | Coberto     | Chat na tela inicial (#61), testado num navegador a 375 px; `GEMINI_API_KEY` já está na Vercel (resposta com `fonte: ia`)                                                    |
+| Req   | Situação    | Lacuna                                                                                                                                                       |
+| ----- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| RF-01 | Coberto     | —                                                                                                                                                            |
+| RF-02 | Coberto     | — (migration `lacunas_p0`: checa bloqueio e dá mensagens claras)                                                                                             |
+| RF-03 | Coberto     | `/locais` consome `necessidades_ativas` (urgência, depois distância; urgente inclui vencimento em até 24 h, DEC-08) e tem o botão "Ordenar por perto de mim" |
+| RF-04 | Coberto     | `reservar` usa `for update` (guarda estrutural no teste); a corrida entre duas sessões não cabe numa transação com rollback e é conferida à mão              |
+| RF-05 | Coberto     | —                                                                                                                                                            |
+| RF-06 | Coberto     | Teste de necessidade expirada incluído                                                                                                                       |
+| RF-07 | Coberto     | —                                                                                                                                                            |
+| RF-08 | Coberto     | —                                                                                                                                                            |
+| RF-09 | **Parcial** | Detalhe do local usa os textos da DEC-09; mapa, Defesa Civil e transparência ainda mostram os rótulos antigos de `ORIGEM` (Felipe)                           |
+| RF-17 | Coberto     | Chat na tela inicial (#61), testado num navegador a 375 px; `GEMINI_API_KEY` já está na Vercel (resposta com `fonte: ia`)                                    |
 
 ### Situação do P1 (2026-12-12, depois de #54 a #62)
 
