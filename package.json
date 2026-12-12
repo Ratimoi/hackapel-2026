@@ -12,7 +12,7 @@
     "test:watch": "vitest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:db": "node scripts/test-db.mjs"
+    "test:db": "node supabase/tests/rodar.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

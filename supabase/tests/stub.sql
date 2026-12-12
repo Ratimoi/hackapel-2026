@@ -1,5 +1,5 @@
 -- Imita o mínimo do Supabase (papéis, auth.uid(), storage) para rodar migrações e testes
--- num Postgres descartável (PGlite). Usado por scripts/test-db.mjs; não vai para o Supabase.
+-- num Postgres descartável (PGlite). Usado por supabase/tests/rodar.mjs; não vai para o Supabase.
 create role anon nologin; create role authenticated nologin;
 create schema auth; create schema storage; create schema extensions;
 create table auth.users (id uuid primary key, email text, aud text, role text, raw_user_meta_data jsonb);

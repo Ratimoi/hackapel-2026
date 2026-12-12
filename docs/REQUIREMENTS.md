@@ -100,10 +100,10 @@ Os passos de voluntário, LoRa e painel público entram na jornada se o P1 estiv
 
 - **DEC-01 Foco:** hub de ajuda (o que **sai** da Defesa Civil para quem quer ajudar), não a plataforma completa de resiliência. Prevenção fica em P2.
 - **DEC-02 LoRa:** simulador em P1, hardware em P2. A demonstração nunca afirma integração física se só houver simulação.
-- **DEC-03 IA:** só onde há valor verificável, sempre com plano B determinístico; saída de IA nunca é dado oficial nem instrução de emergência. O assistente de linguagem natural já existe (ver [ASSISTENTE.md](ASSISTENTE.md)).
+- **DEC-03 IA:** só onde há valor verificável, sempre com plano B determinístico; saída de IA nunca é dado oficial nem instrução de emergência. O assistente de linguagem natural já existe (ver [README do assistente](../src/lib/assistente/README.md)).
 - **DEC-04 CPF:** só de informantes, em tabela separada legível apenas pelo próprio usuário e pela Defesa Civil; nunca em API pública, transparência ou logs. **Revisar a segurança antes da primeira migração que toque CPF.**
 - **DEC-05 Contrato:** é o esquema Supabase (RLS, tipos gerados) mais funções RPC para o que precisa de atomicidade (reservar, confirmar entrega). Sem API REST paralela.
-- **DEC-06 Responsáveis:** um dono por área, definido em [GOVERNANCA.md](GOVERNANCA.md).
+- **DEC-06 Responsáveis:** um dono por área, definido no [README](../README.md).
 - **DEC-07 Merge:** depende de autorização humana e dos checks obrigatórios; revisão de outra IA é opcional.
 
 ## Pendências conhecidas (núcleo P0)

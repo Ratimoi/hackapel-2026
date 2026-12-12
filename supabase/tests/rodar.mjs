@@ -4,7 +4,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const raiz = join(import.meta.dirname, "..", "supabase");
+const raiz = join(import.meta.dirname, "..");
 const migracoes = readdirSync(join(raiz, "migrations"))
   .filter((f) => f.endsWith(".sql"))
   .sort()
