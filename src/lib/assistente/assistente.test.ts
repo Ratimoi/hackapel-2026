@@ -101,6 +101,17 @@ describe("responder", () => {
     expect(JSON.stringify(mensagens)).not.toContain("12345678909");
   });
 
+  it("usa a IA mesmo quando o banco falha", async () => {
+    const gerar = vi.fn().mockResolvedValue("Veja a lista no site.");
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const resultado = await responder(
+      { pergunta: "Como doar?" },
+      { gerar, necessidades: () => Promise.reject(new Error("fora do ar")) },
+    );
+    expect(resultado.fonte).toBe("ia");
+    expect(gerar.mock.calls[0][0]).toMatch(/Nenhuma necessidade/);
+  });
+
   it("cai no FAQ quando a IA falha", async () => {
     const gerar = vi.fn().mockRejectedValue(new Error("sem chave"));
     vi.spyOn(console, "warn").mockImplementation(() => {});

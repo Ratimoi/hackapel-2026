@@ -73,8 +73,16 @@ export async function responder(
   pedido: PedidoAssistente,
   deps: Dependencias,
 ): Promise<RespostaAssistente> {
+  // Sem a lista do banco a IA ainda responde: a instrução manda não inventar itens.
+  let necessidades: NecessidadeResumo[] = [];
   try {
-    const instrucao = montarInstrucao(await deps.necessidades());
+    necessidades = await deps.necessidades();
+  } catch (erro) {
+    console.warn("[assistente] sem necessidades:", (erro as Error).message);
+  }
+
+  try {
+    const instrucao = montarInstrucao(necessidades);
     const conversa: Mensagem[] = [
       ...(pedido.historico ?? []),
       { papel: "usuario", texto: pedido.pergunta },
