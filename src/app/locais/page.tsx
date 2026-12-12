@@ -1,23 +1,38 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { MapaLocais } from "@/components/mapa-lazy";
+import { PertoDeMim } from "@/components/perto-de-mim";
 import { Etiqueta, Progresso } from "@/components/ui";
+import { lerOrigem, ordemDosLocais, type Coordenada } from "@/lib/ordenar";
 import { ORIGEM, SELO, TIPO_LOCAL } from "@/lib/rotulos";
 import { createClient } from "@/lib/supabase/server";
 
-async function Lista() {
+async function Lista({ origem }: { origem: Coordenada | null }) {
   const supabase = await createClient();
   // RLS já entrega só o que é público: necessidades ativas, no prazo e não atendidas.
-  const { data: locais } = await supabase
-    .from("locais")
-    .select(
-      "id, nome, tipo, endereco, lat, lng, selo, origem, necessidades(id, item, meta, entregue, validade)",
-    )
-    .order("criado_em", { ascending: false });
+  // RF-03: a ordem vem do banco (necessidades_ativas): urgentes, depois mais perto, depois vencimento.
+  const [{ data: locais }, { data: ativas }] = await Promise.all([
+    supabase
+      .from("locais")
+      .select(
+        "id, nome, tipo, endereco, lat, lng, selo, origem, necessidades(id, item, meta, entregue, validade)",
+      )
+      .order("criado_em", { ascending: false }),
+    supabase.rpc("necessidades_ativas", {
+      p_lat: origem?.lat,
+      p_lng: origem?.lng,
+    }),
+  ]);
 
-  const comNecessidade = (locais ?? []).filter(
-    (l) => l.necessidades.length > 0,
-  );
+  const ordem = ordemDosLocais(ativas ?? []);
+  const fim = ordem.size;
+  const comNecessidade = (locais ?? [])
+    .filter((l) => l.necessidades.length > 0)
+    .map((l) => ({ ...l, distanciaKm: ordem.get(l.id)?.distanciaKm ?? null }))
+    .sort(
+      (a, b) =>
+        (ordem.get(a.id)?.posicao ?? fim) - (ordem.get(b.id)?.posicao ?? fim),
+    );
 
   if (comNecessidade.length === 0)
     return (
@@ -64,6 +79,8 @@ async function Lista() {
               </Link>
               <p className="text-sm text-zinc-600">
                 {TIPO_LOCAL[l.tipo]} · {l.endereco ?? "Localização no mapa"}
+                {l.distanciaKm !== null &&
+                  ` · a ${l.distanciaKm.toFixed(1).replace(".", ",")} km`}
               </p>
               <div className="mt-1 flex flex-wrap gap-1">
                 <Etiqueta>{SELO[l.selo]}</Etiqueta>
@@ -85,12 +102,27 @@ async function Lista() {
   );
 }
 
-export default function LocaisPage() {
+async function Conteudo({
+  searchParams,
+}: {
+  searchParams: PageProps<"/locais">["searchParams"];
+}) {
+  const { lat, lng } = await searchParams;
+  const origem = lerOrigem(lat, lng);
+  return (
+    <>
+      <PertoDeMim ativo={origem !== null} />
+      <Lista origem={origem} />
+    </>
+  );
+}
+
+export default function LocaisPage({ searchParams }: PageProps<"/locais">) {
   return (
     <main className="mx-auto flex max-w-md flex-col gap-4 p-4">
       <h1 className="text-2xl font-semibold">Onde ajudar</h1>
       <Suspense fallback={<p className="text-sm">Carregando…</p>}>
-        <Lista />
+        <Conteudo searchParams={searchParams} />
       </Suspense>
     </main>
   );
