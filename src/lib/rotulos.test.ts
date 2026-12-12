@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { mensagemErro } from "@/lib/rotulos";
+import { mensagemErro, ORIGEM } from "@/lib/rotulos";
+
+describe("rótulos de origem (RF-09)", () => {
+  it.each([
+    ["simulado", "Simulado"],
+    ["real", "Dado real"],
+    ["pendente", "Pendente de validação"],
+  ])("exibe a origem %s como %s", (origem, rotulo) => {
+    expect(ORIGEM[origem]).toBe(rotulo);
+  });
+});
 
 describe("mensagemErro", () => {
   it("repassa mensagens levantadas pelas funções do banco", () => {
