@@ -1,6 +1,6 @@
 # Roteiro do pitch (5 min)
 
-Dono: Arthur (produto). A sequência detalhada da demonstração e o ensaio ficam em [TESTES_E_DEMO.md](TESTES_E_DEMO.md) (Victor); este arquivo traz tempos, falas e regras do que pode ser dito. Conceito e requisitos: [PROJETO.md](PROJETO.md).
+Dono: Arthur (produto). Tempos, falas, regras do que pode ser dito e o ensaio (Victor cuida do seed e das contas de teste). Conceito e requisitos: [PROJETO.md](PROJETO.md).
 
 ## Regra de ouro
 
@@ -43,7 +43,7 @@ Só cite números (doadores, toneladas, desabrigados) com fonte oficial conferid
 
 ### 3. Demonstração (2 min 30 s)
 
-Sequência e contas: [TESTES_E_DEMO.md, PR 3](TESTES_E_DEMO.md#pr-3--roteiro-e-ensaio). Personas em [PERSONAS.md](PERSONAS.md).
+Contas fictícias equivalentes às personas de [PERSONAS.md](PERSONAS.md): Camila (doadora), Neusa (informante e coordenadora) e Márcio (Defesa Civil); Valdir percorre a consulta pública sem conta. Neusa cadastra o local com foto e abre um pedido de dez garrafas; Camila reserva quatro e mostra o QR; Neusa confirma pelo código; repetem para as seis restantes e o pedido some da lista; Márcio pausa outro pedido e confere a auditoria.
 
 | Tempo       | Ação na tela                                                          | Fala curta                                                      |
 | ----------- | --------------------------------------------------------------------- | --------------------------------------------------------------- |
@@ -89,3 +89,9 @@ Tudo marcado como **simulado** (RF-09, DEC-09), resetado antes do pitch:
 - [ ] Ensaio cronometrado com quem vai falar (meta: 4 min 45 s).
 - [ ] Vídeo de reserva gravado.
 - [ ] Números do bloco 1 com fonte, ou retirados.
+
+## Antes de ensaiar
+
+- `npm test` e `npm run test:db` passam; `npm run test:db:concorrencia` repete a disputa de duas conexões pelo mesmo pedido (precisa de Bash, PostgreSQL 16+ e a extensão `dblink`).
+- Dois resets seguidos do seed reproduzem os cenários, com validades futuras e origem `simulado`.
+- Percorrer a jornada a 375 px, a lista sem login e a navegação por teclado. A lista serve de alternativa se o mapa-base falhar.

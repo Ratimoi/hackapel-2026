@@ -3,8 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-
-export type FormState = { error?: string; message?: string };
+import type { FormState } from "@/lib/form";
 
 function credentials(formData: FormData) {
   const email = String(formData.get("email") ?? "").trim();

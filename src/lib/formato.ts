@@ -11,6 +11,37 @@ export function dataHora(valor: string | Date) {
   });
 }
 
+/** "12/12" */
+export function dia(valor: string | Date) {
+  return new Date(valor).toLocaleDateString("pt-BR", {
+    timeZone: FUSO,
+    day: "2-digit",
+    month: "2-digit",
+  });
+}
+
+/** "sáb., 12/12, 09:00" */
+export function dataCurta(valor: string | Date) {
+  return new Date(valor).toLocaleString("pt-BR", {
+    timeZone: FUSO,
+    weekday: "short",
+    day: "2-digit",
+    month: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+/** "Expira em 8 h" / "Expira em 2 dias": quanto falta para a necessidade vencer. */
+export function rotuloExpira(validadeIso: string, agoraMs: number): string {
+  const restante = +new Date(validadeIso) - agoraMs;
+  if (restante <= 0) return "Expirado";
+  const horas = Math.max(1, Math.floor(restante / 3_600_000));
+  if (horas < 24) return `Expira em ${horas} h`;
+  const dias = Math.floor(horas / 24);
+  return `Expira em ${dias} ${dias === 1 ? "dia" : "dias"}`;
+}
+
 /** "em 3 h", "em 25 min", "vencido": para validade de pedidos e reservas. */
 export function prazo(valor: string | Date, agora = Date.now()) {
   const min = Math.round((+new Date(valor) - agora) / 60_000);

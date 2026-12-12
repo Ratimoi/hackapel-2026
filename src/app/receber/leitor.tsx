@@ -1,8 +1,9 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
-import { confirmarEntrega, type FormState } from "@/app/locais/actions";
+import { confirmarEntrega } from "@/app/locais/actions";
 import { Aviso, Campo, botaoCls, botaoSecCls, inputCls } from "@/components/ui";
+import type { FormState } from "@/lib/form";
 
 // BarcodeDetector ainda não está nos tipos do TypeScript.
 type Detector = {

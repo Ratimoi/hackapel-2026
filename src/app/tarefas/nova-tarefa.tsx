@@ -1,8 +1,9 @@
 "use client";
 
 import { useActionState } from "react";
-import { criarTarefa, type FormState } from "./actions";
+import { criarTarefa } from "./actions";
 import { Aviso, Campo, botaoCls, cartaoCls, inputCls } from "@/components/ui";
+import type { FormState } from "@/lib/form";
 
 export function NovaTarefa({
   locais,

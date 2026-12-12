@@ -3,18 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { mensagemErro } from "@/lib/rotulos";
-import { createClient } from "@/lib/supabase/server";
-
-export type FormState = { error?: string; message?: string };
-
-async function usuarioOuLogin() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
-  return supabase;
-}
+import type { FormState } from "@/lib/form";
+import { usuarioOuLogin } from "@/lib/supabase/sessao";
 
 export async function reservar(
   _prev: FormState,

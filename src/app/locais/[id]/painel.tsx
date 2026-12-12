@@ -1,56 +1,11 @@
 "use client";
 
 import { useActionState } from "react";
-import {
-  confirmarEntrega,
-  criarNecessidade,
-  reservar,
-  type FormState,
-} from "../actions";
+import { confirmarEntrega, criarNecessidade } from "../actions";
 import { Aviso, Campo, botaoCls, inputCls } from "@/components/ui";
+import type { FormState } from "@/lib/form";
 
 const inicial: FormState = {};
-
-export function FormReservar({
-  necessidade,
-  saldo,
-}: {
-  necessidade: string;
-  saldo: number;
-}) {
-  const [state, action, pending] = useActionState(reservar, inicial);
-  if (saldo <= 0)
-    return (
-      <p className="mt-3 rounded-2xl bg-[#ecedef] px-4 py-3 text-sm font-medium text-texto">
-        Tudo já está reservado. Se alguma reserva vencer, o saldo volta.
-      </p>
-    );
-  return (
-    <form action={action} className="mt-3 flex flex-col gap-2">
-      <input type="hidden" name="necessidade" value={necessidade} />
-      <Campo rotulo={`Quantidade que vou levar (até ${saldo})`}>
-        <input
-          name="quantidade"
-          type="number"
-          min={1}
-          max={saldo}
-          defaultValue={1}
-          required
-          inputMode="numeric"
-          className={inputCls}
-        />
-      </Campo>
-      <Aviso erro={state.error} mensagem={state.message} />
-      <button disabled={pending} className={botaoCls}>
-        {pending ? "Reservando…" : "Reservar e receber o QR"}
-      </button>
-      <p className="text-xs text-mudo">
-        A reserva vale por 2 horas. Você recebe um QR e um código de 6 dígitos
-        para mostrar na entrega.
-      </p>
-    </form>
-  );
-}
 
 export function FormNecessidade({ local }: { local: string }) {
   const [state, action, pending] = useActionState(criarNecessidade, inicial);

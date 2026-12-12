@@ -1,8 +1,9 @@
 "use client";
 
 import { useActionState } from "react";
-import { confirmarLote, registrarAvulsa, type FormState } from "./actions";
+import { confirmarLote, registrarAvulsa } from "./actions";
 import { Aviso, Campo, botaoCls, cartaoCls, inputCls } from "@/components/ui";
+import type { FormState } from "@/lib/form";
 
 export type Pedido = { id: string; rotulo: string };
 export type Pendente = { id: string; rotulo: string; quantidade: number };

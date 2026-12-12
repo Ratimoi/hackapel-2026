@@ -4,8 +4,7 @@ import { revalidatePath } from "next/cache";
 import { getPerfil } from "@/lib/perfil";
 import { mensagemErro } from "@/lib/rotulos";
 import { createClient } from "@/lib/supabase/server";
-
-export type FormState = { error?: string; message?: string };
+import type { FormState } from "@/lib/form";
 
 async function soDefesaCivil() {
   const { papel } = await getPerfil();

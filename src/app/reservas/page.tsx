@@ -1,18 +1,7 @@
 import { Suspense } from "react";
 import { ListaReservas, type ReservaTela } from "@/components/lista-reservas";
 import { createClient } from "@/lib/supabase/server";
-
-const dia = new Intl.DateTimeFormat("pt-BR", {
-  day: "2-digit",
-  month: "2-digit",
-});
-const diaHora = new Intl.DateTimeFormat("pt-BR", {
-  weekday: "short",
-  day: "2-digit",
-  month: "2-digit",
-  hour: "2-digit",
-  minute: "2-digit",
-});
+import { dia, dataCurta } from "@/lib/formato";
 
 async function Reservas() {
   const supabase = await createClient();
@@ -31,9 +20,9 @@ async function Reservas() {
     status: r.status as ReservaTela["status"],
     localNome: r.necessidade?.local?.nome ?? "—",
     localTipo: r.necessidade?.local?.tipo ?? "",
-    quando: dia.format(new Date(r.criado_em)),
+    quando: dia(r.criado_em),
     // A reserva vale 2 h (expira_em); depois disso o saldo volta ao pedido.
-    entregarAte: diaHora.format(new Date(r.expira_em)),
+    entregarAte: dataCurta(r.expira_em),
   }));
 
   return <ListaReservas reservas={reservas} />;

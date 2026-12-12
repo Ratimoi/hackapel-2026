@@ -30,14 +30,6 @@ export function Progresso({
   );
 }
 
-export function Etiqueta({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-[#ecedef] px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap text-texto">
-      {children}
-    </span>
-  );
-}
-
 export function Campo({
   rotulo,
   children,

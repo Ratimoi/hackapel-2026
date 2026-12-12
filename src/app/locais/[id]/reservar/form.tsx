@@ -1,7 +1,8 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { reservar, type FormState } from "../../actions";
+import { reservar } from "../../actions";
+import type { FormState } from "@/lib/form";
 
 const inicial: FormState = {};
 

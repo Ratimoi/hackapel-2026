@@ -1,9 +1,10 @@
 "use client";
 
 import { useActionState, useState, useTransition } from "react";
-import { criarLocal, type FormState } from "@/app/locais/actions";
+import { criarLocal } from "@/app/locais/actions";
 import { Aviso, Campo, botaoCls, botaoSecCls, inputCls } from "@/components/ui";
 import { createClient } from "@/lib/supabase/client";
+import type { FormState } from "@/lib/form";
 
 export function FormLocal() {
   const [state, action, pending] = useActionState(
