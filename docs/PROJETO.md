@@ -59,7 +59,7 @@ OK;L12;ARROZ
 
 ### IA
 
-Atrás de uma interface única, sempre com plano B determinístico: (1) assistente para quem quer ajudar (já existe, [README](../src/lib/assistente/README.md)); (2) apoio à Defesa Civil: locais duplicados e pedidos fora do padrão; (3) estimativa de metas pelo Projeto Esfera (P2).
+Atrás de uma interface única, sempre com plano B determinístico: (1) **assistente para quem quer ajudar**, a IA obrigatória do edital (RF-17, P0; API pronta e testada com chave real, falta o chat na tela; ver [README](../src/lib/assistente/README.md)); (2) apoio à Defesa Civil: locais duplicados e pedidos fora do padrão; (3) estimativa de metas pelo Projeto Esfera (P2).
 
 ### Fora do escopo
 
@@ -80,6 +80,7 @@ Dinheiro/Pix, organizar mensagens do WhatsApp (a COINPEL já faz), cadastro pré
 | RF-07 | Defesa Civil vê todos os locais e **pausa, edita ou remove** qualquer local, necessidade ou tarefa, sem aprovação prévia dos demais. |
 | RF-08 | Necessidade de **medicamento** nunca aparece na lista pública nem para doadores; só a Defesa Civil a vê.                             |
 | RF-09 | Todo dado exibido indica se é **real, simulado ou pendente de validação**; dados de demonstração são marcados como simulados.        |
+| RF-17 | **Assistente de IA** no início do site responde como doar ou ser voluntário, com as regras da Defesa Civil e plano B por FAQ.        |
 
 ### P1 — se o P0 estiver estável
 
@@ -99,17 +100,18 @@ Dinheiro/Pix, organizar mensagens do WhatsApp (a COINPEL já faz), cadastro pré
 
 Execute cada critério antes de marcar o requisito como concluído.
 
-| Req   | Critério                                                                                                                                                                                     |
-| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| RF-01 | Dado um informante autenticado, ao enviar tipo, localização e foto, o local aparece no mapa com autor e selo "Informado". Sem foto ou sem login, a criação é rejeitada com mensagem de erro. |
-| RF-02 | Necessidade exige item, meta > 0 e validade futura. Valores inválidos são rejeitados.                                                                                                        |
-| RF-03 | A lista mostra apenas necessidades ativas (não expiradas, não pausadas, meta não atingida), ordenadas por urgência e depois por distância quando houver localização.                         |
-| RF-04 | Reservar mais que o saldo (meta − reservado − entregue) é rejeitado, inclusive com duas reservas concorrentes. Cada reserva gera QR e código únicos.                                         |
-| RF-05 | Escanear ou digitar um código válido confirma a reserva uma única vez. Reutilizar o mesmo código não aumenta a meta. Só o coordenador do local confirma.                                     |
-| RF-06 | Ao atingir a meta, expirar ou pausar, o item some da lista pública sem ação manual (exceto a pausa). O saldo exibido nunca é negativo.                                                       |
-| RF-07 | Perfil Defesa Civil altera ou remove qualquer item; as ações ficam registradas (quem, quando, o quê). Um informante que teve locais removidos perde a permissão de criar.                    |
-| RF-08 | Anônimo e doador autenticado não recebem necessidades de medicamento por nenhuma rota. Isso é imposto por RLS, não só pela interface.                                                        |
-| RF-09 | Nenhuma tela da demonstração apresenta dado simulado sem o rótulo "simulado"; dados reais citam a fonte e a data.                                                                            |
+| Req   | Critério                                                                                                                                                                                                                                                                                                         |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RF-01 | Dado um informante autenticado, ao enviar tipo, localização e foto, o local aparece no mapa com autor e selo "Informado". Sem foto ou sem login, a criação é rejeitada com mensagem de erro.                                                                                                                     |
+| RF-02 | Necessidade exige item, meta > 0 e validade futura. Valores inválidos são rejeitados.                                                                                                                                                                                                                            |
+| RF-03 | A lista mostra apenas necessidades ativas (não expiradas, não pausadas, meta não atingida), ordenadas por urgência e depois por distância quando houver localização.                                                                                                                                             |
+| RF-04 | Reservar mais que o saldo (meta − reservado − entregue) é rejeitado, inclusive com duas reservas concorrentes. Cada reserva gera QR e código únicos.                                                                                                                                                             |
+| RF-05 | Escanear ou digitar um código válido confirma a reserva uma única vez. Reutilizar o mesmo código não aumenta a meta. Só o coordenador do local confirma.                                                                                                                                                         |
+| RF-06 | Ao atingir a meta, expirar ou pausar, o item some da lista pública sem ação manual (exceto a pausa). O saldo exibido nunca é negativo.                                                                                                                                                                           |
+| RF-07 | Perfil Defesa Civil altera ou remove qualquer item; as ações ficam registradas (quem, quando, o quê). Um informante que teve locais removidos perde a permissão de criar.                                                                                                                                        |
+| RF-08 | Anônimo e doador autenticado não recebem necessidades de medicamento por nenhuma rota. Isso é imposto por RLS, não só pela interface.                                                                                                                                                                            |
+| RF-09 | Nenhuma tela da demonstração apresenta dado simulado sem o rótulo "simulado"; dados reais citam a fonte e a data.                                                                                                                                                                                                |
+| RF-17 | Na tela inicial, uma pergunta sobre como doar ou ser voluntário recebe resposta em até 10 s. Pedidos de remédio ou Pix são recusados com orientação. Sem chave, com a API fora ou com o banco fora, a resposta vem do FAQ, sem erro na tela. CPF, telefone e e-mail são removidos antes de sair para o provedor. |
 
 ### Não funcionais
 
@@ -122,14 +124,15 @@ Execute cada critério antes de marcar o requisito como concluído.
 
 ### Jornada de demonstração
 
-1. Informante cria um local com foto e abre uma necessidade e uma tarefa.
-2. Cidadão vê no mapa, reserva parte e recebe o QR.
-3. Coordenador escaneia; a barra avança; ao atingir a meta o item sai sozinho.
-4. Voluntário reserva vaga e faz check-in.
-5. Mensagem LoRa (real ou simulada) cria um local novo.
-6. Defesa Civil vê tudo no mapa e pausa um item; o painel público atualiza.
+1. Cidadão pergunta ao assistente de IA como pode ajudar.
+2. Informante cria um local com foto e abre uma necessidade e uma tarefa.
+3. Cidadão vê no mapa, reserva parte e recebe o QR.
+4. Coordenador escaneia; a barra avança; ao atingir a meta o item sai sozinho.
+5. Voluntário reserva vaga e faz check-in.
+6. Mensagem LoRa (real ou simulada) cria um local novo.
+7. Defesa Civil vê tudo no mapa e pausa um item; o painel público atualiza.
 
-Os passos 4 a 6 entram se o P1 estiver estável.
+Os passos 5 a 7 entram se o P1 estiver estável.
 
 ## 3. Decisões vigentes
 
@@ -143,14 +146,14 @@ Os passos 4 a 6 entram se o P1 estiver estável.
 
 ### Perguntas em aberto
 
-| #   | Pergunta                                                                    | Bloqueia                    |
-| --- | --------------------------------------------------------------------------- | --------------------------- |
-| Q1  | Formato dos dados repassados pela COINPEL (API, planilha, webhook, campos). | Integração (P2)             |
-| Q2  | ONGs e paróquias podem ser pontos de coleta?                                | Tipos de local              |
-| Q3  | API de IA externa conta como software livre? (Arthur verifica)              | Provedor de IA (RF-15)      |
-| Q4  | Defesa Civil aceita publicação sem aprovação prévia, com selo "informado"?  | RF-01/RF-11                 |
-| Q5  | A Defesa Civil terá rádios LoRa? Quem os usaria?                            | Escopo real do LoRa (RF-14) |
-| Q6  | Prazo padrão de validade de uma necessidade (hipótese: 24 h).               | RF-02, RF-06                |
+| #   | Pergunta                                                                                                                        | Bloqueia                    |
+| --- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| Q1  | Formato dos dados repassados pela COINPEL (API, planilha, webhook, campos).                                                     | Integração (P2)             |
+| Q2  | ONGs e paróquias podem ser pontos de coleta?                                                                                    | Tipos de local              |
+| Q3  | API de IA externa conta como software livre? **Respondida para o protótipo:** a organização liberou a API do Gemini no chatbot. | Provedor de IA (RF-15/17)   |
+| Q4  | Defesa Civil aceita publicação sem aprovação prévia, com selo "informado"?                                                      | RF-01/RF-11                 |
+| Q5  | A Defesa Civil terá rádios LoRa? Quem os usaria?                                                                                | Escopo real do LoRa (RF-14) |
+| Q6  | Prazo padrão de validade de uma necessidade (hipótese: 24 h).                                                                   | RF-02, RF-06                |
 
 ### Pendências conhecidas (núcleo P0)
 
@@ -169,7 +172,7 @@ Os passos 4 a 6 entram se o P1 estiver estável.
 | RPCs: `criar_local`, `criar_necessidade`, `editar_necessidade`, `reservar`, `cancelar_reserva`, `confirmar_entrega`, `alterar_status_*`, `definir_papel`, `desbloquear_criacao`, `liberar_reservas_vencidas` | RPCs de tarefas, confirmação do local, entrada avulsa, lote, renovar validade, mensagens LoRa     |
 | Decisões da Defesa Civil travadas; reservas com prazo, expiração e limite de 5 por pessoa                                                                                                                    | Concorrência real de reservas testada (o teste é sequencial)                                      |
 | Bucket de fotos com política por usuário                                                                                                                                                                     | Leitura pública controlada das fotos, miniaturas                                                  |
-| Assistente de IA com plano B sem banco                                                                                                                                                                       | IA de apoio à Defesa Civil (RF-15)                                                                |
+| Assistente de IA (RF-17): rota `/api/assistente`, Gemini, regras, FAQ, plano B sem banco, limite por visitante, testes                                                                                       | Chat na tela inicial; `GEMINI_API_KEY` na Vercel; IA de apoio à Defesa Civil (RF-15)              |
 | Telas de exemplo (locais, reservas+QR, painel, defesa, mapa Leaflet)                                                                                                                                         | Design final, PWA/offline, transparência, LoRa, IA de apoio                                       |
 | CI, CodeQL, testes de banco (`npm run test:db`), `seed.sql` simulado                                                                                                                                         | Testes por domínio; confirmar que o seed roda do zero                                             |
 
@@ -203,6 +206,7 @@ Tudo é TypeScript (`strict`); sem `.js`/`.jsx`, exceto configs. Por domínio: `
 | RF-07 | Coberto     | —                                                                                                             |
 | RF-08 | Coberto     | —                                                                                                             |
 | RF-09 | **Parcial** | Banco pronto (`fonte`, `verificado_em`, `definir_origem`); falta a interface exibir                           |
+| RF-17 | **Parcial** | API pronta e testada (20 testes, chave real); falta o chat na tela inicial (Felipe) e a chave na Vercel       |
 
 ### Fases
 
@@ -228,7 +232,7 @@ Cada tarefa tem o dono da área (README) e só é marcada como concluída após 
 
 **Fase 3 — P1:** tarefas e check-in (RF-10) → selos (RF-11) → transparência (RF-12) → simulador LoRa (RF-14) → offline (RF-13, exige idempotência em 1.4/1.5) → IA de apoio (RF-15) → entrada avulsa e lote (RF-16).
 
-**Fase 4 — P2**, só com folga. **Fase 5 — estabilização:** congelar funcionalidades, QA ponta a ponta da jornada, README reproduzível, pitch.
+**Fase 4 — P2**, só com folga. **Fase 5 — estabilização:** congelar funcionalidades, QA ponta a ponta da jornada, README reproduzível, pitch. Cenários de teste, dados simulados e ensaio da demo: [TESTES_E_DEMO.md](TESTES_E_DEMO.md), com as [personas](PERSONAS.md).
 
 ### Riscos
 
