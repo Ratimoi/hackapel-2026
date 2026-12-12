@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Icone, Selo } from "./local-ui";
 import { PertoDeMim } from "./perto-de-mim";
+import { Segmentado } from "./segmentado";
 
 export type PedidoTela = {
   id: string;
@@ -65,29 +66,15 @@ export function ListaFalta({
 
         <div className="flex flex-col gap-2">
           <b className="text-xs tracking-wider text-mudo">ORDENAR POR</b>
-          <div className="flex gap-0.5 rounded-[14px] bg-[rgba(120,120,128,.14)] p-[3px]">
-            {(
-              [
-                ["urgencia", "Urgência"],
-                ["distancia", "Distância"],
-              ] as const
-            ).map(([id, rotulo]) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={ordem === id}
-                disabled={id === "distancia" && !porPerto}
-                onClick={() => setOrdem(id)}
-                className={`flex-1 rounded-[11px] px-1.5 py-2 text-[13px] disabled:opacity-50 ${
-                  ordem === id
-                    ? "bg-white font-bold text-tinta shadow-[0_1px_4px_rgba(30,45,70,.14)]"
-                    : "font-medium text-texto"
-                }`}
-              >
-                {rotulo}
-              </button>
-            ))}
-          </div>
+          <Segmentado
+            compacto
+            valor={ordem}
+            onChange={setOrdem}
+            opcoes={[
+              { id: "urgencia", rotulo: "Urgência" },
+              { id: "distancia", rotulo: "Distância", desabilitada: !porPerto },
+            ]}
+          />
           {!porPerto && <PertoDeMim ativo={false} rota="/locais/o-que-falta" />}
         </div>
 
