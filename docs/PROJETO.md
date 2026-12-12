@@ -104,13 +104,13 @@ Execute cada critério antes de marcar o requisito como concluído.
 | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | RF-01 | Dado um informante autenticado, ao enviar tipo, localização e foto, o local aparece no mapa com autor e selo "Informado". Sem foto ou sem login, a criação é rejeitada com mensagem de erro.                                                                                                                     |
 | RF-02 | Necessidade exige item, meta > 0 e validade futura. Valores inválidos são rejeitados.                                                                                                                                                                                                                            |
-| RF-03 | A lista mostra apenas necessidades ativas (não expiradas, não pausadas, meta não atingida), ordenadas por urgência e depois por distância quando houver localização.                                                                                                                                             |
+| RF-03 | A lista mostra apenas necessidades ativas (não expiradas, não pausadas, meta não atingida), ordenadas por urgência (DEC-08) e depois por distância quando houver localização.                                                                                                                                    |
 | RF-04 | Reservar mais que o saldo (meta − reservado − entregue) é rejeitado, inclusive com duas reservas concorrentes. Cada reserva gera QR e código únicos.                                                                                                                                                             |
 | RF-05 | Escanear ou digitar um código válido confirma a reserva uma única vez. Reutilizar o mesmo código não aumenta a meta. Só o coordenador do local confirma.                                                                                                                                                         |
 | RF-06 | Ao atingir a meta, expirar ou pausar, o item some da lista pública sem ação manual (exceto a pausa). O saldo exibido nunca é negativo.                                                                                                                                                                           |
 | RF-07 | Perfil Defesa Civil altera ou remove qualquer item; as ações ficam registradas (quem, quando, o quê). Um informante que teve locais removidos perde a permissão de criar.                                                                                                                                        |
 | RF-08 | Anônimo e doador autenticado não recebem necessidades de medicamento por nenhuma rota. Isso é imposto por RLS, não só pela interface.                                                                                                                                                                            |
-| RF-09 | Nenhuma tela da demonstração apresenta dado simulado sem o rótulo "simulado"; dados reais citam a fonte e a data.                                                                                                                                                                                                |
+| RF-09 | Nenhuma tela da demonstração apresenta dado simulado sem o rótulo "simulado"; dados reais citam a fonte e a data, com os textos da DEC-09.                                                                                                                                                                       |
 | RF-17 | Na tela inicial, uma pergunta sobre como doar ou ser voluntário recebe resposta em até 10 s. Pedidos de remédio ou Pix são recusados com orientação. Sem chave, com a API fora ou com o banco fora, a resposta vem do FAQ, sem erro na tela. CPF, telefone e e-mail são removidos antes de sair para o provedor. |
 
 ### Não funcionais
@@ -143,17 +143,27 @@ Os passos 5 a 7 entram se o P1 estiver estável.
 - **DEC-05 Contrato:** é o esquema Supabase (RLS, tipos gerados) mais funções RPC para o que precisa de atomicidade (reservar, confirmar entrega). Sem API REST paralela.
 - **DEC-06 Responsáveis:** um dono por área, definido no [README](../README.md).
 - **DEC-07 Merge:** depende de autorização humana e dos checks obrigatórios; revisão de outra IA é opcional.
+- **DEC-08 Urgente** (produto, 2026-12-12): uma necessidade é urgente se **foi marcada** pelo coordenador ou pela Defesa Civil **ou** se **vence em até 24 h com saldo aberto**. A regra é calculada no banco (`necessidades_ativas`), e o filtro "Urgente", a ordenação e o destaque na tela usam esse mesmo campo; a tela não recalcula. Alternativa rejeitada: só a marcação manual (vencimento próximo passaria despercebido) ou só a regra de 48 h (o coordenador não conseguiria sinalizar uma falta crítica).
+- **DEC-09 Rótulos de origem (RF-09)** (produto, 2026-12-12): sempre em texto, nunca só por cor, em mapa, lista, detalhe, reservas e painel da Defesa Civil.
+
+  | Origem     | Rótulo exibido                                      | Observação                                                           |
+  | ---------- | --------------------------------------------------- | -------------------------------------------------------------------- |
+  | `simulado` | **Simulado · dado de demonstração**                 | Todo o seed e todo dado criado na demonstração                       |
+  | `real`     | **Verificado em {dd/mm} às {hh}h · Fonte: {fonte}** | Ex.: "Verificado em 12/12 às 14h · Fonte: Defesa Civil"              |
+  | `pendente` | **Aguardando confirmação**                          | Também usado se um dado `real` chegar sem `fonte` (proteção da tela) |
+
+- **DEC-10 Provedor de IA** (2026-12-12): a organização liberou a API do Gemini no chatbot do protótipo (responde a Q3 para o protótipo). Software livre fica para depois do evento.
 
 ### Perguntas em aberto
 
-| #   | Pergunta                                                                                                                        | Bloqueia                    |
-| --- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| Q1  | Formato dos dados repassados pela COINPEL (API, planilha, webhook, campos).                                                     | Integração (P2)             |
-| Q2  | ONGs e paróquias podem ser pontos de coleta?                                                                                    | Tipos de local              |
-| Q3  | API de IA externa conta como software livre? **Respondida para o protótipo:** a organização liberou a API do Gemini no chatbot. | Provedor de IA (RF-15/17)   |
-| Q4  | Defesa Civil aceita publicação sem aprovação prévia, com selo "informado"?                                                      | RF-01/RF-11                 |
-| Q5  | A Defesa Civil terá rádios LoRa? Quem os usaria?                                                                                | Escopo real do LoRa (RF-14) |
-| Q6  | Prazo padrão de validade de uma necessidade (hipótese: 24 h).                                                                   | RF-02, RF-06                |
+| #   | Pergunta                                                                                                                                 | Bloqueia                    |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| Q1  | Formato dos dados repassados pela COINPEL (API, planilha, webhook, campos).                                                              | Integração (P2)             |
+| Q2  | ONGs e paróquias podem ser pontos de coleta?                                                                                             | Tipos de local              |
+| Q3  | API de IA externa conta como software livre? **Respondida para o protótipo:** a organização liberou a API do Gemini no chatbot (DEC-10). | Provedor de IA (RF-15/17)   |
+| Q4  | Defesa Civil aceita publicação sem aprovação prévia, com selo "informado"?                                                               | RF-01/RF-11                 |
+| Q5  | A Defesa Civil terá rádios LoRa? Quem os usaria?                                                                                         | Escopo real do LoRa (RF-14) |
+| Q6  | Prazo padrão de validade de uma necessidade (hipótese: 24 h).                                                                            | RF-02, RF-06                |
 
 ### Pendências conhecidas (núcleo P0)
 
@@ -195,18 +205,18 @@ Tudo é TypeScript (`strict`); sem `.js`/`.jsx`, exceto configs. Por domínio: `
 
 "Coberto" = há implementação e teste. **Nenhum requisito está concluído** até o critério ser executado no banco remoto e na interface.
 
-| Req   | Situação    | Lacuna                                                                                                        |
-| ----- | ----------- | ------------------------------------------------------------------------------------------------------------- |
-| RF-01 | Coberto     | —                                                                                                             |
-| RF-02 | Coberto     | — (migration `lacunas_p0`: checa bloqueio e dá mensagens claras)                                              |
-| RF-03 | Coberto     | `/locais` consome `necessidades_ativas` (urgência, depois distância) e tem o botão "Ordenar por perto de mim" |
-| RF-04 | Coberto     | `reservar` usa `for update`, mas o teste de concorrência é sequencial                                         |
-| RF-05 | Coberto     | —                                                                                                             |
-| RF-06 | Coberto     | Teste de necessidade expirada incluído                                                                        |
-| RF-07 | Coberto     | —                                                                                                             |
-| RF-08 | Coberto     | —                                                                                                             |
-| RF-09 | **Parcial** | Banco pronto (`fonte`, `verificado_em`, `definir_origem`); falta a interface exibir                           |
-| RF-17 | **Parcial** | API pronta e testada (20 testes, chave real); falta o chat na tela inicial (Felipe) e a chave na Vercel       |
+| Req   | Situação    | Lacuna                                                                                                                                                                       |
+| ----- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RF-01 | Coberto     | —                                                                                                                                                                            |
+| RF-02 | Coberto     | — (migration `lacunas_p0`: checa bloqueio e dá mensagens claras)                                                                                                             |
+| RF-03 | **Parcial** | `/locais` consome `necessidades_ativas` (urgência, depois distância) e tem o botão "Ordenar por perto de mim"; falta o banco aplicar a regra de vencimento em 24 h da DEC-08 |
+| RF-04 | Coberto     | `reservar` usa `for update`, mas o teste de concorrência é sequencial                                                                                                        |
+| RF-05 | Coberto     | —                                                                                                                                                                            |
+| RF-06 | Coberto     | Teste de necessidade expirada incluído                                                                                                                                       |
+| RF-07 | Coberto     | —                                                                                                                                                                            |
+| RF-08 | Coberto     | —                                                                                                                                                                            |
+| RF-09 | **Parcial** | Banco pronto (`fonte`, `verificado_em`, `definir_origem`); falta a interface exibir os rótulos da DEC-09                                                                     |
+| RF-17 | **Parcial** | API pronta e testada (20 testes, chave real); falta o chat na tela inicial (Felipe) e a chave na Vercel                                                                      |
 
 ### Fases
 
