@@ -1,16 +1,16 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import type { PontoMapa } from "./mapa";
+import type { ComponentProps } from "react";
 
 // Leaflet usa `window`: só carrega no navegador.
 const Mapa = dynamic(() => import("./mapa"), {
   ssr: false,
   loading: () => (
-    <div className="h-72 w-full animate-pulse rounded bg-zinc-100" />
+    <div className="h-full min-h-72 w-full animate-pulse bg-[#efebe3]" />
   ),
 });
 
-export function MapaLocais({ pontos }: { pontos: PontoMapa[] }) {
-  return <Mapa pontos={pontos} />;
+export function MapaLocais(props: ComponentProps<typeof Mapa>) {
+  return <Mapa {...props} />;
 }

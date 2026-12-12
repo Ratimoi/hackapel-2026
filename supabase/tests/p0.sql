@@ -620,6 +620,19 @@ begin
     raise exception 'FALHA: tabela nova nasceu com escrita para anon/authenticated';
   end if;
   drop table public.zz_futura;
+
+  ---------------------------------------------------------------- RF-04/05 concorrência (guarda estrutural)
+  -- Uma transação com ROLLBACK não prova corrida entre duas sessões. O que garante a
+  -- atomicidade é o bloqueio de linha dentro das funções; este teste falha se alguém o
+  -- remover. A corrida real é conferida à mão (ver docs/PROJETO.md).
+  if exists (
+    select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+     where n.nspname = 'public'
+       and p.proname in ('reservar', 'confirmar_entrega', 'cancelar_reserva')
+       and pg_get_functiondef(p.oid) !~* 'for update'
+  ) then
+    raise exception 'FALHA: RF-04/05 função de reserva sem select ... for update';
+  end if;
 end;
 $$;
 

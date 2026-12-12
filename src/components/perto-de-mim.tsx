@@ -41,7 +41,7 @@ export function PertoDeMim({ ativo }: { ativo: boolean }) {
           type="button"
           onClick={usarLocalizacao}
           disabled={buscando}
-          className="rounded border border-zinc-400 px-3 py-2 text-sm font-medium"
+          className="rounded-full bg-white px-3.5 py-2 text-[12.5px] font-semibold text-tinta shadow-[0_1px_4px_rgba(30,45,70,.14)] disabled:opacity-50"
         >
           {buscando ? "Buscando…" : "Ordenar por perto de mim"}
         </button>
@@ -49,7 +49,7 @@ export function PertoDeMim({ ativo }: { ativo: boolean }) {
           <button
             type="button"
             onClick={() => router.push("/locais")}
-            className="rounded px-3 py-2 text-sm underline"
+            className="rounded-full px-3 py-2 text-[12.5px] font-medium text-azul"
           >
             Por urgência
           </button>
