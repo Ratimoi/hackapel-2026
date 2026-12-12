@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Icone } from "./local-ui";
+import { Segmentado } from "./segmentado";
 
 export type ReservaTela = {
   id: string;
@@ -90,28 +91,14 @@ export function ListaReservas({ reservas }: { reservas: ReservaTela[] }) {
       <section className="vidro flex flex-col gap-3.5 rounded-[28px] p-[22px]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl leading-tight font-bold">Minhas reservas</h1>
-          <div className="flex gap-0.5 rounded-[14px] bg-[rgba(120,120,128,.14)] p-[3px]">
-            {(
-              [
-                ["ativas", `Ativas ${ativas.length}`],
-                ["historico", "Histórico"],
-              ] as const
-            ).map(([id, rotulo]) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={aba === id}
-                onClick={() => setAba(id)}
-                className={`rounded-[11px] px-4 py-2 text-[13px] ${
-                  aba === id
-                    ? "bg-white font-bold text-tinta shadow-[0_1px_4px_rgba(30,45,70,.14)]"
-                    : "font-medium text-texto"
-                }`}
-              >
-                {rotulo}
-              </button>
-            ))}
-          </div>
+          <Segmentado
+            valor={aba}
+            onChange={setAba}
+            opcoes={[
+              { id: "ativas", rotulo: `Ativas ${ativas.length}` },
+              { id: "historico", rotulo: "Histórico" },
+            ]}
+          />
         </div>
 
         {aba === "historico" ? (
