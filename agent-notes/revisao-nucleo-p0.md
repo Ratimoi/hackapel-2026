@@ -8,8 +8,8 @@
 
 ## Bloqueadores
 
-- [ ] **B1. O coordenador desfaz a decisão da Defesa Civil.** Em `alterar_status_local` e `alterar_status_necessidade`, só `removido`/`removida` exige Defesa Civil. Quem coordena pode chamar `p_status = 'ativo'`/`'ativa'` e reativar o que a Defesa Civil pausou ou removeu, pois a linha em `coordenadores_local` continua existindo. Quebra o RF-07 e a DEC-01. Correção sugerida: guardar quem alterou o status (ou um flag `travado_pela_dc`) e só a Defesa Civil sai de `pausado`/`removido` quando foi ela quem pôs. Falta teste.
-- [ ] **B2. A Defesa Civil se bloqueia ao remover um local que ela mesma criou.** `alterar_status_local` marca `bloqueado_de_criar` em `criado_por` sem olhar o papel, e `criar_local` recusa quem está bloqueado. Não existe função para desbloquear (`definir_papel` não mexe na coluna). Correção sugerida: não bloquear `defesa_civil` e criar `desbloquear_criacao(p_user)`.
+- [x] **B1 (corrigido em `20261212190000_corrige_b1_b2.sql`). O coordenador desfaz a decisão da Defesa Civil.** Em `alterar_status_local` e `alterar_status_necessidade`, só `removido`/`removida` exige Defesa Civil. Quem coordena pode chamar `p_status = 'ativo'`/`'ativa'` e reativar o que a Defesa Civil pausou ou removeu, pois a linha em `coordenadores_local` continua existindo. Quebra o RF-07 e a DEC-01. Correção sugerida: guardar quem alterou o status (ou um flag `travado_pela_dc`) e só a Defesa Civil sai de `pausado`/`removido` quando foi ela quem pôs. Falta teste.
+- [x] **B2 (corrigido na mesma migração; nova `desbloquear_criacao`). A Defesa Civil se bloqueia ao remover um local que ela mesma criou.** `alterar_status_local` marca `bloqueado_de_criar` em `criado_por` sem olhar o papel, e `criar_local` recusa quem está bloqueado. Não existe função para desbloquear (`definir_papel` não mexe na coluna). Correção sugerida: não bloquear `defesa_civil` e criar `desbloquear_criacao(p_user)`.
 
 ## Pontos importantes
 
