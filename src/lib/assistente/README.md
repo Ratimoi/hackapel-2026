@@ -44,7 +44,25 @@ Chave gratuita em https://aistudio.google.com/apikey. Na Vercel, cadastrar a mes
 3. Remove CPF, telefone e e-mail do texto antes de enviar ao Gemini (no plano gratuito, o Google pode usar o conteúdo enviado).
 4. Se a chave faltar, a API falhar, demorar mais de 10 s ou a cota acabar, responde pelo FAQ fixo (`faq.ts`). A rota nunca devolve erro por causa da IA.
 
-## Pendências
+## Estado
+
+**Pronto (na `main`):**
+
+- Rota pública com validação, limite por visitante e remoção de dados pessoais.
+- Gemini `gemini-3.5-flash-lite` (o `gemini-2.5-flash` não está mais disponível para contas novas).
+- Plano B por FAQ, inclusive se o banco cair: sem a lista de necessidades a IA ainda responde, sem inventar itens.
+- Leitura das necessidades ativas do Supabase, sem medicamentos.
+- 20 testes em `assistente.test.ts`.
+
+**Testado com chave real** (12/12): remédio e Pix recusados, voluntário com caminhonete orientado a reservar vaga, telefone removido antes de ir ao Google, pergunta fora do tema recusada. Todas com `fonte: "ia"`.
+
+**Falta:**
+
+- **Chat na tela inicial**: nenhuma página chama a rota ainda (tela: dono de `src/app/`).
+- **`GEMINI_API_KEY` na Vercel**: sem ela, o site publicado responde só pelo FAQ.
+- Respostas às vezes passam de 5 frases e repetem os telefones de emergência; ajustar a instrução em `regras.ts`.
+
+## Pendências técnicas
 
 - `buscarNecessidadesAtivas()` lê `necessidades` do Supabase com a sessão do visitante (nunca a `service_role`). O filtro `categoria <> medicamento` é explícito: se quem pergunta for da Defesa Civil, a RLS devolveria medicamentos, e eles não podem ir ao Gemini.
 - O limite por visitante fica em memória: na Vercel cada instância tem o seu, então é uma proteção aproximada.
