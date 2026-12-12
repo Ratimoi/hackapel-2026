@@ -1,0 +1,136 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { mensagemErro } from "@/lib/rotulos";
+import { createClient } from "@/lib/supabase/server";
+
+export type FormState = { error?: string; message?: string };
+
+async function usuarioOuLogin() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+  return supabase;
+}
+
+export async function reservar(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const supabase = await usuarioOuLogin();
+  const quantidade = Number(formData.get("quantidade"));
+  if (!Number.isInteger(quantidade) || quantidade <= 0)
+    return { error: "Informe uma quantidade maior que zero." };
+
+  const { error } = await supabase.rpc("reservar", {
+    p_necessidade: String(formData.get("necessidade")),
+    p_quantidade: quantidade,
+  });
+  if (error) return { error: mensagemErro(error) };
+
+  revalidatePath("/locais", "layout");
+  redirect("/reservas");
+}
+
+export async function cancelarReserva(formData: FormData) {
+  const supabase = await usuarioOuLogin();
+  await supabase.rpc("cancelar_reserva", {
+    p_reserva: String(formData.get("reserva")),
+  });
+  revalidatePath("/reservas");
+  revalidatePath("/locais", "layout");
+}
+
+export async function criarNecessidade(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const supabase = await usuarioOuLogin();
+  const horas = Number(formData.get("horas"));
+  const meta = Number(formData.get("meta"));
+  if (!Number.isInteger(meta) || meta <= 0)
+    return { error: "A meta precisa ser maior que zero." };
+  if (!Number.isFinite(horas) || horas <= 0)
+    return { error: "Informe por quantas horas o pedido vale." };
+
+  const { error } = await supabase.rpc("criar_necessidade", {
+    p_local: String(formData.get("local")),
+    p_item: String(formData.get("item") ?? ""),
+    p_categoria: formData.get("medicamento") ? "medicamento" : "geral",
+    p_meta: meta,
+    p_validade: new Date(Date.now() + horas * 3600_000).toISOString(),
+  });
+  if (error) return { error: mensagemErro(error) };
+
+  revalidatePath("/locais", "layout");
+  return { message: "Necessidade aberta." };
+}
+
+export async function alterarStatusNecessidade(formData: FormData) {
+  const supabase = await usuarioOuLogin();
+  await supabase.rpc("alterar_status_necessidade", {
+    p_id: String(formData.get("id")),
+    p_status: String(formData.get("status")),
+  });
+  revalidatePath("/locais", "layout");
+  revalidatePath("/defesa");
+}
+
+export async function alterarStatusLocal(formData: FormData) {
+  const supabase = await usuarioOuLogin();
+  await supabase.rpc("alterar_status_local", {
+    p_id: String(formData.get("id")),
+    p_status: String(formData.get("status")),
+  });
+  revalidatePath("/locais", "layout");
+  revalidatePath("/defesa");
+}
+
+export async function confirmarEntrega(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const supabase = await usuarioOuLogin();
+  const codigo = String(formData.get("codigo") ?? "").trim();
+  if (!/^\d{6}$/.test(codigo)) return { error: "O código tem 6 dígitos." };
+
+  const { data, error } = await supabase.rpc("confirmar_entrega", {
+    p_codigo: codigo,
+  });
+  if (error) return { error: mensagemErro(error) };
+
+  revalidatePath("/locais", "layout");
+  const r = data?.[0];
+  return {
+    message: r
+      ? `Entrega confirmada: ${r.qtd_confirmada} × ${r.item_nome} (${r.total_entregue}/${r.total_meta}).`
+      : "Entrega confirmada.",
+  };
+}
+
+export async function criarLocal(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const supabase = await usuarioOuLogin();
+  const num = (k: string) => {
+    const v = String(formData.get(k) ?? "");
+    return v === "" ? null : Number(v);
+  };
+  const { data, error } = await supabase.rpc("criar_local", {
+    p_tipo: String(formData.get("tipo")),
+    p_nome: String(formData.get("nome") ?? ""),
+    p_endereco: (String(formData.get("endereco") ?? "").trim() ||
+      null) as string,
+    p_lat: num("lat") as number,
+    p_lng: num("lng") as number,
+    p_foto_path: String(formData.get("foto_path") ?? ""),
+  });
+  if (error) return { error: mensagemErro(error) };
+
+  revalidatePath("/locais", "layout");
+  redirect(`/locais/${data}`);
+}

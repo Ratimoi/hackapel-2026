@@ -10,7 +10,6 @@ export const REGRAS = `
 - Roupas só quando pedidas, com tamanho e tipo, limpas e em bom estado.
 - Alimentos: não perecíveis e dentro da validade.
 - Para ser voluntário, a pessoa escolhe uma tarefa com vagas, reserva a vaga e faz check-in por QR Code no local. Algumas tarefas pedem habilidades (motorista, barco, enfermagem, eletricista).
-- Para voluntariado em campo, a Defesa Civil exige cadastro com nome e CPF.
 - Em emergência ou risco de vida: Defesa Civil 199, Bombeiros 193, SAMU 192.
 `.trim();
 

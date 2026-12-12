@@ -54,7 +54,11 @@ export function ocultarDadosPessoais(texto: string): string {
     .replace(/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g, "[CPF removido]")
     .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, "[e-mail removido]")
     .replace(
-      /(\+?55\s?)?\(?\d{2}\)?\s?9?\d{4}[-\s]?\d{4}\b/g,
+      /(?<!\d)(\+?55\s?)?\(?\d{2}\)?\s?9\d{4}[-\s]?\d{4}(?!\d)/g,
+      "[telefone removido]",
+    )
+    .replace(
+      /(?<!\d)\(\d{2}\)\s?\d{4}[-\s]?\d{4}(?!\d)/g,
       "[telefone removido]",
     );
 }

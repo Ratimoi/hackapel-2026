@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { responderFaq } from "./faq";
 import { criarLimitador } from "./limite";
+import { resumir } from "./necessidades";
 import {
   LIMITE_HISTORICO,
   ocultarDadosPessoais,
@@ -50,6 +51,16 @@ describe("ocultarDadosPessoais", () => {
       "meu cpf é 123.456.789-09, fone (53) 99999-1234, mail a@b.com",
     );
     expect(texto).not.toMatch(/123|9999|a@b/);
+  });
+
+  it("remove celular sem parênteses e fixo com DDD", () => {
+    const t = ocultarDadosPessoais("ligue 53 98888-7777 ou (53) 3222-1111");
+    expect(t).not.toMatch(/8888|3222/);
+  });
+
+  it("não confunde números de itens com telefone", () => {
+    const t = "levo 1234 5678 unidades e 200 garrafas";
+    expect(ocultarDadosPessoais(t)).toBe(t);
   });
 
   it("não mexe em quantidades", () => {
@@ -103,6 +114,13 @@ describe("responder", () => {
 });
 
 describe("criarLimitador", () => {
+  it("descarta visitantes antigos para não crescer sem limite", () => {
+    const permitir = criarLimitador(1, 10);
+    for (let i = 0; i < 600; i++) permitir(`ip${i}`, 0);
+    // depois da janela, a limpeza roda e o visitante antigo volta a ser aceito
+    expect(permitir("ip0", 1000)).toBe(true);
+  });
+
   it("bloqueia acima do máximo e libera depois da janela", () => {
     const permitir = criarLimitador(2, 1000);
     expect(permitir("ip", 0)).toBe(true);
@@ -110,5 +128,36 @@ describe("criarLimitador", () => {
     expect(permitir("ip", 2)).toBe(false);
     expect(permitir("outro", 2)).toBe(true);
     expect(permitir("ip", 1001)).toBe(true);
+  });
+});
+
+describe("resumir", () => {
+  it("calcula o que falta e descarta o que já foi atendido", () => {
+    const r = resumir([
+      {
+        item: "Água",
+        meta: 10,
+        entregue: 4,
+        origem: "simulado",
+        local: { nome: "Ginásio", endereco: "Rua A" },
+      },
+      {
+        item: "Cobertor",
+        meta: 5,
+        entregue: 5,
+        origem: "real",
+        local: { nome: "Ginásio", endereco: null },
+      },
+    ]);
+    expect(r).toEqual([
+      {
+        item: "Água",
+        falta: 6,
+        unidade: "unidades",
+        local: "Ginásio",
+        bairro: "Rua A",
+        simulado: true,
+      },
+    ]);
   });
 });

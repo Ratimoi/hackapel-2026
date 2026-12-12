@@ -1,0 +1,444 @@
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
+
+export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "17.1"
+  }
+  public: {
+    Tables: {
+      auditoria: {
+        Row: {
+          acao: string
+          ator: string | null
+          detalhe: Json | null
+          em: string
+          entidade: string
+          entidade_id: string | null
+          id: number
+        }
+        ComputedFields: never
+        Insert: {
+          acao: string
+          ator?: string | null
+          detalhe?: Json | null
+          em?: string
+          entidade: string
+          entidade_id?: string | null
+          id?: never
+        }
+        Update: {
+          acao?: string
+          ator?: string | null
+          detalhe?: Json | null
+          em?: string
+          entidade?: string
+          entidade_id?: string | null
+          id?: never
+        }
+        Relationships: []
+      }
+      coordenadores_local: {
+        Row: {
+          local_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          local_id: string
+          user_id: string
+        }
+        Update: {
+          local_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "coordenadores_local_local_id_fkey"
+            columns: ["local_id"]
+            isOneToOne: false
+            referencedRelation: "locais"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      locais: {
+        Row: {
+          autor_nome: string | null
+          criado_em: string
+          criado_por: string | null
+          endereco: string | null
+          foto_path: string | null
+          id: string
+          lat: number | null
+          lng: number | null
+          nome: string
+          origem: string
+          selo: string
+          status: string
+          tipo: string
+        }
+        ComputedFields: never
+        Insert: {
+          autor_nome?: string | null
+          criado_em?: string
+          criado_por?: string | null
+          endereco?: string | null
+          foto_path?: string | null
+          id?: string
+          lat?: number | null
+          lng?: number | null
+          nome: string
+          origem?: string
+          selo?: string
+          status?: string
+          tipo: string
+        }
+        Update: {
+          autor_nome?: string | null
+          criado_em?: string
+          criado_por?: string | null
+          endereco?: string | null
+          foto_path?: string | null
+          id?: string
+          lat?: number | null
+          lng?: number | null
+          nome?: string
+          origem?: string
+          selo?: string
+          status?: string
+          tipo?: string
+        }
+        Relationships: []
+      }
+      necessidades: {
+        Row: {
+          categoria: string
+          criado_em: string
+          entregue: number
+          id: string
+          item: string
+          local_id: string
+          meta: number
+          origem: string
+          reservado: number
+          status: string
+          validade: string
+        }
+        ComputedFields: never
+        Insert: {
+          categoria?: string
+          criado_em?: string
+          entregue?: number
+          id?: string
+          item: string
+          local_id: string
+          meta: number
+          origem?: string
+          reservado?: number
+          status?: string
+          validade: string
+        }
+        Update: {
+          categoria?: string
+          criado_em?: string
+          entregue?: number
+          id?: string
+          item?: string
+          local_id?: string
+          meta?: number
+          origem?: string
+          reservado?: number
+          status?: string
+          validade?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "necessidades_local_id_fkey"
+            columns: ["local_id"]
+            isOneToOne: false
+            referencedRelation: "locais"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          bloqueado_de_criar: boolean
+          criado_em: string
+          id: string
+          nome: string | null
+          papel: string
+        }
+        ComputedFields: never
+        Insert: {
+          bloqueado_de_criar?: boolean
+          criado_em?: string
+          id: string
+          nome?: string | null
+          papel?: string
+        }
+        Update: {
+          bloqueado_de_criar?: boolean
+          criado_em?: string
+          id?: string
+          nome?: string | null
+          papel?: string
+        }
+        Relationships: []
+      }
+      reservas: {
+        Row: {
+          codigo: string
+          criado_em: string
+          entregue_em: string | null
+          id: string
+          necessidade_id: string
+          quantidade: number
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          codigo: string
+          criado_em?: string
+          entregue_em?: string | null
+          id?: string
+          necessidade_id: string
+          quantidade: number
+          status?: string
+          user_id: string
+        }
+        Update: {
+          codigo?: string
+          criado_em?: string
+          entregue_em?: string | null
+          id?: string
+          necessidade_id?: string
+          quantidade?: number
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reservas_necessidade_id_fkey"
+            columns: ["necessidade_id"]
+            isOneToOne: false
+            referencedRelation: "necessidades"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      alterar_status_local: {
+        Args: { p_id: string; p_status: string }
+        Returns: undefined
+      }
+      alterar_status_necessidade: {
+        Args: { p_id: string; p_status: string }
+        Returns: undefined
+      }
+      cancelar_reserva: { Args: { p_reserva: string }; Returns: undefined }
+      confirmar_entrega: {
+        Args: { p_codigo: string }
+        Returns: {
+          item_nome: string
+          qtd_confirmada: number
+          total_entregue: number
+          total_meta: number
+        }[]
+      }
+      criar_local: {
+        Args: {
+          p_endereco: string
+          p_foto_path: string
+          p_lat: number
+          p_lng: number
+          p_nome: string
+          p_tipo: string
+        }
+        Returns: string
+      }
+      criar_necessidade: {
+        Args: {
+          p_categoria: string
+          p_item: string
+          p_local: string
+          p_meta: number
+          p_validade: string
+        }
+        Returns: string
+      }
+      definir_papel: {
+        Args: { p_papel: string; p_user: string }
+        Returns: undefined
+      }
+      editar_local: {
+        Args: {
+          p_endereco: string
+          p_id: string
+          p_nome: string
+          p_origem: string
+          p_selo: string
+        }
+        Returns: undefined
+      }
+      editar_necessidade: {
+        Args: {
+          p_id: string
+          p_item: string
+          p_meta: number
+          p_validade: string
+        }
+        Returns: undefined
+      }
+      reservar: {
+        Args: { p_necessidade: string; p_quantidade: number }
+        Returns: {
+          codigo_reserva: string
+          reserva_id: string
+        }[]
+      }
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
+}
+
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R
+      }
+      ? R
+      : never
+    : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I
+      }
+      ? I
+      : never
+    : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U
+      }
+      ? U
+      : never
+    : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never) = never,
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never
+
+export const Constants = {
+  public: {
+    Enums: {},
+  },
+} as const

@@ -28,7 +28,7 @@ const ENTRADAS: Entrada[] = [
   {
     palavras: ["voluntari", "trabalhar", "ajudar com", "mao de obra", "tempo"],
     resposta:
-      'Para ser voluntário, escolha uma tarefa com vagas na seção "Doar tempo", reserve a vaga e faça o check-in com o QR Code no local. Para atuar em campo, a Defesa Civil pede cadastro com nome e CPF.',
+      'Para ser voluntário, escolha uma tarefa com vagas na seção "Doar tempo", reserve a vaga e faça o check-in com o QR Code no local.',
   },
   {
     palavras: ["onde", "entregar", "levar", "ponto de coleta", "endereco"],
