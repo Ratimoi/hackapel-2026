@@ -4,7 +4,13 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 /** Pede a localização ao navegador e recarrega a lista ordenada por distância. */
-export function PertoDeMim({ ativo }: { ativo: boolean }) {
+export function PertoDeMim({
+  ativo,
+  rota = "/locais",
+}: {
+  ativo: boolean;
+  rota?: string;
+}) {
   const router = useRouter();
   const [erro, setErro] = useState<string | null>(null);
   const [buscando, setBuscando] = useState(false);
@@ -21,7 +27,7 @@ export function PertoDeMim({ ativo }: { ativo: boolean }) {
         // Duas casas decimais (~1 km): suficiente para ordenar e evita guardar o ponto exato na URL.
         const lat = pos.coords.latitude.toFixed(2);
         const lng = pos.coords.longitude.toFixed(2);
-        router.push(`/locais?lat=${lat}&lng=${lng}`);
+        router.push(`${rota}?lat=${lat}&lng=${lng}`);
         setBuscando(false);
       },
       () => {
@@ -48,7 +54,7 @@ export function PertoDeMim({ ativo }: { ativo: boolean }) {
         {ativo && (
           <button
             type="button"
-            onClick={() => router.push("/locais")}
+            onClick={() => router.push(rota)}
             className="rounded-full px-3 py-2 text-[12.5px] font-medium text-azul"
           >
             Por urgência

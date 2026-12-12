@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ORIGEM, SELO, TIPO_LOCAL } from "@/lib/rotulos";
+import { ORIGEM, TIPO_LOCAL } from "@/lib/rotulos";
+import { Icone, Selo } from "./local-ui";
 import { MapaLocais } from "./mapa-lazy";
 import { PertoDeMim } from "./perto-de-mim";
 import type { PontoMapa } from "./mapa";
-import { pinDoTipo } from "./tipo-pin";
 
 export type LocalTela = {
   id: string;
@@ -29,41 +29,6 @@ export type LocalTela = {
 };
 
 type Filtro = "todos" | "urgente" | "confirmados";
-
-const seloCls: Record<string, string> = {
-  informado: "bg-[#ecedef] text-texto",
-  comunidade: "bg-azul-claro text-azul-escuro",
-  defesa_civil: "bg-tinta text-white",
-};
-
-function Selo({ selo }: { selo: string }) {
-  return (
-    <span
-      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap ${seloCls[selo] ?? seloCls.informado}`}
-    >
-      {SELO[selo] ?? selo}
-    </span>
-  );
-}
-
-function Icone({ tipo, grande }: { tipo: string; grande?: boolean }) {
-  const { letra, cor } = pinDoTipo(tipo);
-  return grande ? (
-    <span
-      className="flex h-14 w-14 flex-none items-center justify-center rounded-full text-[22px] font-bold text-white"
-      style={{ background: cor }}
-    >
-      {letra}
-    </span>
-  ) : (
-    <span
-      className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-white text-[15px] font-bold shadow-[0_2px_6px_rgba(30,45,70,.12)]"
-      style={{ color: cor }}
-    >
-      {letra}
-    </span>
-  );
-}
 
 function principal(l: LocalTela) {
   return l.necessidades.find((n) => n.entregue < n.meta) ?? l.necessidades[0];
@@ -140,7 +105,7 @@ export function InicioMapa({
           <h2 className="text-lg font-bold">Como você quer ajudar?</h2>
           <div className="mt-2.5 flex gap-2">
             <Link
-              href="/locais"
+              href="/locais/o-que-falta"
               className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-azul px-4 text-[13px] font-semibold text-white"
             >
               Doar itens
@@ -184,7 +149,15 @@ export function InicioMapa({
           ))}
         </div>
 
-        <h2 className="text-[15px] font-bold">Precisam agora</h2>
+        <div className="flex items-baseline justify-between">
+          <h2 className="text-[15px] font-bold">Precisam agora</h2>
+          <Link
+            href="/locais/o-que-falta"
+            className="text-[12.5px] font-semibold text-azul"
+          >
+            Ver todos
+          </Link>
+        </div>
         <ul className="-mt-2 flex min-h-0 flex-1 flex-col overflow-y-auto">
           {filtrados.length === 0 && (
             <li className="py-3 text-sm text-mudo">
@@ -227,7 +200,7 @@ export function InicioMapa({
       {selecionado && (
         <div className="vidro absolute inset-x-3 top-[92px] z-[1000] flex flex-col gap-3 rounded-3xl p-3.5 md:inset-x-auto md:top-auto md:bottom-5 md:left-[372px] md:w-[300px]">
           <div className="flex items-center gap-3">
-            <Icone tipo={selecionado.tipo} grande />
+            <Icone tipo={selecionado.tipo} tamanho="lg" />
             <div className="flex min-w-0 flex-col gap-1.5">
               <b className="text-[15px]">{selecionado.nome}</b>
               <span className="flex flex-wrap items-center gap-1.5">

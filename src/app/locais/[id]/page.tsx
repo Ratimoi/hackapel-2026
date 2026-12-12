@@ -2,21 +2,17 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { alterarStatusNecessidade } from "../actions";
-import { FormConfirmar, FormNecessidade, FormReservar } from "./painel";
-import {
-  Etiqueta,
-  Pagina,
-  Pilula,
-  Progresso,
-  Vazio,
-  botaoCls,
-  botaoSecCls,
-  cartaoCls,
-} from "@/components/ui";
-import { agora as instante, dataHora, prazo } from "@/lib/formato";
+import { FormConfirmar, FormNecessidade } from "./painel";
+import { Icone, Selo } from "@/components/local-ui";
+import { botaoSecCls } from "@/components/ui";
+import { rotuloExpira } from "@/lib/expira";
+import { dataHora } from "@/lib/formato";
 import { getPerfil } from "@/lib/perfil";
-import { ORIGEM, SELO, TIPO_LOCAL } from "@/lib/rotulos";
+import { TIPO_LOCAL } from "@/lib/rotulos";
 import { createClient } from "@/lib/supabase/server";
+
+// Fora do componente: a hora atual muda a cada requisição (a página é dinâmica).
+const agoraMs = () => Date.now();
 
 async function Detalhe({ id }: { id: string }) {
   const supabase = await createClient();
@@ -46,7 +42,8 @@ async function Detalhe({ id }: { id: string }) {
     ? supabase.storage.from("locais-fotos").getPublicUrl(local.foto_path).data
         .publicUrl
     : null;
-  const agora = instante();
+  const agora = agoraMs();
+  // Urgentes primeiro (DEC-08), depois o que vence antes.
   const necessidades = [...local.necessidades].sort(
     (a, b) =>
       Number(b.urgente) - Number(a.urgente) ||
@@ -56,158 +53,217 @@ async function Detalhe({ id }: { id: string }) {
     local.lat !== null && local.lng !== null
       ? `https://www.google.com/maps/dir/?api=1&destination=${local.lat},${local.lng}`
       : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(local.endereco ?? local.nome)}`;
+  // Meta atingida sai da lista de pedidos e vira o aviso "já temos o suficiente".
+  const atingidas = necessidades.filter((n) => n.entregue >= n.meta);
+  const abertas = necessidades.filter((n) => n.entregue < n.meta);
 
   return (
     <>
-      {foto && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={foto}
-          alt={`Foto de ${local.nome}`}
-          className="aspect-[16/9] w-full rounded-[22px] object-cover shadow-[0_2px_10px_rgba(30,45,70,.07)]"
-        />
-      )}
+      <aside className="vidro flex flex-col gap-3 rounded-[28px] p-3.5 md:w-[400px] md:flex-none">
+        <Link
+          href="/locais/o-que-falta"
+          className="inline-flex items-center gap-1.5 px-1 text-[13px] font-semibold text-azul"
+        >
+          ‹ Voltar à lista
+        </Link>
 
-      <div className={cartaoCls}>
-        <h2 className="text-xl font-bold text-tinta">{local.nome}</h2>
-        <p className="text-sm text-mudo">
-          {TIPO_LOCAL[local.tipo]} · {local.endereco ?? "Localização no mapa"}
-        </p>
-        <p className="text-sm text-mudo">
-          Informado por {local.autor_nome ?? "—"}
-        </p>
-        <div className="mt-2 flex flex-wrap gap-1.5">
-          <Pilula
-            tom={
-              local.selo === "defesa_civil"
-                ? "verde"
-                : local.selo === "comunidade"
-                  ? "azul"
-                  : "cinza"
-            }
-          >
-            {SELO[local.selo]}
-          </Pilula>
-          <Pilula tom={local.origem === "real" ? "verde" : "laranja"}>
-            {ORIGEM[local.origem]}
-          </Pilula>
-          {local.status !== "ativo" && (
-            <Pilula tom="vermelho">Local {local.status}</Pilula>
-          )}
-        </div>
-        {local.origem === "real" && local.fonte && local.verificado_em && (
-          <p className="mt-2 text-xs text-mudo">
-            Fonte: {local.fonte} · verificado em {dataHora(local.verificado_em)}
-          </p>
+        {foto ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={foto}
+            alt={`Foto de ${local.nome}`}
+            className="h-[190px] w-full rounded-[18px] object-cover"
+          />
+        ) : (
+          <div className="flex h-[190px] items-end rounded-[18px] bg-gradient-to-br from-[#b9c7d6] to-[#8fa3b8] p-3 text-[11px] font-semibold text-white">
+            Sem foto deste local
+          </div>
         )}
+
+        <div className="flex items-center gap-3">
+          <Icone tipo={local.tipo} tamanho="lg" />
+          <div className="flex min-w-0 flex-col gap-1.5">
+            <h1 className="text-[22px] leading-tight font-bold">
+              {local.nome}
+            </h1>
+            <span className="flex flex-wrap items-center gap-1.5">
+              <Selo selo={local.selo} />
+              {local.status !== "ativo" && (
+                <span className="rounded-full bg-laranja-claro px-2.5 py-0.5 text-[11px] font-semibold text-[#8a4a05]">
+                  Local {local.status}
+                </span>
+              )}
+            </span>
+          </div>
+        </div>
+
+        <ul className="flex flex-col gap-1 px-1 text-[13.5px] text-texto">
+          <li>
+            {TIPO_LOCAL[local.tipo] ?? local.tipo} ·{" "}
+            {local.endereco ?? "Localização no mapa"}
+          </li>
+          <li>Informado por {local.autor_nome ?? "—"}</li>
+          <li className="text-mudo">
+            {local.origem === "real" && local.fonte && local.verificado_em
+              ? `Verificado em ${dataHora(local.verificado_em)} · Fonte: ${local.fonte}`
+              : local.origem === "simulado"
+                ? "Simulado · dado de demonstração"
+                : "Aguardando confirmação"}
+          </li>
+        </ul>
+
         <a
           href={rota}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${botaoSecCls} mt-3 w-full`}
+          className={`${botaoSecCls} w-full`}
         >
           Como chegar
         </a>
-      </div>
+      </aside>
 
-      <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-bold text-tinta">O que falta</h2>
-        {necessidades.length === 0 && (
-          <Vazio titulo="Nenhum pedido aberto neste local." />
-        )}
-        {necessidades.map((n) => {
-          const saldo = n.meta - n.reservado - n.entregue;
-          const ativa =
-            n.status === "ativa" && new Date(n.validade).getTime() > agora;
-          return (
-            <article key={n.id} className={cartaoCls}>
-              <div className="flex items-start justify-between gap-2">
-                <h3 className="text-base font-semibold text-tinta">{n.item}</h3>
-                <div className="flex flex-wrap justify-end gap-1">
-                  {n.urgente && ativa && (
-                    <Pilula tom="vermelho">Urgente</Pilula>
-                  )}
-                  <Etiqueta>{ORIGEM[n.origem]}</Etiqueta>
+      <div className="flex min-w-0 flex-1 flex-col gap-3">
+        <section className="vidro flex flex-col gap-3 rounded-[28px] p-[22px]">
+          <h2 className="text-base font-bold">O que falta</h2>
+
+          {abertas.length === 0 && (
+            <p className="text-sm text-mudo">
+              Nenhum pedido aberto neste local.
+            </p>
+          )}
+
+          {abertas.map((n) => {
+            const saldo = n.meta - n.reservado - n.entregue;
+            const ativa =
+              n.status === "ativa" && new Date(n.validade) > new Date(agora);
+            const entreguePct = Math.min(100, (n.entregue / n.meta) * 100);
+            const reservadoPct = Math.min(100, (n.reservado / n.meta) * 100);
+            const expira = rotuloExpira(n.validade, agora);
+            return (
+              <article
+                key={n.id}
+                className="flex flex-col gap-2.5 rounded-[22px] bg-white px-4 py-3.5 shadow-[0_2px_10px_rgba(30,45,70,.07)]"
+              >
+                <div className="flex items-center justify-between gap-4">
+                  <div className="min-w-0 flex-1">
+                    <div className="mb-1.5 flex justify-between gap-2 text-[13px] font-semibold">
+                      <h3>{n.item}</h3>
+                      <span>
+                        {n.entregue} de {n.meta}
+                      </span>
+                    </div>
+                    <div
+                      role="progressbar"
+                      aria-valuemin={0}
+                      aria-valuemax={n.meta}
+                      aria-valuenow={n.entregue}
+                      className="flex h-2 overflow-hidden rounded-full bg-black/10"
+                    >
+                      <i
+                        className="block h-full bg-tinta"
+                        style={{ width: `${entreguePct}%` }}
+                      />
+                      <i
+                        className="block h-full bg-azul opacity-45"
+                        style={{ width: `${reservadoPct}%` }}
+                      />
+                    </div>
+                    <div className="mt-1.5 flex justify-between gap-2 text-[11.5px] text-mudo">
+                      <span>
+                        {n.reservado} reservados · faltam {Math.max(0, saldo)}
+                      </span>
+                      <span
+                        className={
+                          n.urgente ? "font-semibold text-vermelho-escuro" : ""
+                        }
+                      >
+                        {n.urgente
+                          ? `Urgente · ${expira.toLowerCase()}`
+                          : expira}
+                        {n.status !== "ativa" && ` · ${n.status}`}
+                      </span>
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <div className="mt-2">
-                <Progresso meta={n.meta} entregue={n.entregue} />
-              </div>
-              <p className="mt-1 text-xs text-mudo">
-                {ativa
-                  ? `Vale ${prazo(n.validade, agora)} (até ${dataHora(n.validade)})`
-                  : n.status === "ativa"
-                    ? "Prazo encerrado"
-                    : `Pedido ${n.status}`}
-                {ativa && n.reservado > 0 && ` · ${n.reservado} já reservados`}
-              </p>
-              {ativa && user && papel && (
-                <FormReservar necessidade={n.id} saldo={saldo} />
-              )}
-              {ativa && !user && (
-                <Link href="/login" className={`${botaoCls} mt-3 w-full`}>
-                  Entre para reservar
-                </Link>
-              )}
-              {coordena && n.status !== "removida" && (
-                <form action={alterarStatusNecessidade} className="mt-3">
-                  <input type="hidden" name="id" value={n.id} />
-                  <input
-                    type="hidden"
-                    name="status"
-                    value={n.status === "ativa" ? "pausada" : "ativa"}
-                  />
-                  <button className={`${botaoSecCls} w-full`}>
-                    {n.status === "ativa"
-                      ? "Já temos o suficiente (pausar)"
-                      : "Retomar pedido"}
-                  </button>
-                </form>
-              )}
-            </article>
-          );
-        })}
-      </section>
 
-      {coordena && (
-        <section className={`${cartaoCls} flex flex-col gap-6 p-5`}>
-          <h2 className="text-lg font-bold text-tinta">Coordenação do local</h2>
-          <div className="flex flex-col gap-2">
-            <h3 className="text-sm font-semibold text-texto">
-              Confirmar uma entrega
-            </h3>
-            <FormConfirmar />
-          </div>
-          <div className="flex flex-col gap-2">
-            <h3 className="text-sm font-semibold text-texto">
-              Abrir um novo pedido
-            </h3>
-            <FormNecessidade local={local.id} />
-          </div>
+                {ativa && user && papel && saldo > 0 && (
+                  <Link
+                    href={`/locais/${local.id}/reservar?n=${n.id}`}
+                    className="flex min-h-11 items-center justify-center rounded-full bg-azul px-4 text-[13px] font-semibold text-white"
+                  >
+                    Reservar
+                  </Link>
+                )}
+                {ativa && !user && (
+                  <Link
+                    href="/login"
+                    className="flex min-h-11 items-center justify-center rounded-full bg-azul px-4 text-[13px] font-semibold text-white"
+                  >
+                    Entre para reservar
+                  </Link>
+                )}
+                {coordena && n.status !== "removida" && (
+                  <form action={alterarStatusNecessidade}>
+                    <input type="hidden" name="id" value={n.id} />
+                    <input
+                      type="hidden"
+                      name="status"
+                      value={n.status === "ativa" ? "pausada" : "ativa"}
+                    />
+                    <button className={botaoSecCls}>
+                      {n.status === "ativa"
+                        ? "Já temos o suficiente (pausar)"
+                        : "Retomar"}
+                    </button>
+                  </form>
+                )}
+              </article>
+            );
+          })}
+
+          {atingidas.map((n) => (
+            <div
+              key={n.id}
+              className="flex items-center justify-between gap-3 rounded-[22px] border border-linha px-4 py-2.5"
+            >
+              <span className="text-xs text-mudo">
+                <b className="text-texto">Já temos o suficiente</b> · {n.item} (
+                {n.entregue} de {n.meta})
+              </span>
+              <span className="rounded-full bg-verde-claro px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap text-[#0a6b46]">
+                Meta atingida
+              </span>
+            </div>
+          ))}
         </section>
-      )}
+
+        {coordena && (
+          <section className="vidro flex flex-col gap-6 rounded-[28px] p-[22px]">
+            <h2 className="text-base font-bold">Coordenação do local</h2>
+            <FormConfirmar />
+            <FormNecessidade local={local.id} />
+          </section>
+        )}
+      </div>
     </>
+  );
+}
+
+export default function LocalPage(props: PageProps<"/locais/[id]">) {
+  return (
+    <main className="flex flex-1 flex-col gap-4 px-5 pb-5 md:flex-row">
+      <Suspense
+        fallback={
+          <div className="h-96 w-full animate-pulse rounded-[28px] bg-white/60" />
+        }
+      >
+        <Resolve params={props.params} />
+      </Suspense>
+    </main>
   );
 }
 
 async function Resolve({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   return <Detalhe id={id} />;
-}
-
-export default function LocalPage(props: PageProps<"/locais/[id]">) {
-  return (
-    <Pagina
-      titulo="Local de ajuda"
-      voltar={{ href: "/locais", rotulo: "Voltar ao mapa" }}
-    >
-      <Suspense
-        fallback={
-          <div className="h-48 animate-pulse rounded-[22px] bg-white" />
-        }
-      >
-        <Resolve params={props.params} />
-      </Suspense>
-    </Pagina>
-  );
 }

@@ -3,7 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export type ItemNav = { rotulo: string; href?: string };
+export type ItemNav = {
+  rotulo: string;
+  href?: string;
+  /** Rotas que também deixam este item destacado. */
+  tambem?: string[];
+};
+
+function em(atual: string, rota: string) {
+  return rota === "/"
+    ? atual === "/"
+    : atual === rota || atual.startsWith(`${rota}/`);
+}
 
 const base =
   "whitespace-nowrap rounded-full px-4 py-2 text-[13.5px] font-medium text-[#555b62]";
@@ -15,7 +26,7 @@ export function NavLinks({ itens }: { itens: ItemNav[] }) {
       aria-label="Principal"
       className="vidro pointer-events-auto flex flex-wrap justify-center gap-0.5 rounded-full p-1.5"
     >
-      {itens.map(({ rotulo, href }) => {
+      {itens.map(({ rotulo, href, tambem = [] }) => {
         if (!href)
           // Telas ainda sem rota: aparecem como no mockup, sem link.
           return (
@@ -28,7 +39,7 @@ export function NavLinks({ itens }: { itens: ItemNav[] }) {
               {rotulo}
             </span>
           );
-        const ativo = atual === href || atual.startsWith(`${href}/`);
+        const ativo = [href, ...tambem].some((r) => em(atual, r));
         return (
           <Link
             key={rotulo}

@@ -11,7 +11,11 @@ export async function Nav() {
   const { user, papel } = await getPerfil();
 
   const itens: ItemNav[] = [
-    { rotulo: "Doar itens", href: "/locais" },
+    {
+      rotulo: "Doar itens",
+      href: "/",
+      tambem: ["/locais"],
+    },
     { rotulo: "Doar tempo" },
     { rotulo: "Receber", href: "/receber" },
     { rotulo: "Transparência", href: "/transparencia" },
