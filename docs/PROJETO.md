@@ -243,8 +243,4 @@ Cada tarefa tem o dono da área (README) e só é marcada como concluída após 
 
 ## 5. Pitch (5 min)
 
-1. **Dor (45 s):** maio de 2024, milhares querendo ajudar sem saber onde; post no Instagram gerando roupa sobrando, água faltando e gente no lugar errado.
-2. **Solução (30 s):** a frase-resumo e o encaixe com a COINPEL.
-3. **Demonstração (2 min 30 s):** local criado no meio do caos, inclusive por LoRa; o cidadão reserva, entrega e a meta fecha sozinha.
-4. **Diferenciais (45 s):** só aparece o que falta, com quantidade e prazo; reserva com QR; confiança sem burocracia; funciona sem energia; transparência pública.
-5. **Expansão (30 s):** integração com a COINPEL, outras cidades do RS, SMS, avisos hidrológicos.
+Roteiro com tempos, falas, regra do que pode ser dito como pronto e plano B: [PITCH.md](PITCH.md).
