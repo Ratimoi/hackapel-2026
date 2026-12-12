@@ -37,3 +37,12 @@ Next.js (App Router, `src/app`) + TypeScript + Tailwind v4 + Vitest + Prettier. 
 - `cacheComponents` está ligado: leitura de `cookies()`/`headers()` (inclusive via cliente Supabase do servidor) precisa ficar dentro de `<Suspense>`, senão o `next build` falha.
 - Config do Supabase como código em `supabase/config.jsonc`: `npx supabase config diff --remote=<ref>` antes de `config push`. Site URL e redirects de produção/preview/local ficam ali.
 - Variáveis: `.env.example` lista o que é necessário. Chave anon é pública (exige RLS nas tabelas); senha do banco e `service_role` nunca vão para a Vercel nem para o repositório.
+
+## Banco (Supabase)
+
+- Esquema em `supabase/migrations/`. Aplicar no remoto: `SUPABASE_DB_PASSWORD=... npx supabase db push --remote=<ref>` (sem `--remote` a CLI mira o banco local e falha sem Docker).
+- Toda escrita passa por funções RPC (`criar_local`, `criar_necessidade`, `reservar`, `confirmar_entrega`, ...); as tabelas só têm política de SELECT. Não crie políticas de INSERT/UPDATE: a atomicidade de reservas depende de `select ... for update` dentro das funções.
+- Helpers de RLS e auditoria ficam em `private` (não exposto pela API). Colunas de retorno de funções não podem ter o mesmo nome de colunas de tabela usadas no corpo (erro 42702).
+- Necessidade de medicamento só é visível à Defesa Civil, imposto na policy `necessidades_select`.
+- Testes do banco: `npx supabase db query --remote=<ref> --file supabase/tests/p0.sql --yes` (transação com rollback). Rode após mexer em migrations; depois `npx supabase db advisors --remote=<ref>`.
+- Papéis (`profiles.papel`) só mudam via `definir_papel` por uma Defesa Civil; a primeira precisa ser promovida por SQL.
