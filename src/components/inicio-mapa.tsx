@@ -2,13 +2,9 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-<<<<<<< HEAD
 import { ORIGEM, TIPO_LOCAL } from "@/lib/rotulos";
-import { Icone, Selo } from "./local-ui";
-=======
-import { ORIGEM, SELO, TIPO_LOCAL } from "@/lib/rotulos";
 import { AssistenteChat } from "./assistente-chat";
->>>>>>> 028e576 (feat: assistente de ajuda na tela inicial)
+import { Icone, Selo } from "./local-ui";
 import { MapaLocais } from "./mapa-lazy";
 import { PertoDeMim } from "./perto-de-mim";
 import type { PontoMapa } from "./mapa";
