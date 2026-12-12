@@ -1,7 +1,7 @@
 import type { NecessidadeResumo } from "./tipos";
 
 /** Regras de doação e voluntariado. Fonte: docs/PROJETO.md (Regras por categoria). */
-export const REGRAS = `
+const REGRAS = `
 - Doações de itens são entregues em pontos de coleta, não direto nos alojamentos.
 - Para doar, a pessoa escolhe um item na lista do que está faltando, reserva a quantidade que vai levar e recebe um QR Code e um código de 6 dígitos para mostrar na entrega.
 - Só faz sentido levar o que aparece na lista. Itens fora dela estão marcados como "não precisamos no momento".

@@ -63,7 +63,7 @@ export function ocultarDadosPessoais(texto: string): string {
     );
 }
 
-export type Dependencias = {
+type Dependencias = {
   gerar: (instrucao: string, mensagens: Mensagem[]) => Promise<string>;
   necessidades: () => Promise<NecessidadeResumo[]>;
 };

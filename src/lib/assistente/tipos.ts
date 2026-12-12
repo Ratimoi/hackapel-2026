@@ -11,7 +11,7 @@ export type PedidoAssistente = {
 };
 
 /** `ia`: resposta gerada pelo modelo. `faq`: resposta fixa (plano B). */
-export type FonteResposta = "ia" | "faq";
+type FonteResposta = "ia" | "faq";
 
 export type RespostaAssistente = { resposta: string; fonte: FonteResposta };
 

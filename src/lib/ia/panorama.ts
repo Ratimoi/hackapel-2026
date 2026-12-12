@@ -181,7 +181,7 @@ Como escrever:
 - Não mencione medicamentos.`;
 }
 
-export type GerarTexto = (instrucao: string) => Promise<string>;
+type GerarTexto = (instrucao: string) => Promise<string>;
 
 /** Panorama com texto da IA; se a IA falhar, texto por regras. Nunca lança. */
 export async function gerarPanorama(
