@@ -76,6 +76,8 @@ export type Database = {
           criado_por: string | null
           endereco: string | null
           foto_path: string | null
+          fonte: string | null
+          verificado_em: string | null
           id: string
           lat: number | null
           lng: number | null
@@ -92,6 +94,8 @@ export type Database = {
           criado_por?: string | null
           endereco?: string | null
           foto_path?: string | null
+          fonte?: string | null
+          verificado_em?: string | null
           id?: string
           lat?: number | null
           lng?: number | null
@@ -107,6 +111,8 @@ export type Database = {
           criado_por?: string | null
           endereco?: string | null
           foto_path?: string | null
+          fonte?: string | null
+          verificado_em?: string | null
           id?: string
           lat?: number | null
           lng?: number | null
@@ -131,6 +137,9 @@ export type Database = {
           reservado: number
           status: string
           validade: string
+          urgente: boolean
+          fonte: string | null
+          verificado_em: string | null
         }
         ComputedFields: never
         Insert: {
@@ -145,6 +154,9 @@ export type Database = {
           reservado?: number
           status?: string
           validade: string
+          urgente?: boolean
+          fonte?: string | null
+          verificado_em?: string | null
         }
         Update: {
           categoria?: string
@@ -158,6 +170,9 @@ export type Database = {
           reservado?: number
           status?: string
           validade?: string
+          urgente?: boolean
+          fonte?: string | null
+          verificado_em?: string | null
         }
         Relationships: [
           {
@@ -276,6 +291,7 @@ export type Database = {
           p_item: string
           p_local: string
           p_meta: number
+          p_urgente?: boolean
           p_validade: string
         }
         Returns: string
@@ -284,14 +300,17 @@ export type Database = {
         Args: { p_papel: string; p_user: string }
         Returns: undefined
       }
-      editar_local: {
+      definir_origem: {
         Args: {
-          p_endereco: string
+          p_entidade: string
+          p_fonte?: string
           p_id: string
-          p_nome: string
           p_origem: string
-          p_selo: string
         }
+        Returns: undefined
+      }
+      editar_local: {
+        Args: { p_endereco: string; p_id: string; p_nome: string; p_selo: string }
         Returns: undefined
       }
       editar_necessidade: {
@@ -302,6 +321,22 @@ export type Database = {
           p_validade: string
         }
         Returns: undefined
+      }
+      necessidades_ativas: {
+        Args: { p_lat?: number; p_lng?: number }
+        Returns: {
+          distancia_km: number
+          item_nome: string
+          local_id: string
+          meta_total: number
+          necessidade_id: string
+          origem: string
+          qtd_entregue: number
+          qtd_reservada: number
+          saldo: number
+          urgente: boolean
+          validade_em: string
+        }[]
       }
       reservar: {
         Args: { p_necessidade: string; p_quantidade: number }

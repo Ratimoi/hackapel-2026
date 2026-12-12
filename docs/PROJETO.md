@@ -100,17 +100,18 @@ Dinheiro/Pix, organizar mensagens do WhatsApp (a COINPEL já faz), cadastro pré
 
 Execute cada critério antes de marcar o requisito como concluído.
 
-| Req   | Critério                                                                                                                                                                                     |
-| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| RF-01 | Dado um informante autenticado, ao enviar tipo, localização e foto, o local aparece no mapa com autor e selo "Informado". Sem foto ou sem login, a criação é rejeitada com mensagem de erro. |
-| RF-02 | Necessidade exige item, meta > 0 e validade futura. Valores inválidos são rejeitados.                                                                                                        |
-| RF-03 | A lista mostra apenas necessidades ativas (não expiradas, não pausadas, meta não atingida), ordenadas por urgência e depois por distância quando houver localização.                         |
-| RF-04 | Reservar mais que o saldo (meta − reservado − entregue) é rejeitado, inclusive com duas reservas concorrentes. Cada reserva gera QR e código únicos.                                         |
-| RF-05 | Escanear ou digitar um código válido confirma a reserva uma única vez. Reutilizar o mesmo código não aumenta a meta. Só o coordenador do local confirma.                                     |
-| RF-06 | Ao atingir a meta, expirar ou pausar, o item some da lista pública sem ação manual (exceto a pausa). O saldo exibido nunca é negativo.                                                       |
-| RF-07 | Perfil Defesa Civil altera ou remove qualquer item; as ações ficam registradas (quem, quando, o quê). Um informante que teve locais removidos perde a permissão de criar.                    |
-| RF-08 | Anônimo e doador autenticado não recebem necessidades de medicamento por nenhuma rota. Isso é imposto por RLS, não só pela interface.                                                        |
-| RF-09 | Nenhuma tela da demonstração apresenta dado simulado sem o rótulo "simulado"; dados reais citam a fonte e a data.                                                                            |
+| Req   | Critério                                                                                                                                                                                                                                                                                                         |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RF-01 | Dado um informante autenticado, ao enviar tipo, localização e foto, o local aparece no mapa com autor e selo "Informado". Sem foto ou sem login, a criação é rejeitada com mensagem de erro.                                                                                                                     |
+| RF-02 | Necessidade exige item, meta > 0 e validade futura. Valores inválidos são rejeitados.                                                                                                                                                                                                                            |
+| RF-03 | A lista mostra apenas necessidades ativas (não expiradas, não pausadas, meta não atingida), ordenadas por urgência e depois por distância quando houver localização.                                                                                                                                             |
+| RF-04 | Reservar mais que o saldo (meta − reservado − entregue) é rejeitado, inclusive com duas reservas concorrentes. Cada reserva gera QR e código únicos.                                                                                                                                                             |
+| RF-05 | Escanear ou digitar um código válido confirma a reserva uma única vez. Reutilizar o mesmo código não aumenta a meta. Só o coordenador do local confirma.                                                                                                                                                         |
+| RF-06 | Ao atingir a meta, expirar ou pausar, o item some da lista pública sem ação manual (exceto a pausa). O saldo exibido nunca é negativo.                                                                                                                                                                           |
+| RF-07 | Perfil Defesa Civil altera ou remove qualquer item; as ações ficam registradas (quem, quando, o quê). Um informante que teve locais removidos perde a permissão de criar.                                                                                                                                        |
+| RF-08 | Anônimo e doador autenticado não recebem necessidades de medicamento por nenhuma rota. Isso é imposto por RLS, não só pela interface.                                                                                                                                                                            |
+| RF-09 | Nenhuma tela da demonstração apresenta dado simulado sem o rótulo "simulado"; dados reais citam a fonte e a data.                                                                                                                                                                                                |
+| RF-17 | Na tela inicial, uma pergunta sobre como doar ou ser voluntário recebe resposta em até 10 s. Pedidos de remédio ou Pix são recusados com orientação. Sem chave, com a API fora ou com o banco fora, a resposta vem do FAQ, sem erro na tela. CPF, telefone e e-mail são removidos antes de sair para o provedor. |
 
 ### Não funcionais
 
@@ -145,20 +146,18 @@ Os passos 5 a 7 entram se o P1 estiver estável.
 
 ### Perguntas em aberto
 
-| #   | Pergunta                                                                    | Bloqueia                    |
-| --- | --------------------------------------------------------------------------- | --------------------------- |
-| Q1  | Formato dos dados repassados pela COINPEL (API, planilha, webhook, campos). | Integração (P2)             |
-| Q2  | ONGs e paróquias podem ser pontos de coleta?                                | Tipos de local              |
-| Q3  | API de IA externa conta como software livre? (Arthur verifica)              | Provedor de IA (RF-15/17)   |
-| Q4  | Defesa Civil aceita publicação sem aprovação prévia, com selo "informado"?  | RF-01/RF-11                 |
-| Q5  | A Defesa Civil terá rádios LoRa? Quem os usaria?                            | Escopo real do LoRa (RF-14) |
-| Q6  | Prazo padrão de validade de uma necessidade (hipótese: 24 h).               | RF-02, RF-06                |
+| #   | Pergunta                                                                                                                        | Bloqueia                    |
+| --- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| Q1  | Formato dos dados repassados pela COINPEL (API, planilha, webhook, campos).                                                     | Integração (P2)             |
+| Q2  | ONGs e paróquias podem ser pontos de coleta?                                                                                    | Tipos de local              |
+| Q3  | API de IA externa conta como software livre? **Respondida para o protótipo:** a organização liberou a API do Gemini no chatbot. | Provedor de IA (RF-15/17)   |
+| Q4  | Defesa Civil aceita publicação sem aprovação prévia, com selo "informado"?                                                      | RF-01/RF-11                 |
+| Q5  | A Defesa Civil terá rádios LoRa? Quem os usaria?                                                                                | Escopo real do LoRa (RF-14) |
+| Q6  | Prazo padrão de validade de uma necessidade (hipótese: 24 h).                                                                   | RF-02, RF-06                |
 
 ### Pendências conhecidas (núcleo P0)
 
-- Mensagens de erro técnicas de constraint em `criar_local`/`criar_necessidade`; `criar_necessidade` não checa `bloqueado_de_criar`.
 - `locais.criado_por` é legível por anônimos e liga locais do mesmo autor; avaliar expor só `autor_nome`.
-- Tabelas futuras podem nascer com escrita para `anon`/`authenticated`: usar `ALTER DEFAULT PRIVILEGES`.
 - Bucket de fotos é público e pode mostrar pessoas (Q4).
 - Não há fluxo para um informante virar "verificado"; só a Defesa Civil promove, manualmente.
 
@@ -166,15 +165,16 @@ Os passos 5 a 7 entram se o P1 estiver estável.
 
 ### Estado atual (main)
 
-| Já existe                                                                                                                          | Falta                                                                                             |
-| ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Auth e-mail/senha, proxy de sessão, perfis e papéis                                                                                | Cadastro de informante com CPF (DEC-04)                                                           |
-| Tabelas `profiles`, `locais`, `coordenadores_local`, `necessidades`, `reservas`, `auditoria` + RLS de SELECT                       | Tabelas de tarefas, check-in, entrada avulsa, CPF, voluntário/habilidades, sinais da IA, nós LoRa |
-| RPCs: `criar_local`, `criar_necessidade`, `reservar`, `cancelar_reserva`, `confirmar_entrega`, `alterar_status_*`, `definir_papel` | RPCs de tarefas, confirmação do local, entrada avulsa, lote, renovar validade, mensagens LoRa     |
-| Bucket de fotos com política por usuário                                                                                           | Leitura pública controlada das fotos, miniaturas                                                  |
-| Telas de exemplo (locais, reservas+QR, painel, defesa, mapa Leaflet)                                                               | Design final, PWA/offline, transparência, LoRa, IA de apoio                                       |
-| Assistente de IA: rota `/api/assistente`, Gemini, regras, FAQ, limite por visitante, testes                                        | Chat na tela inicial; `GEMINI_API_KEY` na Vercel                                                  |
-| CI, CodeQL, testes de banco (`npm run test:db`)                                                                                    | Testes por domínio                                                                                |
+| Já existe                                                                                                                                                                                                    | Falta                                                                                             |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| Auth e-mail/senha, proxy de sessão, perfis e papéis                                                                                                                                                          | Cadastro de informante com CPF (DEC-04)                                                           |
+| Tabelas `profiles`, `locais`, `coordenadores_local`, `necessidades`, `reservas`, `auditoria` + RLS de SELECT                                                                                                 | Tabelas de tarefas, check-in, entrada avulsa, CPF, voluntário/habilidades, sinais da IA, nós LoRa |
+| RPCs: `criar_local`, `criar_necessidade`, `editar_necessidade`, `reservar`, `cancelar_reserva`, `confirmar_entrega`, `alterar_status_*`, `definir_papel`, `desbloquear_criacao`, `liberar_reservas_vencidas` | RPCs de tarefas, confirmação do local, entrada avulsa, lote, renovar validade, mensagens LoRa     |
+| Decisões da Defesa Civil travadas; reservas com prazo, expiração e limite de 5 por pessoa                                                                                                                    | Concorrência real de reservas testada (o teste é sequencial)                                      |
+| Bucket de fotos com política por usuário                                                                                                                                                                     | Leitura pública controlada das fotos, miniaturas                                                  |
+| Assistente de IA (RF-17): rota `/api/assistente`, Gemini, regras, FAQ, plano B sem banco, limite por visitante, testes                                                                                       | Chat na tela inicial; `GEMINI_API_KEY` na Vercel; IA de apoio à Defesa Civil (RF-15)              |
+| Telas de exemplo (locais, reservas+QR, painel, defesa, mapa Leaflet)                                                                                                                                         | Design final, PWA/offline, transparência, LoRa, IA de apoio                                       |
+| CI, CodeQL, testes de banco (`npm run test:db`), `seed.sql` simulado                                                                                                                                         | Testes por domínio; confirmar que o seed roda do zero                                             |
 
 ### Estrutura alvo
 
@@ -191,11 +191,30 @@ supabase/            migrations (uma por entrega, com teste), tests, seed.sql (d
 
 Tudo é TypeScript (`strict`); sem `.js`/`.jsx`, exceto configs. Por domínio: `tipos.ts`, `esquemas.ts`, `consultas.ts`, `servico.ts`, `*.test.ts`; módulos de servidor começam com `import "server-only"`.
 
+### Situação do P0 (auditoria de 2026-12-12)
+
+"Coberto" = há implementação e teste. **Nenhum requisito está concluído** até o critério ser executado no banco remoto e na interface.
+
+| Req   | Situação    | Lacuna                                                                                                  |
+| ----- | ----------- | ------------------------------------------------------------------------------------------------------- |
+| RF-01 | Coberto     | —                                                                                                       |
+| RF-02 | Coberto     | — (migration `lacunas_p0`: checa bloqueio e dá mensagens claras)                                        |
+| RF-03 | **Parcial** | Banco pronto (`necessidades_ativas`: urgência, distância); falta a tela consumir (Felipe)               |
+| RF-04 | Coberto     | `reservar` usa `for update`, mas o teste de concorrência é sequencial                                   |
+| RF-05 | Coberto     | —                                                                                                       |
+| RF-06 | Coberto     | Teste de necessidade expirada incluído                                                                  |
+| RF-07 | Coberto     | —                                                                                                       |
+| RF-08 | Coberto     | —                                                                                                       |
+| RF-09 | **Parcial** | Banco pronto (`fonte`, `verificado_em`, `definir_origem`); falta a interface exibir                     |
+| RF-17 | **Parcial** | API pronta e testada (20 testes, chave real); falta o chat na tela inicial (Felipe) e a chave na Vercel |
+
 ### Fases
 
 Cada tarefa tem o dono da área (README) e só é marcada como concluída após executar o critério.
 
-**Fase 1 — P0 back** (não depende do design)
+**Fase 0 — Fundação:** CI local e Supabase configurados (feito); auditoria do esquema contra RF-01…RF-09 (feita, ver acima).
+
+**Fase 1 — P0 back** (dono: banco; não depende do design)
 
 | #   | Tarefa                                                          | Req      | Critério                                       |
 | --- | --------------------------------------------------------------- | -------- | ---------------------------------------------- |
