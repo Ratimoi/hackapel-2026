@@ -1,0 +1,90 @@
+# Roteiro do pitch (5 min)
+
+Dono: Arthur (produto). A sequência detalhada da demonstração e o ensaio ficam em [TESTES_E_DEMO.md](TESTES_E_DEMO.md) (Victor); este arquivo traz tempos, falas e regras do que pode ser dito. Conceito e requisitos: [PROJETO.md](PROJETO.md).
+
+## Regra de ouro
+
+Só mostramos funcionando o que está rodando no dia. O resto é dito como **próximo passo**, nunca como pronto (DEC-02, RF-09).
+
+| Pode dizer "funciona"                                        | Só como "próximo passo" ou "simulado"                          |
+| ------------------------------------------------------------ | -------------------------------------------------------------- |
+| Criar local com foto e abrir necessidade com meta e validade | LoRa: **simulado** até existir o simulador; hardware real é P2 |
+| Mapa e lista só com o que falta, ordenados por urgência      | Funcionar sem internet (modo offline, RF-13)                   |
+| Reserva com QR e código de 6 dígitos                         | Vagas de voluntário e check-in (RF-10)                         |
+| Confirmação da entrega pelo código; meta fecha sozinha       | Painel público de transparência (RF-12)                        |
+| Defesa Civil pausa qualquer item, com registro de quem fez   | Chat do assistente na tela, até o RF-17 ter tela               |
+| Medicamento só visível à Defesa Civil                        | Integração com a COINPEL                                       |
+| Todo dado de demonstração aparece como **Simulado** (DEC-09) | "Basta nome e telefone para doar": hoje a reserva exige conta  |
+
+Antes do pitch, o dono de cada área confirma se algum item da coluna da direita passou para a esquerda.
+
+## Tempos
+
+| Bloco              | Tempo       | Quem fala | Tela                         |
+| ------------------ | ----------- | --------- | ---------------------------- |
+| 1. Dor             | 0:00 – 0:45 | _definir_ | Slide: post de doação antigo |
+| 2. Solução         | 0:45 – 1:15 | _definir_ | Slide: frase-resumo          |
+| 3. Demonstração    | 1:15 – 3:45 | _definir_ | App ao vivo (375 px)         |
+| 4. Diferenciais    | 3:45 – 4:30 | _definir_ | Slide: 4 diferenciais        |
+| 5. Próximos passos | 4:30 – 5:00 | _definir_ | Slide: expansão              |
+
+## Falas
+
+### 1. Dor (45 s)
+
+> Em maio de 2024, quando a água subiu, muita gente em Pelotas quis ajudar e não sabia onde. A informação era um post no Instagram que continuava circulando depois que a necessidade acabava. Não dizia quanto faltava. Resultado: roupa sobrando num lugar, água faltando no outro e gente indo ao lugar errado.
+
+Só cite números (doadores, toneladas, desabrigados) com fonte oficial conferida antes do evento.
+
+### 2. Solução (30 s)
+
+> A COINPEL organiza o que **chega** à Defesa Civil. Nós organizamos o que **sai** para quem quer ajudar. Quem está no local cria um ponto de ajuda e diz o que falta. Quem quer ajudar vê no mapa, reserva e entrega com QR Code. Quando a meta é atingida, o pedido sai do ar sozinho.
+
+### 3. Demonstração (2 min 30 s)
+
+Sequência e contas: [TESTES_E_DEMO.md, PR 3](TESTES_E_DEMO.md#pr-3--roteiro-e-ensaio). Personas em [PERSONAS.md](PERSONAS.md).
+
+| Tempo       | Ação na tela                                                          | Fala curta                                                      |
+| ----------- | --------------------------------------------------------------------- | --------------------------------------------------------------- |
+| 1:15 – 1:45 | Neusa (informante) cria o local com foto e abre "10 garrafas de água" | "Ponto criado no meio do caos, sem cadastro prévio e sem fila." |
+| 1:45 – 2:15 | Camila vê no mapa e na lista; rótulo **Simulado** visível             | "Só aparece o que falta, com quantidade e prazo."               |
+| 2:15 – 2:45 | Camila reserva 4 e mostra o QR e o código                             | "A reserva evita 40 pessoas levarem a mesma coisa."             |
+| 2:45 – 3:15 | Neusa confirma pelo código; a barra avança; repete com 6; o item some | "Meta atingida, o pedido sai do ar sozinho."                    |
+| 3:15 – 3:45 | Márcio (Defesa Civil) pausa outro pedido e mostra o registro          | "A Defesa Civil manda em tudo, sem aprovar item por item."      |
+
+Se o chat do assistente (RF-17) estiver na tela, ele abre a demonstração em 15 s, tirados do bloco de Camila.
+
+### 4. Diferenciais (45 s)
+
+1. **Só o que falta:** quantidade, prazo e fechamento automático.
+2. **Reserva com QR:** ninguém leva o que já foi garantido.
+3. **Confiança sem burocracia:** informante identificado, foto obrigatória, Defesa Civil com a palavra final.
+4. **Medicamento protegido:** só a Defesa Civil vê, imposto pelo banco e não só pela tela.
+
+### 5. Próximos passos (30 s)
+
+> Com mais tempo: rádio LoRa para criar pontos sem internet (hoje simulado), modo offline, vagas de voluntário e um painel público de transparência. Depois, integração com a COINPEL e outras cidades do RS.
+
+## Dados de demonstração (com Victor)
+
+Tudo marcado como **simulado** (RF-09, DEC-09), resetado antes do pitch:
+
+- Contas fictícias: Neusa (informante e coordenadora), Camila (doadora), Márcio (Defesa Civil).
+- Um local pronto com um pedido **perto da meta** e um pedido **urgente** (vence em até 24 h, DEC-08).
+- Um pedido de **medicamento**, visível só para Márcio.
+- Foto fictícia no celular de Neusa para criar o local ao vivo.
+
+## Plano B
+
+- Vídeo de 2 min 30 s da demonstração gravado no ensaio, pronto para tocar se o app ou a rede falharem.
+- Abas já logadas com as três contas; o seed resetado minutos antes.
+- Mapa fora: usar a lista, que mostra o mesmo conteúdo.
+- Internet fora: hotspot de um celular; se não der, o vídeo.
+
+## Checklist do dia
+
+- [ ] Coluna da direita da "Regra de ouro" revisada com os donos de área.
+- [ ] Seed resetado e contas testadas.
+- [ ] Ensaio cronometrado com quem vai falar (meta: 4 min 45 s).
+- [ ] Vídeo de reserva gravado.
+- [ ] Números do bloco 1 com fonte, ou retirados.
