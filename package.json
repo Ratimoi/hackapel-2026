@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:db": "node supabase/tests/rodar.mjs"
+    "test:db": "node supabase/tests/rodar.mjs",
+    "test:db:concorrencia": "bash supabase/tests/rodar-concorrencia.sh"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
