@@ -13,11 +13,11 @@
 
 ## Pontos importantes
 
-- [ ] **Reservas sem prazo e sem limite.** Qualquer cadastro novo (`cidadao`) pode reservar toda a meta de todas as necessidades, e a reserva nunca expira. Coordenação e Defesa Civil não cancelam reservas alheias (`cancelar_reserva` é só do dono). Correção sugerida: expiração da reserva, limite por usuário e cancelamento pela coordenação.
-- [ ] **Vazamento de dado pessoal (RNF-01).** `handle_new_user` usa o início do e-mail como `nome`, e `criar_local` copia a primeira palavra para `locais.autor_nome`, legível por anônimos. Correção sugerida: pedir o nome no cadastro e não derivar do e-mail.
-- [ ] **Seed com selo oficial em dado fictício.** O local simulado "Ginásio Municipal" tem `selo = 'defesa_civil'`. Contraria o princípio 9 de `docs/AGENTS_HACKAPEL.md`. Correção sugerida: `selo = 'informado'` no seed.
-- [ ] **`foto_path` não é validado** em `criar_local`: aceita qualquer texto, inclusive o caminho de outro usuário. Exigir o prefixo `<uid>/`, como a política de upload.
-- [ ] **Testes fora do CI.** O `ci.yml` não executa `p0.sql`. Faltam também os casos de B1 e B2, concorrência e expiração.
+- [x] **Reservas sem prazo e sem limite (corrigido em `20261212200000_corrige_importantes.sql`).** Qualquer cadastro novo (`cidadao`) pode reservar toda a meta de todas as necessidades, e a reserva nunca expira. Coordenação e Defesa Civil não cancelam reservas alheias (`cancelar_reserva` é só do dono). Correção sugerida: expiração da reserva, limite por usuário e cancelamento pela coordenação.
+- [x] **Vazamento de dado pessoal (RNF-01) (corrigido na mesma migração).** `handle_new_user` usa o início do e-mail como `nome`, e `criar_local` copia a primeira palavra para `locais.autor_nome`, legível por anônimos. Correção sugerida: pedir o nome no cadastro e não derivar do e-mail.
+- [x] **Seed com selo oficial em dado fictício (corrigido: seed, dados existentes e constraint).** O local simulado "Ginásio Municipal" tem `selo = 'defesa_civil'`. Contraria o princípio 9 de `docs/AGENTS_HACKAPEL.md`. Correção sugerida: `selo = 'informado'` no seed.
+- [x] **`foto_path` não é validado (corrigido)** em `criar_local`: aceita qualquer texto, inclusive o caminho de outro usuário. Exigir o prefixo `<uid>/`, como a política de upload.
+- [x] **Testes fora do CI (corrigido: `npm run test:db`, no CI).** O `ci.yml` não executa `p0.sql`. Faltam também os casos de B1 e B2, concorrência e expiração.
 
 ## Melhorias opcionais
 
