@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pelotas Resiliente · Doar tempo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        font-family: "DM Sans", system-ui, sans-serif;
+        color: #15171a;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border: 0;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .g {
+        background: rgba(255, 255, 255, 0.74);
+        -webkit-backdrop-filter: blur(22px) saturate(1.5);
+        backdrop-filter: blur(22px) saturate(1.5);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        box-shadow: 0 12px 40px rgba(30, 45, 70, 0.14);
+        box-sizing: border-box;
+      }
+      .nv a {
+        padding: 9px 18px;
+        border-radius: 999px;
+        font-size: 13.5px;
+        font-weight: 500;
+        color: #555b62;
+        white-space: nowrap;
+      }
+      .nv a:hover {
+        background: rgba(255, 255, 255, 0.6);
+      }
+      .nv a.on {
+        background: #fff;
+        color: #111;
+        font-weight: 600;
+        box-shadow: 0 2px 8px rgba(30, 45, 70, 0.12);
+      }
+      .pin {
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 3px solid #fff;
+        box-shadow: 0 6px 16px rgba(30, 45, 70, 0.28);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 700;
+        font-size: 14px;
+        box-sizing: border-box;
+      }
+      .pin b {
+        position: absolute;
+        right: -8px;
+        top: -8px;
+        min-width: 18px;
+        height: 18px;
+        border-radius: 9px;
+        background: #111;
+        color: #fff;
+        font-size: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #fff;
+        box-sizing: border-box;
+      }
+      .pc {
+        background: #0f6fdb;
+      }
+      .pr {
+        background: #0e8a5a;
+      }
+      .pa {
+        background: #b45f06;
+      }
+      .chip {
+        border-radius: 999px;
+        padding: 7px 14px;
+        font-size: 12.5px;
+        font-weight: 500;
+        background: rgba(255, 255, 255, 0.7);
+        color: #3c4148;
+      }
+      .chip.on {
+        background: #111;
+        color: #fff;
+        font-weight: 600;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 8px;
+        border-radius: 18px;
+      }
+      .row:hover {
+        background: rgba(255, 255, 255, 0.65);
+      }
+      .ic {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        box-shadow: 0 2px 6px rgba(30, 45, 70, 0.1);
+      }
+      .seal {
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .s0 {
+        background: #ecedef;
+        color: #3c4148;
+      }
+      .s1 {
+        background: #dcebff;
+        color: #0b4fa8;
+      }
+      .s2 {
+        background: #111;
+        color: #fff;
+      }
+      .btnb {
+        background: #0f6fdb;
+        color: #fff;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 13.5px;
+        padding: 10px 18px;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      style="
+        min-height: 864px;
+        background: #ecedef;
+        padding: 32px;
+        box-sizing: border-box;
+      "
+    >
+      <div
+        style="
+          position: relative;
+          height: 800px;
+          border-radius: 32px;
+          overflow: hidden;
+          box-shadow: 0 30px 60px rgba(30, 45, 70, 0.18);
+          background: #efebe3;
+        "
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1216 800"
+          preserveAspectRatio="xMidYMid slice"
+          style="position: absolute; inset: 0; width: 100%; height: 100%"
+        >
+          <defs>
+            <linearGradient id="w" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#5DB7EE" />
+              <stop offset="1" stop-color="#8AD4F8" />
+            </linearGradient>
+          </defs>
+          <rect width="1216" height="800" fill="#EFEBE3" />
+          <path
+            d="M0 0H330C300 60 250 90 140 100 60 110 0 140 0 140Z"
+            fill="#CFE4C0"
+          />
+          <path
+            d="M520 800C540 700 620 650 720 660 790 670 810 740 800 800Z"
+            fill="#CFE4C0"
+          />
+          <path
+            d="M740 0C760 120 700 220 760 330 820 440 790 560 850 800H1216V0Z"
+            fill="url(#w)"
+          />
+          <path
+            d="M740 0C760 120 700 220 760 330 820 440 790 560 850 800"
+            fill="none"
+            stroke="#F3E3A6"
+            stroke-width="16"
+            stroke-linecap="round"
+          />
+          <g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round">
+            <path d="M440 0C460 160 560 220 520 360S380 520 420 800" />
+            <path d="M0 330C200 300 360 380 520 360S700 330 760 330" />
+            <path d="M520 360C600 430 680 470 780 470" />
+            <path d="M300 560C400 520 520 560 640 640" />
+          </g>
+          <g fill="none" stroke="#fff" stroke-width="5">
+            <path
+              d="M380 0C400 140 340 250 200 300M600 180C640 260 600 300 560 330M120 520H420M470 600C560 560 620 520 700 520M640 0V140"
+            />
+          </g>
+          <path
+            d="M140 400C260 380 380 430 520 420 560 520 540 640 420 700 300 720 160 690 140 400Z"
+            fill="#0F6FDB"
+            fill-opacity=".12"
+            stroke="#0F6FDB"
+            stroke-opacity=".6"
+            stroke-width="2"
+            stroke-dasharray="7 6"
+          />
+          <g font-family="DM Sans,sans-serif" font-size="12" fill="#7A8088">
+            <text x="456" y="250">Av. Bento Gonçalves</text>
+            <text x="560" y="690">Navegantes</text>
+            <text x="950" y="400" fill="#fff" fill-opacity=".8">
+              Canal São Gonçalo
+            </text>
+          </g>
+        </svg>
+
+        <a
+          href="1-inicio-mapa.html"
+          style="
+            position: absolute;
+            left: 28px;
+            top: 26px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-weight: 600;
+            font-size: 17px;
+            color: #111;
+          "
+          ><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24">
+            <rect width="24" height="24" rx="7" fill="#0F6FDB" />
+            <path
+              d="M5 10c2-2 3 2 5 0s3 2 5 0 3-1 4 0M5 15c2-2 3 2 5 0s3 2 5 0 3-1 4 0"
+              fill="none"
+              stroke="#fff"
+              stroke-width="1.9"
+              stroke-linecap="round"
+            /></svg
+          >Pelotas Resiliente</a
+        >
+        <div
+          class="g"
+          style="
+            position: absolute;
+            left: 20px;
+            top: 64px;
+            border-radius: 999px;
+            padding: 6px 16px 6px 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+          "
+        >
+          <span
+            style="
+              width: 32px;
+              height: 32px;
+              border-radius: 50%;
+              background: #0f6fdb;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            "
+            ><svg
+              aria-hidden="true"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="#fff"
+            >
+              <path d="M12 2l10 10-10 10L2 12z" /></svg></span
+          ><span
+            style="display: flex; flex-direction: column; line-height: 1.25"
+            ><span style="font-size: 10px; color: #6b7178"
+              >Localização atual</span
+            ><span style="font-size: 13px; font-weight: 600"
+              >Pelotas, RS ▾</span
+            ></span
+          >
+        </div>
+        <nav
+          class="g nv"
+          style="
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 20px;
+            border-radius: 999px;
+            padding: 6px;
+            display: flex;
+            gap: 2px;
+          "
+        >
+          <a href="1-inicio-mapa.html">Doar itens</a
+          ><a href="3-doar-tempo.html" class="on">Doar tempo</a
+          ><a href="4-receber-coordenador.html">Receber</a
+          ><a href="5-defesa-civil.html">Defesa Civil</a>
+        </nav>
+        <div
+          class="g"
+          style="
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            border-radius: 999px;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+          "
+        >
+          <span
+            aria-label="Novo local"
+            style="
+              width: 36px;
+              height: 36px;
+              border-radius: 50%;
+              background: #0f6fdb;
+              color: #fff;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 22px;
+            "
+            >+</span
+          ><span
+            class="ic"
+            aria-label="Notificações"
+            style="width: 36px; height: 36px"
+            ><svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="#3C4148"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <path
+                d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"
+              /></svg></span
+          ><span
+            style="
+              width: 36px;
+              height: 36px;
+              border-radius: 50%;
+              background: #111;
+              color: #fff;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-weight: 600;
+              font-size: 13px;
+            "
+            >MS</span
+          >
+        </div>
+        <div
+          style="
+            position: absolute;
+            right: 20px;
+            top: 84px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+          "
+        >
+          <span
+            aria-label="Defesa Civil 199"
+            style="
+              width: 44px;
+              height: 44px;
+              border-radius: 50%;
+              background: #d92d20;
+              color: #fff;
+              font-size: 12px;
+              font-weight: 700;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              box-shadow: 0 8px 20px rgba(217, 45, 32, 0.35);
+            "
+            >199</span
+          >
+          <div
+            class="g"
+            style="
+              border-radius: 999px;
+              padding: 6px;
+              display: flex;
+              flex-direction: column;
+              gap: 6px;
+            "
+          >
+            <span
+              class="pin pc"
+              style="
+                position: static;
+                width: 32px;
+                height: 32px;
+                font-size: 12px;
+                box-shadow: none;
+              "
+              >C</span
+            ><span
+              class="pin pr"
+              style="
+                position: static;
+                width: 32px;
+                height: 32px;
+                font-size: 12px;
+                box-shadow: none;
+              "
+              >R</span
+            ><span
+              class="pin pa"
+              style="
+                position: static;
+                width: 32px;
+                height: 32px;
+                font-size: 12px;
+                box-shadow: none;
+              "
+              >A</span
+            >
+          </div>
+        </div>
+        <div
+          class="g"
+          style="
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            border-radius: 999px;
+            padding: 4px 0;
+            display: flex;
+            flex-direction: column;
+            width: 44px;
+            align-items: center;
+            font-size: 22px;
+            color: #3c4148;
+          "
+        >
+          <span style="height: 40px; display: flex; align-items: center">+</span
+          ><span style="height: 40px; display: flex; align-items: center"
+            >−</span
+          >
+        </div>
+
+        <aside
+          class="g"
+          style="
+            position: absolute;
+            left: 20px;
+            top: 116px;
+            bottom: 20px;
+            width: 340px;
+            border-radius: 28px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            overflow: hidden;
+          "
+        >
+          <div
+            style="
+              background: rgba(120, 120, 128, 0.13);
+              border-radius: 14px;
+              padding: 3px;
+              display: flex;
+            "
+          >
+            <a
+              href="1-inicio-mapa.html"
+              style="
+                flex: 1;
+                text-align: center;
+                padding: 9px;
+                font-size: 13px;
+                font-weight: 500;
+                color: #555b62;
+              "
+              >Doar itens</a
+            ><span
+              style="
+                flex: 1;
+                text-align: center;
+                padding: 9px;
+                font-size: 13px;
+                font-weight: 600;
+                background: #fff;
+                border-radius: 11px;
+                box-shadow: 0 2px 6px rgba(30, 45, 70, 0.12);
+              "
+              >Doar tempo</span
+            >
+          </div>
+          <div
+            style="
+              background: #0f6fdb;
+              color: #fff;
+              border-radius: 22px;
+              padding: 16px 18px;
+              display: flex;
+              flex-direction: column;
+              gap: 10px;
+            "
+          >
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+              "
+            >
+              <span style="font-size: 12px; opacity: 0.9"
+                >Suas horas de voluntariado</span
+              ><span style="font-size: 34px; font-weight: 700; line-height: 1"
+                >12 h</span
+              >
+            </div>
+            <div
+              style="
+                height: 8px;
+                background: rgba(255, 255, 255, 0.3);
+                border-radius: 999px;
+                overflow: hidden;
+              "
+            >
+              <div
+                style="
+                  width: 60%;
+                  height: 8px;
+                  background: #fff;
+                  border-radius: 999px;
+                "
+              ></div>
+            </div>
+            <span
+              style="
+                background: #fff;
+                color: #0b4fa8;
+                border-radius: 999px;
+                font-size: 12.5px;
+                font-weight: 600;
+                padding: 10px;
+                text-align: center;
+                min-height: 44px;
+                box-sizing: border-box;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+              >Baixar certificado de horas</span
+            >
+          </div>
+          <div style="display: flex; gap: 8px">
+            <span class="chip on">Todas</span><span class="chip">Perto</span
+            ><span class="chip">Minhas habilidades</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 2px">
+            <div class="row">
+              <span
+                style="
+                  width: 48px;
+                  height: 48px;
+                  border-radius: 14px;
+                  background: #dcebff;
+                  color: #0b4fa8;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  justify-content: center;
+                  flex: none;
+                  line-height: 1.15;
+                "
+                ><span
+                  style="
+                    font-size: 10px;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                  "
+                  >Sáb</span
+                ><span style="font-size: 15px; font-weight: 700"
+                  >14h</span
+                ></span
+              ><span
+                style="
+                  flex: 1;
+                  min-width: 0;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 2px;
+                "
+                ><span style="font-size: 14px; font-weight: 600"
+                  >Descarregar caminhão</span
+                ><span style="font-size: 11.5px; color: #5c6269"
+                  >Ginásio · 5 de 8 vagas · 3 h</span
+                ></span
+              ><span style="color: #8a8f96; font-size: 18px">›</span>
+            </div>
+
+            <div class="row">
+              <span
+                style="
+                  width: 48px;
+                  height: 48px;
+                  border-radius: 14px;
+                  background: #dcebff;
+                  color: #0b4fa8;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  justify-content: center;
+                  flex: none;
+                  line-height: 1.15;
+                "
+                ><span
+                  style="
+                    font-size: 10px;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                  "
+                  >Dom</span
+                ><span style="font-size: 15px; font-weight: 700">9h</span></span
+              ><span
+                style="
+                  flex: 1;
+                  min-width: 0;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 2px;
+                "
+                ><span style="font-size: 14px; font-weight: 600"
+                  >Limpeza de rua após a água baixar</span
+                ><span style="font-size: 11.5px; color: #5c6269"
+                  >Navegantes · 6 de 10 vagas · 4 h</span
+                ></span
+              ><span style="color: #8a8f96; font-size: 18px">›</span>
+            </div>
+
+            <div class="row">
+              <span
+                style="
+                  width: 48px;
+                  height: 48px;
+                  border-radius: 14px;
+                  background: #dcebff;
+                  color: #0b4fa8;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  justify-content: center;
+                  flex: none;
+                  line-height: 1.15;
+                "
+                ><span
+                  style="
+                    font-size: 10px;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                  "
+                  >Sáb</span
+                ><span style="font-size: 15px; font-weight: 700"
+                  >10h</span
+                ></span
+              ><span
+                style="
+                  flex: 1;
+                  min-width: 0;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 2px;
+                "
+                ><span style="font-size: 14px; font-weight: 600"
+                  >Transporte de colchões</span
+                ><span style="font-size: 11.5px; color: #5c6269"
+                  >Pede motorista · 2 de 3 vagas</span
+                ></span
+              ><span style="color: #8a8f96; font-size: 18px">›</span>
+            </div>
+
+            <div class="row">
+              <span
+                style="
+                  width: 48px;
+                  height: 48px;
+                  border-radius: 14px;
+                  background: #dcebff;
+                  color: #0b4fa8;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  justify-content: center;
+                  flex: none;
+                  line-height: 1.15;
+                "
+                ><span
+                  style="
+                    font-size: 10px;
+                    font-weight: 600;
+                    text-transform: uppercase;
+                  "
+                  >Seg</span
+                ><span style="font-size: 15px; font-weight: 700">8h</span></span
+              ><span
+                style="
+                  flex: 1;
+                  min-width: 0;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 2px;
+                "
+                ><span style="font-size: 14px; font-weight: 600"
+                  >Triagem de roupas pedidas</span
+                ><span style="font-size: 11.5px; color: #5c6269"
+                  >Paróquia · 3 de 6 vagas · 2 h 30</span
+                ></span
+              ><span style="color: #8a8f96; font-size: 18px">›</span>
+            </div>
+          </div>
+        </aside>
+        <div class="pin pc" style="left: 430px; top: 190px">C<b>8</b></div>
+        <div class="pin pr" style="left: 690px; top: 180px">R<b>4</b></div>
+        <div class="pin pa" style="left: 670px; top: 560px">M<b>1</b></div>
+        <div
+          class="pin pc"
+          style="
+            left: 610px;
+            top: 450px;
+            width: 48px;
+            height: 48px;
+            font-size: 16px;
+            box-shadow:
+              0 0 0 8px rgba(15, 111, 219, 0.22),
+              0 6px 16px rgba(30, 45, 70, 0.28);
+          "
+        >
+          C
+        </div>
+        <div
+          class="g"
+          style="
+            position: absolute;
+            left: 470px;
+            top: 232px;
+            width: 310px;
+            border-radius: 24px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+          "
+        >
+          <div style="display: flex; gap: 12px; align-items: center">
+            <span
+              style="
+                width: 56px;
+                height: 56px;
+                border-radius: 16px;
+                background: #dcebff;
+                color: #0b4fa8;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                line-height: 1.15;
+              "
+              ><span
+                style="
+                  font-size: 10px;
+                  font-weight: 600;
+                  text-transform: uppercase;
+                "
+                >Sáb</span
+              ><span style="font-size: 18px; font-weight: 700">14h</span></span
+            ><span style="display: flex; flex-direction: column; gap: 4px"
+              ><span style="font-size: 15px; font-weight: 700"
+                >Descarregar caminhão</span
+              ><span style="font-size: 11.5px; color: #5c6269"
+                >Ginásio Municipal · 3 h · levar luvas</span
+              ></span
+            >
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-size: 12.5px;
+                font-weight: 600;
+              "
+            >
+              <span>Vagas</span><span>5 de 8 preenchidas</span>
+            </div>
+            <div
+              style="
+                height: 8px;
+                background: rgba(0, 0, 0, 0.08);
+                border-radius: 999px;
+                overflow: hidden;
+              "
+            >
+              <div
+                style="
+                  width: 62%;
+                  height: 8px;
+                  background: #0f6fdb;
+                  border-radius: 999px;
+                "
+              ></div>
+            </div>
+          </div>
+          <a href="2-reserva-qr.html" class="btnb">Reservar vaga</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
