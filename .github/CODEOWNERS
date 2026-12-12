@@ -9,10 +9,7 @@
 /src/lib/supabase/             @Ratimoi
 /supabase/                     @Ratimoi
 /.github/                      @Ratimoi
-/docs/PLANO_IMPLEMENTACAO.md   @Felipe-Mareque
-/docs/REQUIREMENTS.md          @Felipe-Mareque
-/docs/PROPOSTA.md              @Felipe-Mareque
-/docs/telas/                   @VictorMorales37
+/docs/                         @Felipe-Mareque
 /supabase/tests/               @VictorMorales37
 /supabase/seed.sql             @VictorMorales37
 *.test.ts                      @VictorMorales37

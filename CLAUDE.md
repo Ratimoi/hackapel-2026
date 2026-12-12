@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Organização dos agentes
 
-Donos por área e fluxo: [README.md](README.md). Antes de mexer numa área que não é sua, avise o dono. Plano e requisitos: `docs/PLANO_IMPLEMENTACAO.md` e `docs/REQUIREMENTS.md`.
+Donos por área e fluxo: [README.md](README.md). Antes de mexer numa área que não é sua, avise o dono. Conceito, requisitos e plano: `docs/PROJETO.md`.
 
 ## Comandos
 
