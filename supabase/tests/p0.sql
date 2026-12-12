@@ -485,5 +485,155 @@ begin
 end;
 $$;
 
+-- Lacunas do P0 (auditoria de 2026-12-12): bloqueio em criar_necessidade, lista ordenada,
+-- necessidade expirada, origem real com fonte e privilégios padrão.
+insert into auth.users (id, email, aud, role) values
+  ('00000000-0000-0000-0000-0000000000e1', 'dc5@teste.local', 'authenticated', 'authenticated'),
+  ('00000000-0000-0000-0000-0000000000e2', 'inf5@teste.local', 'authenticated', 'authenticated');
+
+do $$
+declare
+  dc  constant uuid := '00000000-0000-0000-0000-0000000000e1';
+  inf constant uuid := '00000000-0000-0000-0000-0000000000e2';
+  perto uuid; longe uuid; n_urg uuid; n_perto uuid; n_longe uuid; n_exp uuid;
+  ids uuid[]; n integer;
+begin
+  update public.profiles set papel = 'defesa_civil' where id = dc;
+  update public.profiles set papel = 'informante' where id = inf;
+
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', inf, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+
+  perto := public.criar_local('ponto_coleta', 'Local Perto', null, -31.7600, -52.3400, inf || '/p.jpg');
+  longe := public.criar_local('ponto_coleta', 'Local Longe', null, -31.9000, -52.5000, inf || '/l.jpg');
+
+  -- mensagens claras em vez de erro de constraint
+  begin
+    perform public.criar_necessidade(perto, 'x', 'geral', 5, now() + interval '1 day');
+    raise exception 'FALHA: item de 1 caractere aceito';
+  exception when others then
+    if sqlerrm like 'FALHA%' then raise; end if;
+    if sqlerrm like '%constraint%' then raise exception 'FALHA: erro técnico vazou: %', sqlerrm; end if;
+  end;
+  begin
+    perform public.criar_local('ponto_coleta', 'ab', 'Rua A', null, null, inf || '/p.jpg');
+    raise exception 'FALHA: nome curto aceito';
+  exception when others then
+    if sqlerrm like 'FALHA%' then raise; end if;
+    if sqlerrm like '%constraint%' then raise exception 'FALHA: erro técnico vazou: %', sqlerrm; end if;
+  end;
+
+  n_longe := public.criar_necessidade(longe, 'Cobertores', 'geral', 10, now() + interval '2 days');
+  n_perto := public.criar_necessidade(perto, 'Água', 'geral', 10, now() + interval '2 days');
+  n_urg   := public.criar_necessidade(longe, 'Leite', 'geral', 10, now() + interval '2 days', true);
+  n_exp   := public.criar_necessidade(perto, 'Arroz', 'geral', 10, now() + interval '2 days');
+
+  ---------------------------------------------------------------- RF-03
+  execute 'reset role';
+  perform set_config('request.jwt.claims', '', true);
+  execute 'set local role anon';
+  select array_agg(t.necessidade_id order by t.ord) into ids
+    from (select a.necessidade_id, row_number() over () as ord
+            from public.necessidades_ativas(-31.7600, -52.3400) a
+           where a.necessidade_id in (n_longe, n_perto, n_urg)) t;
+  if ids <> array[n_urg, n_perto, n_longe] then
+    raise exception 'FALHA: RF-03 ordem esperada urgente, perto, longe; veio %', ids;
+  end if;
+  select array_agg(a.necessidade_id) into ids
+    from public.necessidades_ativas() a where a.necessidade_id in (n_longe, n_perto, n_urg);
+  if ids[1] <> n_urg then raise exception 'FALHA: RF-03 urgente deveria vir primeiro sem localização'; end if;
+
+  ---------------------------------------------------------------- RF-06
+  execute 'reset role';
+  update public.necessidades set validade = now() - interval '1 minute' where id = n_exp;
+  execute 'set local role anon';
+  select count(*) into n from public.necessidades_ativas() a where a.necessidade_id = n_exp;
+  if n <> 0 then raise exception 'FALHA: RF-06 necessidade expirada continua na lista'; end if;
+  select count(*) into n from public.necessidades where id = n_exp;
+  if n <> 0 then raise exception 'FALHA: RF-06 necessidade expirada visível ao anônimo'; end if;
+  if exists (select 1 from public.necessidades_ativas() a where a.saldo < 0) then
+    raise exception 'FALHA: RF-06 saldo negativo na lista';
+  end if;
+
+  -- medicamento fica fora da lista, até para a Defesa Civil
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', dc, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  perform public.criar_necessidade(perto, 'Insulina', 'medicamento', 3, now() + interval '1 day');
+  if exists (select 1 from public.necessidades_ativas() a where a.item_nome = 'Insulina') then
+    raise exception 'FALHA: RF-08 medicamento na lista pública';
+  end if;
+
+  ---------------------------------------------------------------- RF-09
+  begin
+    perform public.definir_origem('local', perto, 'real', null);
+    raise exception 'FALHA: RF-09 origem real aceita sem fonte';
+  exception when others then
+    if sqlerrm like 'FALHA%' then raise; end if;
+  end;
+  perform public.definir_origem('local', perto, 'real', 'Defesa Civil de Pelotas, boletim 12/12');
+  execute 'reset role';
+  if (select verificado_em from public.locais where id = perto) is null then
+    raise exception 'FALHA: RF-09 origem real sem data de verificação';
+  end if;
+  begin
+    update public.locais set fonte = null where id = perto;
+    raise exception 'FALHA: RF-09 constraint permitiu real sem fonte';
+  exception when check_violation then null;
+  end;
+  perform set_config('request.jwt.claims', json_build_object('sub', inf, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  begin
+    perform public.definir_origem('local', perto, 'simulado', null);
+    raise exception 'FALHA: RF-09 informante classificou a origem';
+  exception when others then
+    if sqlerrm like 'FALHA%' then raise; end if;
+  end;
+
+  ---------------------------------------------------------------- RF-02 + RF-07
+  execute 'reset role';
+  update public.profiles set bloqueado_de_criar = true where id = inf;
+  execute 'set local role authenticated';
+  begin
+    perform public.criar_necessidade(perto, 'Pão', 'geral', 5, now() + interval '1 day');
+    raise exception 'FALHA: RF-02 bloqueado abriu necessidade';
+  exception when others then
+    if sqlerrm like 'FALHA%' then raise; end if;
+  end;
+
+  ---------------------------------------------------------------- privilégios padrão
+  execute 'reset role';
+  create table public.zz_futura (id int);
+  if has_table_privilege('anon', 'public.zz_futura', 'insert')
+     or has_table_privilege('authenticated', 'public.zz_futura', 'insert')
+     or has_table_privilege('authenticated', 'public.zz_futura', 'update')
+     or has_table_privilege('authenticated', 'public.zz_futura', 'delete') then
+    raise exception 'FALHA: tabela nova nasceu com escrita para anon/authenticated';
+  end if;
+  drop table public.zz_futura;
+end;
+$$;
+
+-- Painel público (RF-12): anônimo lê totais, sem medicamento nem dados pessoais.
+do $$
+declare n integer; j text;
+begin
+  execute 'reset role';
+  perform set_config('request.jwt.claims', '', true);
+  execute 'set local role anon';
+  select count(*) into n from public.painel_publico();
+  if n = 0 then raise exception 'FALHA: painel público vazio para anônimo'; end if;
+  select string_agg(p::text, ' ') into j from public.painel_publico() p;
+  if j like '%Insulina%' or j like '%teste.local%' then
+    raise exception 'FALHA: painel público vazou medicamento ou dado pessoal';
+  end if;
+  if exists (select 1 from public.painel_publico() p where p.r_entregue > p.r_meta) then
+    raise exception 'FALHA: painel com entregue maior que meta';
+  end if;
+  execute 'reset role';
+end;
+$$;
+
 select 'testes P0 ok' as resultado;
 rollback;
