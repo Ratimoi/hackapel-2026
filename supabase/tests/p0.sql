@@ -505,7 +505,7 @@ declare
   dc  constant uuid := '00000000-0000-0000-0000-0000000000e1';
   inf constant uuid := '00000000-0000-0000-0000-0000000000e2';
   camila constant uuid := '00000000-0000-0000-0000-0000000000e3';
-  perto uuid; longe uuid; n_urg uuid; n_perto uuid; n_longe uuid; n_exp uuid; n_pausa uuid;
+  perto uuid; longe uuid; n_urg uuid; n_perto uuid; n_longe uuid; n_exp uuid; n_pausa uuid; n_vence uuid;
   ids uuid[];
   pedidos_testados uuid[];
   pedidos_visiveis uuid[];
@@ -541,6 +541,7 @@ begin
   n_longe := public.criar_necessidade(longe, 'Cobertores', 'geral', 10, now() + interval '2 days');
   n_perto := public.criar_necessidade(perto, 'Água', 'geral', 10, now() + interval '2 days');
   n_urg   := public.criar_necessidade(longe, 'Leite', 'geral', 10, now() + interval '2 days', true);
+  n_vence := public.criar_necessidade(longe, 'Fraldas', 'geral', 10, now() + interval '12 hours');
   n_exp   := public.criar_necessidade(perto, 'Arroz', 'geral', 10, now() + interval '2 days');
   n_pausa := public.criar_necessidade(perto, 'Feijão', 'geral', 10, now() + interval '2 days');
 
@@ -557,7 +558,14 @@ begin
   end if;
   select array_agg(a.necessidade_id) into ids
     from public.necessidades_ativas() a where a.necessidade_id in (n_longe, n_perto, n_urg);
-  if ids[1] <> n_urg then raise exception 'FALHA: RF-03 urgente deveria vir primeiro sem localização'; end if;
+  if ids[1] <> n_urg and ids[1] <> n_vence then raise exception 'FALHA: RF-03 urgente deveria vir primeiro sem localização'; end if;
+  -- DEC-08: vence em até 24 h com saldo aberto vira urgente sem marcação manual
+  if not (select a.urgente from public.necessidades_ativas() a where a.necessidade_id = n_vence) then
+    raise exception 'FALHA: DEC-08 necessidade que vence em 12 h deveria ser urgente';
+  end if;
+  if (select a.urgente from public.necessidades_ativas() a where a.necessidade_id = n_perto) then
+    raise exception 'FALHA: DEC-08 necessidade que vence em 2 dias não deveria ser urgente';
+  end if;
 
   ---------------------------------------------------------------- RF-03, RF-06 e RF-09
   pedidos_testados := array(select unnest(array[n_perto, n_exp, n_pausa]) order by 1);
