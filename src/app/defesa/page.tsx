@@ -15,6 +15,7 @@ import {
   botaoSecCls,
   cartaoCls,
 } from "@/components/ui";
+import { PanoramaIA } from "@/components/panorama-ia";
 import { dataHora } from "@/lib/formato";
 import { getPerfil } from "@/lib/perfil";
 import { ORIGEM, SELO, TIPO_LOCAL } from "@/lib/rotulos";
@@ -199,6 +200,13 @@ export default function DefesaPage() {
       <Link href="/defesa/lora" className={`${botaoSecCls} self-start`}>
         Simulador LoRa
       </Link>
+      <Suspense
+        fallback={
+          <div className="h-32 animate-pulse rounded-[22px] bg-white" />
+        }
+      >
+        <PanoramaIA />
+      </Suspense>
       <Suspense
         fallback={
           <div className="h-48 animate-pulse rounded-[22px] bg-white" />

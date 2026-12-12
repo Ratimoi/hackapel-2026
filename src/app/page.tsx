@@ -7,7 +7,7 @@ export default function Home() {
     <>
       <Suspense
         fallback={
-          <div className="-mt-[76px] h-dvh animate-pulse bg-[#efebe3]" />
+          <div className="-mt-[var(--nav-h)] h-dvh animate-pulse bg-[#efebe3]" />
         }
       >
         <TelaMapa />

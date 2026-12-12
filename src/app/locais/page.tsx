@@ -14,7 +14,9 @@ async function Conteudo({
 export default function LocaisPage({ searchParams }: PageProps<"/locais">) {
   return (
     <Suspense
-      fallback={<div className="-mt-[76px] h-dvh animate-pulse bg-[#efebe3]" />}
+      fallback={
+        <div className="-mt-[var(--nav-h)] h-dvh animate-pulse bg-[#efebe3]" />
+      }
     >
       <Conteudo searchParams={searchParams} />
     </Suspense>
