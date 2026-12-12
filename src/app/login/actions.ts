@@ -31,6 +31,9 @@ export async function signup(
   formData: FormData,
 ): Promise<FormState> {
   const { email, password } = credentials(formData);
+  const nome = String(formData.get("nome") ?? "")
+    .trim()
+    .slice(0, 80);
   if (!email || !password) return { error: "Informe e-mail e senha." };
   if (password.length < 8)
     return { error: "A senha precisa ter ao menos 8 caracteres." };
@@ -40,7 +43,10 @@ export async function signup(
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
-    options: { emailRedirectTo: `${origin}/auth/callback` },
+    options: {
+      emailRedirectTo: `${origin}/auth/callback`,
+      data: nome ? { nome } : undefined,
+    },
   });
   if (error) return { error: "Não foi possível criar a conta." };
 

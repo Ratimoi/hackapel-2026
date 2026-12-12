@@ -33,6 +33,15 @@ export default function LoginPage() {
           />
         </label>
         <label className="flex flex-col gap-1 text-sm">
+          Nome (só para criar conta; aparece nos locais que você criar)
+          <input
+            name="nome"
+            autoComplete="name"
+            maxLength={80}
+            className="rounded border border-zinc-300 px-3 py-2"
+          />
+        </label>
+        <label className="flex flex-col gap-1 text-sm">
           Senha
           <input
             name="password"

@@ -75,7 +75,7 @@ begin
   execute 'set local role anon';
   select count(*) into n from public.necessidades where categoria = 'medicamento';
   if n <> 0 then raise exception 'FALHA: RF-08 anônimo enxerga medicamento'; end if;
-  select count(*) into n from public.necessidades;
+  select count(*) into n from public.necessidades where local_id = loc;
   if n <> 1 then raise exception 'FALHA: RF-03 anônimo deveria ver 1 necessidade, viu %', n; end if;
   begin
     perform public.reservar(nec, 1);
@@ -147,7 +147,7 @@ begin
   execute 'reset role';
   perform set_config('request.jwt.claims', '', true);
   execute 'set local role anon';
-  select count(*) into n from public.necessidades;
+  select count(*) into n from public.necessidades where local_id = loc;
   if n <> 0 then raise exception 'FALHA: RF-06 necessidade atendida continua pública'; end if;
   execute 'reset role';
   if exists (select 1 from public.necessidades where reservado + entregue > meta or reservado < 0) then
@@ -167,6 +167,316 @@ begin
   begin
     perform public.criar_local('ponto_coleta', 'Outro Local', 'Rua C', null, null, inf || '/f.jpg');
     raise exception 'FALHA: RF-07 informante com local removido ainda cria';
+  exception when others then
+    if sqlerrm like 'FALHA%' then raise; end if;
+  end;
+
+  execute 'reset role';
+end;
+$$;
+
+-- Correções B1 e B2 (agent-notes/revisao-nucleo-p0.md).
+insert into auth.users (id, email, aud, role) values
+  ('00000000-0000-0000-0000-0000000000d2', 'dc2@teste.local', 'authenticated', 'authenticated'),
+  ('00000000-0000-0000-0000-0000000000a2', 'inf2@teste.local', 'authenticated', 'authenticated');
+
+do $$
+declare
+  dc  constant uuid := '00000000-0000-0000-0000-0000000000d2';
+  inf constant uuid := '00000000-0000-0000-0000-0000000000a2';
+  loc uuid; loc_dc uuid; nec uuid;
+begin
+  update public.profiles set papel = 'defesa_civil' where id = dc;
+  update public.profiles set papel = 'informante' where id = inf;
+
+  -- informante cria local e necessidade
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', inf, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  loc := public.criar_local('ponto_coleta', 'Local B1', 'Rua D, 4', null, null, inf || '/f.jpg');
+  nec := public.criar_necessidade(loc, 'Cobertor', 'geral', 10, now() + interval '1 day');
+
+  -- o coordenador pausa e reativa o que ele mesmo pausou (permitido)
+  perform public.alterar_status_local(loc, 'pausado');
+  perform public.alterar_status_local(loc, 'ativo');
+  perform public.alterar_status_necessidade(nec, 'pausada');
+  perform public.alterar_status_necessidade(nec, 'ativa');
+
+  -- B1: a Defesa Civil pausa; o coordenador não consegue reativar
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', dc, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  perform public.alterar_status_local(loc, 'pausado');
+  perform public.alterar_status_necessidade(nec, 'pausada');
+
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', inf, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  begin
+    perform public.alterar_status_local(loc, 'ativo');
+    raise exception 'FALHA: B1 coordenador reativou local pausado pela Defesa Civil';
+  exception when others then
+    if sqlerrm like 'FALHA%' then raise; end if;
+  end;
+  begin
+    perform public.alterar_status_necessidade(nec, 'ativa');
+    raise exception 'FALHA: B1 coordenador reativou necessidade pausada pela Defesa Civil';
+  exception when others then
+    if sqlerrm like 'FALHA%' then raise; end if;
+  end;
+  begin
+    perform public.editar_necessidade(nec, null, 20, now() + interval '2 days');
+    raise exception 'FALHA: B1 coordenador editou necessidade travada pela Defesa Civil';
+  exception when others then
+    if sqlerrm like 'FALHA%' then raise; end if;
+  end;
+
+  -- a Defesa Civil reativa, e o coordenador volta a ter controle
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', dc, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  perform public.alterar_status_local(loc, 'ativo');
+  perform public.alterar_status_necessidade(nec, 'ativa');
+  if (select status from public.locais where id = loc) <> 'ativo' then
+    raise exception 'FALHA: B1 Defesa Civil não conseguiu reativar o local';
+  end if;
+
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', inf, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  perform public.alterar_status_local(loc, 'pausado');
+
+  -- B1: remoção pela Defesa Civil também não é revertida pelo coordenador
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', dc, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  perform public.alterar_status_local(loc, 'removido');
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', inf, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  begin
+    perform public.alterar_status_local(loc, 'ativo');
+    raise exception 'FALHA: B1 coordenador reativou local removido pela Defesa Civil';
+  exception when others then
+    if sqlerrm like 'FALHA%' then raise; end if;
+  end;
+  if not (select bloqueado_de_criar from public.profiles where id = inf) then
+    raise exception 'FALHA: RF-07 informante com local removido não foi bloqueado';
+  end if;
+
+  -- B2: a Defesa Civil remove um local que ela mesma criou e continua podendo criar
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', dc, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  loc_dc := public.criar_local('ponto_coleta', 'Local da DC', 'Rua E, 5', null, null, dc || '/f.jpg');
+  perform public.alterar_status_local(loc_dc, 'removido');
+  if (select bloqueado_de_criar from public.profiles where id = dc) then
+    raise exception 'FALHA: B2 Defesa Civil foi bloqueada ao remover o próprio local';
+  end if;
+  perform public.criar_local('ponto_coleta', 'Outro da DC', 'Rua F, 6', null, null, dc || '/g.jpg');
+
+  -- B2: só a Defesa Civil desbloqueia, e o informante volta a criar
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', inf, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  begin
+    perform public.desbloquear_criacao(inf);
+    raise exception 'FALHA: B2 informante se desbloqueou';
+  exception when others then
+    if sqlerrm like 'FALHA%' then raise; end if;
+  end;
+
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', dc, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  perform public.desbloquear_criacao(inf);
+
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', inf, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  perform public.criar_local('ponto_coleta', 'Depois do desbloqueio', 'Rua G, 7', null, null, inf || '/h.jpg');
+
+  -- anônimo não chama a função de desbloqueio
+  execute 'reset role';
+  perform set_config('request.jwt.claims', '', true);
+  execute 'set local role anon';
+  begin
+    perform public.desbloquear_criacao(inf);
+    raise exception 'FALHA: B2 anônimo chamou desbloquear_criacao';
+  exception when others then
+    if sqlerrm like 'FALHA%' then raise; end if;
+  end;
+
+  execute 'reset role';
+end;
+$$;
+
+-- Pontos importantes da revisão (agent-notes/revisao-nucleo-p0.md): reservas com prazo e
+-- limite, nome sem e-mail, selo em dado simulado e validação de foto_path.
+insert into auth.users (id, email, aud, role, raw_user_meta_data) values
+  ('00000000-0000-0000-0000-0000000000d3', 'dc3@teste.local', 'authenticated', 'authenticated', null),
+  ('00000000-0000-0000-0000-0000000000a3', 'maria.silva1980@teste.local', 'authenticated', 'authenticated', '{"nome": "Maria Souza"}'),
+  ('00000000-0000-0000-0000-0000000000a4', 'joao.pedro77@teste.local', 'authenticated', 'authenticated', null),
+  ('00000000-0000-0000-0000-0000000000c3', 'cid3@teste.local', 'authenticated', 'authenticated', null),
+  ('00000000-0000-0000-0000-0000000000c4', 'cid4@teste.local', 'authenticated', 'authenticated', null);
+
+do $$
+declare
+  dc  constant uuid := '00000000-0000-0000-0000-0000000000d3';
+  mar constant uuid := '00000000-0000-0000-0000-0000000000a3';
+  joa constant uuid := '00000000-0000-0000-0000-0000000000a4';
+  c3  constant uuid := '00000000-0000-0000-0000-0000000000c3';
+  c4  constant uuid := '00000000-0000-0000-0000-0000000000c4';
+  loc uuid; loc2 uuid; nec uuid; r1 uuid; r2 uuid; r3 uuid;
+  n integer; res integer; nome_perfil text; autor text;
+begin
+  update public.profiles set papel = 'defesa_civil' where id = dc;
+  update public.profiles set papel = 'informante' where id in (mar, joa);
+
+  ---------------------------------------------------------------- nome
+  select nome into nome_perfil from public.profiles where id = mar;
+  if nome_perfil is distinct from 'Maria Souza' then
+    raise exception 'FALHA: nome do cadastro não foi gravado (%)', nome_perfil;
+  end if;
+  select nome into nome_perfil from public.profiles where id = joa;
+  if nome_perfil is not null then
+    raise exception 'FALHA: nome derivado do e-mail (%)', nome_perfil;
+  end if;
+
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', mar, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+
+  ---------------------------------------------------------------- foto_path
+  begin
+    perform public.criar_local('ponto_coleta', 'Foto alheia', 'Rua H, 8', null, null, joa || '/f.jpg');
+    raise exception 'FALHA: foto de outra pasta aceita';
+  exception when others then
+    if sqlerrm like 'FALHA%' then raise; end if;
+  end;
+  begin
+    perform public.criar_local('ponto_coleta', 'Foto ruim', 'Rua H, 8', null, null, mar || '/../x.jpg');
+    raise exception 'FALHA: foto com .. aceita';
+  exception when others then
+    if sqlerrm like 'FALHA%' then raise; end if;
+  end;
+  begin
+    perform public.criar_local('ponto_coleta', 'Foto ruim', 'Rua H, 8', null, null, 'https://x.com/a.jpg');
+    raise exception 'FALHA: foto externa aceita';
+  exception when others then
+    if sqlerrm like 'FALHA%' then raise; end if;
+  end;
+
+  loc := public.criar_local('ponto_coleta', 'Local de Maria', 'Rua I, 9', null, null, mar || '/' || gen_random_uuid() || '.jpg');
+  select autor_nome into autor from public.locais where id = loc;
+  if autor is distinct from 'Maria' then
+    raise exception 'FALHA: autor público deveria ser Maria, é %', autor;
+  end if;
+
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', joa, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  loc2 := public.criar_local('ponto_coleta', 'Local sem nome', 'Rua J, 10', null, null, joa || '/a.png');
+  select autor_nome into autor from public.locais where id = loc2;
+  if autor is distinct from 'Informante' then
+    raise exception 'FALHA: autor sem nome deveria ser Informante, é %', autor;
+  end if;
+
+  ---------------------------------------------------------------- selo simulado
+  execute 'reset role';
+  begin
+    insert into public.locais (tipo, nome, endereco, selo, origem)
+    values ('ponto_coleta', 'Falso oficial', 'Rua K', 'defesa_civil', 'simulado');
+    raise exception 'FALHA: dado simulado aceito com selo da Defesa Civil';
+  exception when others then
+    if sqlerrm like 'FALHA%' then raise; end if;
+  end;
+  if exists (select 1 from public.locais where origem = 'simulado' and selo = 'defesa_civil') then
+    raise exception 'FALHA: seed com selo oficial em dado simulado';
+  end if;
+
+  ---------------------------------------------------------------- reservas
+  perform set_config('request.jwt.claims', json_build_object('sub', mar, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  nec := public.criar_necessidade(loc, 'Água 1,5 L', 'geral', 100, now() + interval '2 days');
+
+  -- limite de 5 reservas abertas por usuário
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', c3, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  for n in 1..5 loop
+    perform public.reservar(nec, 1);
+  end loop;
+  begin
+    perform public.reservar(nec, 1);
+    raise exception 'FALHA: sexta reserva aberta aceita';
+  exception when others then
+    if sqlerrm like 'FALHA%' then raise; end if;
+  end;
+  select r.id into r1 from public.reservas r where r.user_id = c3 and r.status = 'reservada' limit 1;
+
+  -- um terceiro não cancela a reserva de outro
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', c4, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  begin
+    perform public.cancelar_reserva(r1);
+    raise exception 'FALHA: cidadão cancelou reserva alheia';
+  exception when others then
+    if sqlerrm like 'FALHA%' then raise; end if;
+  end;
+
+  -- o coordenador do local cancela (e a auditoria registra)
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', mar, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  perform public.cancelar_reserva(r1);
+  execute 'reset role';
+  if (select reservado from public.necessidades where id = nec) <> 4 then
+    raise exception 'FALHA: cancelamento pela coordenação não devolveu o saldo';
+  end if;
+  if not exists (select 1 from public.auditoria where acao = 'cancelar_reserva_alheia' and entidade_id = r1) then
+    raise exception 'FALHA: cancelamento alheio sem auditoria';
+  end if;
+
+  -- a Defesa Civil cancela
+  select r.id into r2 from public.reservas r where r.user_id = c3 and r.status = 'reservada' limit 1;
+  perform set_config('request.jwt.claims', json_build_object('sub', dc, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  perform public.cancelar_reserva(r2);
+
+  -- expiração: reservas vencidas liberam o saldo na próxima reserva
+  execute 'reset role';
+  update public.reservas set expira_em = now() - interval '1 hour'
+   where user_id = c3 and status = 'reservada';
+  perform set_config('request.jwt.claims', json_build_object('sub', c4, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  select reserva_id into r3 from public.reservar(nec, 100);   -- só cabe se as vencidas foram liberadas
+  execute 'reset role';
+  if exists (select 1 from public.reservas where user_id = c3 and status = 'reservada') then
+    raise exception 'FALHA: reservas vencidas continuaram abertas';
+  end if;
+  if (select reservado from public.necessidades where id = nec) <> 100 then
+    raise exception 'FALHA: reservado deveria ser 100 após liberar vencidas';
+  end if;
+  if exists (select 1 from public.necessidades where reservado + entregue > meta or reservado < 0) then
+    raise exception 'FALHA: saldo inconsistente após expiração';
+  end if;
+
+  -- liberar_reservas_vencidas: libera sem precisar de nova reserva
+  update public.reservas set expira_em = now() - interval '1 minute' where id = r3;
+  perform set_config('request.jwt.claims', json_build_object('sub', c4, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  select public.liberar_reservas_vencidas() into res;
+  execute 'reset role';
+  if res < 1 or (select reservado from public.necessidades where id = nec) <> 0 then
+    raise exception 'FALHA: liberar_reservas_vencidas não liberou (res=%)', res;
+  end if;
+  perform set_config('request.jwt.claims', '', true);
+  execute 'set local role anon';
+  begin
+    perform public.liberar_reservas_vencidas();
+    raise exception 'FALHA: anônimo chamou liberar_reservas_vencidas';
   exception when others then
     if sqlerrm like 'FALHA%' then raise; end if;
   end;
