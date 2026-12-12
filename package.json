@@ -1,0 +1,12 @@
+{
+  "name": "hackapel-2026",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "lint": "echo \"configure o linter\"",
+    "typecheck": "echo \"configure o typecheck\"",
+    "test": "echo \"configure os testes\"",
+    "build": "echo \"configure o build\""
+  }
+}
