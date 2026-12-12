@@ -157,9 +157,8 @@ Os passos 5 a 7 entram se o P1 estiver estável.
 
 ### Pendências conhecidas (núcleo P0)
 
-- `locais.criado_por` é legível por anônimos e liga locais do mesmo autor; avaliar expor só `autor_nome`.
 - Bucket de fotos é público e pode mostrar pessoas (Q4).
-- Não há fluxo para um informante virar "verificado"; só a Defesa Civil promove, manualmente.
+- Cadastro de informante (CPF) existe só no banco ([RFC-CPF](RFC-CPF.md)); falta a tela de cadastro e a de verificação pela Defesa Civil. O CPF é autodeclarado: a conferência do documento é humana.
 
 ## 4. Plano de implementação
 
@@ -195,18 +194,18 @@ Tudo é TypeScript (`strict`); sem `.js`/`.jsx`, exceto configs. Por domínio: `
 
 "Coberto" = há implementação e teste. **Nenhum requisito está concluído** até o critério ser executado no banco remoto e na interface.
 
-| Req   | Situação    | Lacuna                                                                                                        |
-| ----- | ----------- | ------------------------------------------------------------------------------------------------------------- |
-| RF-01 | Coberto     | —                                                                                                             |
-| RF-02 | Coberto     | — (migration `lacunas_p0`: checa bloqueio e dá mensagens claras)                                              |
-| RF-03 | Coberto     | `/locais` consome `necessidades_ativas` (urgência, depois distância) e tem o botão "Ordenar por perto de mim" |
-| RF-04 | Coberto     | `reservar` usa `for update`, mas o teste de concorrência é sequencial                                         |
-| RF-05 | Coberto     | —                                                                                                             |
-| RF-06 | Coberto     | Teste de necessidade expirada incluído                                                                        |
-| RF-07 | Coberto     | —                                                                                                             |
-| RF-08 | Coberto     | —                                                                                                             |
-| RF-09 | **Parcial** | Banco pronto (`fonte`, `verificado_em`, `definir_origem`); falta a interface exibir                           |
-| RF-17 | **Parcial** | API pronta e testada (20 testes, chave real); falta o chat na tela inicial (Felipe) e a chave na Vercel       |
+| Req   | Situação    | Lacuna                                                                                                                                          |
+| ----- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| RF-01 | Coberto     | —                                                                                                                                               |
+| RF-02 | Coberto     | — (migration `lacunas_p0`: checa bloqueio e dá mensagens claras)                                                                                |
+| RF-03 | Coberto     | `/locais` consome `necessidades_ativas` (urgência, depois distância) e tem o botão "Ordenar por perto de mim"                                   |
+| RF-04 | Coberto     | `reservar` usa `for update` (guarda estrutural no teste); a corrida entre duas sessões não cabe numa transação com rollback e é conferida à mão |
+| RF-05 | Coberto     | —                                                                                                                                               |
+| RF-06 | Coberto     | Teste de necessidade expirada incluído                                                                                                          |
+| RF-07 | Coberto     | —                                                                                                                                               |
+| RF-08 | Coberto     | —                                                                                                                                               |
+| RF-09 | **Parcial** | Banco pronto (`fonte`, `verificado_em`, `definir_origem`); falta a interface exibir                                                             |
+| RF-17 | **Parcial** | API pronta e testada (20 testes, chave real); falta o chat na tela inicial (Felipe) e a chave na Vercel                                         |
 
 ### Fases
 
@@ -216,17 +215,17 @@ Cada tarefa tem o dono da área (README) e só é marcada como concluída após 
 
 **Fase 1 — P0 back** (dono: banco; não depende do design)
 
-| #   | Tarefa                                                          | Req      | Critério                                       |
-| --- | --------------------------------------------------------------- | -------- | ---------------------------------------------- |
-| 1.1 | Foto obrigatória, selo "Informado", autor                       | RF-01    | sem foto/login → erro; teste SQL               |
-| 1.2 | Necessidade: item, meta > 0, validade futura                    | RF-02    | valores inválidos rejeitados                   |
-| 1.3 | Consulta pública de ativas, por urgência e distância            | RF-03/06 | saldo nunca negativo                           |
-| 1.4 | Reserva atômica + QR/código únicos                              | RF-04    | duas reservas concorrentes não passam do saldo |
-| 1.5 | Confirmação única, só coordenador                               | RF-05    | reuso do código não altera a meta              |
-| 1.6 | Fechamento automático (meta/validade)                           | RF-06    | item some sozinho                              |
-| 1.7 | Defesa Civil age em tudo + auditoria + perda de permissão       | RF-07    | auditoria registra quem/quando/o quê           |
-| 1.8 | Medicamento só para Defesa Civil, por RLS                       | RF-08    | anônimo e doador não recebem por rota nenhuma  |
-| 1.9 | CPF em tabela separada com RLS (**revisão de segurança antes**) | DEC-04   | CPF ilegível por doador/público                |
+| #   | Tarefa                                                                      | Req      | Critério                                       |
+| --- | --------------------------------------------------------------------------- | -------- | ---------------------------------------------- |
+| 1.1 | Foto obrigatória, selo "Informado", autor                                   | RF-01    | sem foto/login → erro; teste SQL               |
+| 1.2 | Necessidade: item, meta > 0, validade futura                                | RF-02    | valores inválidos rejeitados                   |
+| 1.3 | Consulta pública de ativas, por urgência e distância                        | RF-03/06 | saldo nunca negativo                           |
+| 1.4 | Reserva atômica + QR/código únicos                                          | RF-04    | duas reservas concorrentes não passam do saldo |
+| 1.5 | Confirmação única, só coordenador                                           | RF-05    | reuso do código não altera a meta              |
+| 1.6 | Fechamento automático (meta/validade)                                       | RF-06    | item some sozinho                              |
+| 1.7 | Defesa Civil age em tudo + auditoria + perda de permissão                   | RF-07    | auditoria registra quem/quando/o quê           |
+| 1.8 | Medicamento só para Defesa Civil, por RLS                                   | RF-08    | anônimo e doador não recebem por rota nenhuma  |
+| 1.9 | CPF em schema privado, só por RPC (feito no banco; revisão humana pendente) | DEC-04   | CPF ilegível por doador/público                |
 
 **Fase 2 — P0 front** (só após o design final): telas da jornada, estados de carregamento/vazio/erro/sem conexão, 375 px, rótulo real/simulado. Consome só `lib/*`.
 

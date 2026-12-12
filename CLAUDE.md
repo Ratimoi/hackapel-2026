@@ -27,6 +27,7 @@ Next.js (App Router, `src/app`) + TypeScript + Tailwind v4 + Vitest + Prettier. 
 - Checks obrigatórios (nomes exatos): `ci`, `CodeQL`, `pr-title`, `Vercel`. Não há aprovação obrigatória (admin tem bypass via PR). A branch precisa estar atualizada com a `main` para mergear.
 - O título do PR segue Conventional Commits (`feat:`, `fix:`, `chore:`...), pois vira a mensagem do squash.
 - Release (CD): tag `vX.Y.Z` dispara `release.yml`; o job de release espera aprovação do environment `production`. Tags `v*` são imutáveis, então corrija com uma nova versão.
+- Uma sessão por pasta: para trabalhar em paralelo use `git worktree add ../hackapel-<tema> -b <branch> origin/main` (e `npm ci` lá). Antes de `git reset`/`checkout`/`commit`, confira `git branch --show-current`; outra sessão pode ter trocado a branch.
 - Regras detalhadas: `README.md` (seção Fluxo).
 
 ## Autenticação (Supabase)

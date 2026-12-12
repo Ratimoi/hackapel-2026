@@ -264,6 +264,15 @@ export type Database = {
         Args: { p_id: string; p_status: string }
         Returns: undefined
       }
+      cadastrar_informante: {
+        Args: {
+          p_consentimento: boolean
+          p_cpf: string
+          p_nome: string
+          p_telefone: string
+        }
+        Returns: undefined
+      }
       cancelar_reserva: { Args: { p_reserva: string }; Returns: undefined }
       confirmar_entrega: {
         Args: { p_codigo: string }
@@ -309,6 +318,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      excluir_meus_dados: { Args: never; Returns: undefined }
       editar_local: {
         Args: { p_endereco: string; p_id: string; p_nome: string; p_selo: string }
         Returns: undefined
@@ -321,6 +331,24 @@ export type Database = {
           p_validade: string
         }
         Returns: undefined
+      }
+      listar_informantes_pendentes: {
+        Args: never
+        Returns: {
+          r_criado_em: string
+          r_nome: string
+          r_telefone: string
+          r_user: string
+        }[]
+      }
+      meu_cadastro: {
+        Args: never
+        Returns: {
+          r_cpf_mascarado: string
+          r_nome: string
+          r_telefone: string
+          r_verificacao: string
+        }[]
       }
       necessidades_ativas: {
         Args: { p_lat?: number; p_lng?: number }
@@ -337,6 +365,14 @@ export type Database = {
           urgente: boolean
           validade_em: string
         }[]
+      }
+      ver_cpf_informante: {
+        Args: { p_motivo: string; p_user: string }
+        Returns: string
+      }
+      verificar_informante: {
+        Args: { p_aprovar: boolean; p_user: string }
+        Returns: undefined
       }
       reservar: {
         Args: { p_necessidade: string; p_quantidade: number }
