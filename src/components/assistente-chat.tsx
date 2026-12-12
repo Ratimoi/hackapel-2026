@@ -1,0 +1,173 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import type { Mensagem, RespostaAssistente } from "@/lib/assistente/tipos";
+
+type Linha = Mensagem & { automatica?: boolean };
+
+const SUGESTOES = [
+  "Posso doar roupa?",
+  "O que está faltando agora?",
+  "Como posso ser voluntário?",
+];
+
+const SAUDACAO: Linha = {
+  papel: "assistente",
+  texto:
+    "Olá! Posso ajudar a achar onde doar, o que está faltando e como ajudar. O que você precisa?",
+};
+
+/** Conversa com o assistente (POST /api/assistente). Respostas são sugestão, nunca orientação oficial (DEC-03). */
+export function AssistenteChat({ onFechar }: { onFechar: () => void }) {
+  const [linhas, setLinhas] = useState<Linha[]>([SAUDACAO]);
+  const [texto, setTexto] = useState("");
+  const [enviando, setEnviando] = useState(false);
+  const [erro, setErro] = useState<string | null>(null);
+  const fim = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    fim.current?.scrollIntoView({ block: "end" });
+  }, [linhas, enviando]);
+
+  useEffect(() => {
+    const aoTeclar = (e: KeyboardEvent) => e.key === "Escape" && onFechar();
+    window.addEventListener("keydown", aoTeclar);
+    return () => window.removeEventListener("keydown", aoTeclar);
+  }, [onFechar]);
+
+  async function perguntar(pergunta: string) {
+    const limpa = pergunta.trim();
+    if (!limpa || enviando) return;
+    setErro(null);
+    setTexto("");
+    // A saudação é só da tela: o histórico enviado começa na primeira pergunta.
+    const historico: Mensagem[] = linhas
+      .slice(1)
+      .map(({ papel, texto }) => ({ papel, texto }));
+    setLinhas((l) => [...l, { papel: "usuario", texto: limpa }]);
+    setEnviando(true);
+    try {
+      const r = await fetch("/api/assistente", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pergunta: limpa, historico }),
+      });
+      const corpo = await r.json();
+      if (!r.ok) {
+        setErro(corpo.erro ?? "Não foi possível responder agora.");
+        return;
+      }
+      const { resposta, fonte } = corpo as RespostaAssistente;
+      setLinhas((l) => [
+        ...l,
+        { papel: "assistente", texto: resposta, automatica: fonte === "faq" },
+      ]);
+    } catch {
+      setErro("Sem conexão. Tente de novo em instantes.");
+    } finally {
+      setEnviando(false);
+    }
+  }
+
+  return (
+    <section
+      aria-label="Assistente de ajuda"
+      className="vidro absolute inset-x-3 top-[92px] bottom-3 z-[1100] flex flex-col gap-3 rounded-[28px] p-4 md:inset-x-auto md:top-auto md:right-20 md:bottom-5 md:h-[520px] md:w-[380px]"
+    >
+      <header className="flex items-center justify-between gap-2">
+        <h2 className="text-[17px] font-bold">Como posso ajudar?</h2>
+        <button
+          type="button"
+          onClick={onFechar}
+          aria-label="Fechar assistente"
+          className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-lg shadow-[0_2px_6px_rgba(30,45,70,.12)]"
+        >
+          ×
+        </button>
+      </header>
+
+      <div
+        role="log"
+        aria-live="polite"
+        className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto pr-1"
+      >
+        {linhas.map((l, i) => (
+          <div
+            key={i}
+            className={`flex max-w-[88%] flex-col gap-1 ${
+              l.papel === "usuario" ? "self-end" : "self-start"
+            }`}
+          >
+            <p
+              className={`rounded-[18px] px-3.5 py-2.5 text-sm leading-snug whitespace-pre-line ${
+                l.papel === "usuario"
+                  ? "bg-azul text-white"
+                  : "bg-white text-tinta shadow-[0_2px_10px_rgba(30,45,70,.07)]"
+              }`}
+            >
+              {l.texto}
+            </p>
+            {l.automatica && (
+              <span className="px-1 text-[11px] text-mudo">
+                Resposta automática
+              </span>
+            )}
+          </div>
+        ))}
+        {enviando && (
+          <p className="self-start rounded-[18px] bg-white px-3.5 py-2.5 text-sm text-mudo shadow-[0_2px_10px_rgba(30,45,70,.07)]">
+            Pensando…
+          </p>
+        )}
+        {linhas.length === 1 && (
+          <div className="flex flex-wrap gap-2 pt-1">
+            {SUGESTOES.map((s) => (
+              <button
+                key={s}
+                type="button"
+                onClick={() => perguntar(s)}
+                className="rounded-full bg-white/80 px-3.5 py-[7px] text-[12.5px] font-medium text-texto shadow-[0_1px_3px_rgba(30,45,70,.08)]"
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+        )}
+        <div ref={fim} />
+      </div>
+
+      {erro && (
+        <p role="alert" className="text-[12.5px] text-vermelho-escuro">
+          {erro}
+        </p>
+      )}
+
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          perguntar(texto);
+        }}
+        className="flex gap-2"
+      >
+        <input
+          value={texto}
+          onChange={(e) => setTexto(e.target.value)}
+          maxLength={500}
+          placeholder="Escreva sua pergunta"
+          aria-label="Sua pergunta"
+          className="min-h-12 min-w-0 flex-1 rounded-[14px] border-0 bg-[rgba(120,120,128,.13)] px-3.5 text-sm text-tinta placeholder:text-[#6b7178] focus:ring-4 focus:ring-azul/15 focus:outline-none"
+        />
+        <button
+          disabled={enviando || texto.trim() === ""}
+          className="min-h-12 rounded-full bg-azul px-5 text-[14px] font-semibold text-white disabled:opacity-50"
+        >
+          Enviar
+        </button>
+      </form>
+      <p className="text-center text-[11px] leading-snug text-mudo">
+        Sugestões automáticas, não são orientação oficial. Em emergência, ligue
+        199.
+      </p>
+    </section>
+  );
+}
