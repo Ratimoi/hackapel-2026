@@ -59,7 +59,7 @@ OK;L12;ARROZ
 
 ### IA
 
-Atrás de uma interface única, sempre com plano B determinístico: (1) assistente para quem quer ajudar (já existe, [README](../src/lib/assistente/README.md)); (2) apoio à Defesa Civil: locais duplicados e pedidos fora do padrão; (3) estimativa de metas pelo Projeto Esfera (P2).
+Atrás de uma interface única, sempre com plano B determinístico: (1) **assistente para quem quer ajudar**, a IA obrigatória do edital (RF-17, P0; API pronta e testada com chave real, falta o chat na tela; ver [README](../src/lib/assistente/README.md)); (2) apoio à Defesa Civil: locais duplicados e pedidos fora do padrão; (3) estimativa de metas pelo Projeto Esfera (P2).
 
 ### Fora do escopo
 
@@ -80,6 +80,7 @@ Dinheiro/Pix, organizar mensagens do WhatsApp (a COINPEL já faz), cadastro pré
 | RF-07 | Defesa Civil vê todos os locais e **pausa, edita ou remove** qualquer local, necessidade ou tarefa, sem aprovação prévia dos demais. |
 | RF-08 | Necessidade de **medicamento** nunca aparece na lista pública nem para doadores; só a Defesa Civil a vê.                             |
 | RF-09 | Todo dado exibido indica se é **real, simulado ou pendente de validação**; dados de demonstração são marcados como simulados.        |
+| RF-17 | **Assistente de IA** no início do site responde como doar ou ser voluntário, com as regras da Defesa Civil e plano B por FAQ.        |
 
 ### P1 — se o P0 estiver estável
 
@@ -122,14 +123,15 @@ Execute cada critério antes de marcar o requisito como concluído.
 
 ### Jornada de demonstração
 
-1. Informante cria um local com foto e abre uma necessidade e uma tarefa.
-2. Cidadão vê no mapa, reserva parte e recebe o QR.
-3. Coordenador escaneia; a barra avança; ao atingir a meta o item sai sozinho.
-4. Voluntário reserva vaga e faz check-in.
-5. Mensagem LoRa (real ou simulada) cria um local novo.
-6. Defesa Civil vê tudo no mapa e pausa um item; o painel público atualiza.
+1. Cidadão pergunta ao assistente de IA como pode ajudar.
+2. Informante cria um local com foto e abre uma necessidade e uma tarefa.
+3. Cidadão vê no mapa, reserva parte e recebe o QR.
+4. Coordenador escaneia; a barra avança; ao atingir a meta o item sai sozinho.
+5. Voluntário reserva vaga e faz check-in.
+6. Mensagem LoRa (real ou simulada) cria um local novo.
+7. Defesa Civil vê tudo no mapa e pausa um item; o painel público atualiza.
 
-Os passos 4 a 6 entram se o P1 estiver estável.
+Os passos 5 a 7 entram se o P1 estiver estável.
 
 ## 3. Decisões vigentes
 
@@ -147,7 +149,7 @@ Os passos 4 a 6 entram se o P1 estiver estável.
 | --- | --------------------------------------------------------------------------- | --------------------------- |
 | Q1  | Formato dos dados repassados pela COINPEL (API, planilha, webhook, campos). | Integração (P2)             |
 | Q2  | ONGs e paróquias podem ser pontos de coleta?                                | Tipos de local              |
-| Q3  | API de IA externa conta como software livre? (Arthur verifica)              | Provedor de IA (RF-15)      |
+| Q3  | API de IA externa conta como software livre? (Arthur verifica)              | Provedor de IA (RF-15/17)   |
 | Q4  | Defesa Civil aceita publicação sem aprovação prévia, com selo "informado"?  | RF-01/RF-11                 |
 | Q5  | A Defesa Civil terá rádios LoRa? Quem os usaria?                            | Escopo real do LoRa (RF-14) |
 | Q6  | Prazo padrão de validade de uma necessidade (hipótese: 24 h).               | RF-02, RF-06                |
@@ -170,7 +172,8 @@ Os passos 4 a 6 entram se o P1 estiver estável.
 | Tabelas `profiles`, `locais`, `coordenadores_local`, `necessidades`, `reservas`, `auditoria` + RLS de SELECT                       | Tabelas de tarefas, check-in, entrada avulsa, CPF, voluntário/habilidades, sinais da IA, nós LoRa |
 | RPCs: `criar_local`, `criar_necessidade`, `reservar`, `cancelar_reserva`, `confirmar_entrega`, `alterar_status_*`, `definir_papel` | RPCs de tarefas, confirmação do local, entrada avulsa, lote, renovar validade, mensagens LoRa     |
 | Bucket de fotos com política por usuário                                                                                           | Leitura pública controlada das fotos, miniaturas                                                  |
-| Telas de exemplo (locais, reservas+QR, painel, defesa, mapa Leaflet), assistente de IA                                             | Design final, PWA/offline, transparência, LoRa, IA de apoio                                       |
+| Telas de exemplo (locais, reservas+QR, painel, defesa, mapa Leaflet)                                                               | Design final, PWA/offline, transparência, LoRa, IA de apoio                                       |
+| Assistente de IA: rota `/api/assistente`, Gemini, regras, FAQ, limite por visitante, testes                                        | Chat na tela inicial; `GEMINI_API_KEY` na Vercel                                                  |
 | CI, CodeQL, testes de banco (`npm run test:db`)                                                                                    | Testes por domínio                                                                                |
 
 ### Estrutura alvo
