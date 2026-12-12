@@ -75,7 +75,7 @@ begin
   execute 'set local role anon';
   select count(*) into n from public.necessidades where categoria = 'medicamento';
   if n <> 0 then raise exception 'FALHA: RF-08 anônimo enxerga medicamento'; end if;
-  select count(*) into n from public.necessidades;
+  select count(*) into n from public.necessidades where local_id = loc;
   if n <> 1 then raise exception 'FALHA: RF-03 anônimo deveria ver 1 necessidade, viu %', n; end if;
   begin
     perform public.reservar(nec, 1);
@@ -147,7 +147,7 @@ begin
   execute 'reset role';
   perform set_config('request.jwt.claims', '', true);
   execute 'set local role anon';
-  select count(*) into n from public.necessidades;
+  select count(*) into n from public.necessidades where local_id = loc;
   if n <> 0 then raise exception 'FALHA: RF-06 necessidade atendida continua pública'; end if;
   execute 'reset role';
   if exists (select 1 from public.necessidades where reservado + entregue > meta or reservado < 0) then
