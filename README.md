@@ -10,3 +10,7 @@ Projeto do Hackapel 2026.
 4. Releases: crie uma tag `vX.Y.Z` e o GitHub Release é gerado automaticamente.
 
 Detalhes das regras em [docs/GOVERNANCA.md](docs/GOVERNANCA.md).
+
+## Status
+
+Fluxo de PR, CI e proteção da `main` validados.
