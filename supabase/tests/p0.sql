@@ -90,6 +90,14 @@ begin
   exception when others then
     if sqlerrm like 'FALHA%' then raise; end if;
   end;
+  begin
+    perform criado_por from public.locais limit 1;
+    raise exception 'FALHA: anônimo leu locais.criado_por';
+  exception when insufficient_privilege then
+    null; -- esperado: a coluna não é pública
+  end;
+  select count(*) into n from public.locais where nome is not null;
+  if n < 1 then raise exception 'FALHA: anônimo deixou de ver os locais públicos'; end if;
 
   execute 'reset role';
   perform set_config('request.jwt.claims', json_build_object('sub', dc, 'role', 'authenticated')::text, true);
