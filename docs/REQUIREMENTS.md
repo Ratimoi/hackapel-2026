@@ -1,6 +1,6 @@
 # Requisitos — Hub de ajuda (Pelotas Resiliente)
 
-Derivado de [PROPOSTA.md](PROPOSTA.md) (fonte do conceito). Este documento só acrescenta **prioridade e critérios de aceitação verificáveis**; em caso de conflito sobre o conceito, vale a proposta, e a divergência vai para [DECISIONS.md](DECISIONS.md).
+Derivado de [PROPOSTA.md](PROPOSTA.md) (fonte do conceito). Este documento só acrescenta **prioridade e critérios de aceitação verificáveis**; em caso de conflito sobre o conceito, vale a proposta; mudanças de rumo entram em §Decisões abaixo.
 
 Status: **rascunho** (decisão final: equipe humana).
 
@@ -95,3 +95,21 @@ Os passos de voluntário, LoRa e painel público entram na jornada se o P1 estiv
 | Q4  | Defesa Civil aceita publicação sem aprovação prévia, com selo "informado por cidadão"? | RF-01/RF-11: padrão do selo       |
 | Q5  | A Defesa Civil terá rádios LoRa? Quem os usaria?                                       | Escopo real do LoRa (RF-14)       |
 | Q6  | Prazo padrão de validade de uma necessidade (hipótese: 24 h).                          | RF-02, RF-06                      |
+
+## Decisões vigentes
+
+- **DEC-01 Foco:** hub de ajuda (o que **sai** da Defesa Civil para quem quer ajudar), não a plataforma completa de resiliência. Prevenção fica em P2.
+- **DEC-02 LoRa:** simulador em P1, hardware em P2. A demonstração nunca afirma integração física se só houver simulação.
+- **DEC-03 IA:** só onde há valor verificável, sempre com plano B determinístico; saída de IA nunca é dado oficial nem instrução de emergência. O assistente de linguagem natural já existe (ver [ASSISTENTE.md](ASSISTENTE.md)).
+- **DEC-04 CPF:** só de informantes, em tabela separada legível apenas pelo próprio usuário e pela Defesa Civil; nunca em API pública, transparência ou logs. **Revisar a segurança antes da primeira migração que toque CPF.**
+- **DEC-05 Contrato:** é o esquema Supabase (RLS, tipos gerados) mais funções RPC para o que precisa de atomicidade (reservar, confirmar entrega). Sem API REST paralela.
+- **DEC-06 Responsáveis:** um dono por área, definido em [GOVERNANCA.md](GOVERNANCA.md).
+- **DEC-07 Merge:** depende de autorização humana e dos checks obrigatórios; revisão de outra IA é opcional.
+
+## Pendências conhecidas (núcleo P0)
+
+- Mensagens de erro técnicas de constraint em `criar_local`/`criar_necessidade`; `criar_necessidade` não checa `bloqueado_de_criar`.
+- `locais.criado_por` é legível por anônimos e permite ligar locais do mesmo autor; avaliar expor só `autor_nome`.
+- Tabelas futuras podem nascer com escrita para `anon`/`authenticated`: usar `ALTER DEFAULT PRIVILEGES`.
+- Bucket de fotos é público e pode mostrar pessoas (Q4).
+- Não há fluxo para um informante virar "verificado"; só a Defesa Civil promove, manualmente.

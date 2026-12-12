@@ -1,1 +1,18 @@
-* @Ratimoi @arthurfborges @VictorMorales37 @Felipe-Mareque @MMullerdR
+# O último padrão que casa vence. Sem aprovação obrigatória: dono é pedido como revisor.
+*                              @Ratimoi
+/src/app/                      @arthurfborges
+/src/components/               @arthurfborges
+/src/app/login/                @Ratimoi
+/src/app/auth/                 @Ratimoi
+/src/app/api/assistente/       @MMullerdR
+/src/lib/assistente/           @MMullerdR
+/src/lib/supabase/             @Ratimoi
+/supabase/                     @Ratimoi
+/.github/                      @Ratimoi
+/docs/PLANO_IMPLEMENTACAO.md   @Felipe-Mareque
+/docs/REQUIREMENTS.md          @Felipe-Mareque
+/docs/PROPOSTA.md              @Felipe-Mareque
+/docs/telas/                   @VictorMorales37
+/supabase/tests/               @VictorMorales37
+/supabase/seed.sql             @VictorMorales37
+*.test.ts                      @VictorMorales37
