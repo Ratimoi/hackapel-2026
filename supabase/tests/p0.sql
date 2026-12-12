@@ -488,8 +488,8 @@ $$;
 -- Lacunas do P0 (auditoria de 2026-12-12): bloqueio em criar_necessidade, lista ordenada,
 -- necessidade expirada, origem real com fonte e privilégios padrão.
 insert into auth.users (id, email, aud, role) values
-  ('00000000-0000-0000-0000-0000000000e1', 'dc2@teste.local', 'authenticated', 'authenticated'),
-  ('00000000-0000-0000-0000-0000000000e2', 'inf2@teste.local', 'authenticated', 'authenticated');
+  ('00000000-0000-0000-0000-0000000000e1', 'dc5@teste.local', 'authenticated', 'authenticated'),
+  ('00000000-0000-0000-0000-0000000000e2', 'inf5@teste.local', 'authenticated', 'authenticated');
 
 do $$
 declare

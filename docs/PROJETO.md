@@ -232,7 +232,7 @@ Cada tarefa tem o dono da área (README) e só é marcada como concluída após 
 
 **Fase 3 — P1:** tarefas e check-in (RF-10) → selos (RF-11) → transparência (RF-12) → simulador LoRa (RF-14) → offline (RF-13, exige idempotência em 1.4/1.5) → IA de apoio (RF-15) → entrada avulsa e lote (RF-16).
 
-**Fase 4 — P2**, só com folga. **Fase 5 — estabilização:** congelar funcionalidades, QA ponta a ponta da jornada, README reproduzível, pitch.
+**Fase 4 — P2**, só com folga. **Fase 5 — estabilização:** congelar funcionalidades, QA ponta a ponta da jornada, README reproduzível, pitch. Cenários de teste, dados simulados e ensaio da demo: [TESTES_E_DEMO.md](TESTES_E_DEMO.md), com as [personas](PERSONAS.md).
 
 ### Riscos
 
