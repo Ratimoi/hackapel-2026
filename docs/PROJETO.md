@@ -1,0 +1,228 @@
+# Projeto — Hub de ajuda (Pelotas Resiliente)
+
+Documento único: conceito, requisitos, decisões e plano. Status: **rascunho** (decisão final: equipe humana). Donos por área e fluxo de trabalho: [README](../README.md).
+
+## 1. Conceito
+
+A **COINPEL** organiza o que **chega** à Defesa Civil (mensagens do WhatsApp). Nós organizamos o que **sai** para quem quer ajudar. Hoje isso é um post no Instagram que continua circulando depois que a necessidade acaba, não diz quanto falta e manda gente ao lugar errado.
+
+**Em uma frase:** pessoas verificadas no local criam _locais de ajuda_ e dizem o que falta (inclusive por rádio LoRa, sem energia nem internet); quem quer ajudar vê no mapa, reserva a doação ou a vaga e confirma a entrega por QR Code; os pedidos se fecham sozinhos ao atingir a meta ou vencer o prazo; tudo fica visível num painel público.
+
+**Premissas ouvidas da Defesa Civil:** alojamentos e pontos de coleta são improvisados e mudam a cada evento; não há responsável fixo nem garantia de energia ou internet; ela não consegue validar cada pedido no meio do caos; para verificar veracidade usa **nome, CPF e foto**. Logo, nada de cadastro prévio de locais nem de fila de aprovação.
+
+### Locais de ajuda
+
+Criados durante o evento, com tipo **ponto de coleta**, **área em recuperação** ou **alojamento** (casos extremos). Cada um tem endereço ou coordenada, foto, autor, necessidades de itens (com meta), tarefas com vagas e um selo de confiança.
+
+### Perfis
+
+1. **Quem quer ajudar:** vê, reserva, entrega ou comparece. Para doar basta nome e telefone.
+2. **Informante verificado:** nome, CPF e telefone. Cria locais, necessidades e tarefas, sempre com foto do que acontece.
+3. **Coordenador do local:** quem criou ou quem for indicado; recebe doações e atualiza o local.
+4. **Defesa Civil:** liberdade total. Cria, edita, pausa e remove qualquer local, necessidade ou tarefa, sem justificar; nomeia coordenadores e bloqueia informantes.
+
+### Confiança sem fila
+
+Selos: **Informado** (informante verificado, com foto) → **Confirmado pela comunidade** (outro informante, no local, com foto) → **Confirmado pela Defesa Civil**. A Defesa Civil não aprova cada local, mas pode agir sobre qualquer um. CPF e foto servem para responsabilizar quem informa errado; informante com locais removidos perde a permissão.
+
+### Quando já tem o suficiente
+
+1. **Meta:** reservas e entregas somam; atingida a meta, o item sai da lista.
+2. **Validade:** toda necessidade e tarefa expira se ninguém renovar.
+3. **Coordenador:** botão "já temos o suficiente" pausa na hora.
+4. **Defesa Civil:** pausa ou fecha qualquer item ou local.
+
+Tarefas: abertas pelo coordenador ou pela Defesa Civil; fecham ao lotar, ao passar o horário ou manualmente.
+
+### QR Code
+
+A plataforma gera QR e código de **6 dígitos** quando a pessoa reserva; quem recebe escaneia na tela "Receber" (ou digita o código) e a meta avança. A **reserva** é o ponto central: evita 40 pessoas levarem arroz para uma necessidade de 15 kg. Se não houver celular no local, a entrega fica "entregue, não confirmada" e o coordenador confirma em lote; doação sem reserva entra como entrada avulsa.
+
+### LoRa
+
+Placas com Meshtastic enviam mensagens curtas que criam locais e pedidos sem internet; o gateway na Defesa Civil geocodifica (Nominatim) e cria o local no mapa. Formato:
+
+```
+NOVO;ALOJ;R GOMES CARNEIRO 1200 NAVEGANTES;83P
+NEC;L12;ARROZ 15KG;AGUA 100L;URG
+TAREFA;L12;LIMPEZA;10P;SAB 9H
+OK;L12;ARROZ
+```
+
+`NOVO` devolve um código curto (`L12`) usado nas mensagens seguintes. Foto não passa pelo LoRa. Sem placas, um **simulador** envia as mesmas mensagens.
+
+### Regras por categoria
+
+- **Medicamentos:** exclusivamente da Defesa Civil; nunca aparecem para voluntários nem doadores.
+- **Roupas:** só quando pedidas, com tamanho e tipo. **Alimentos:** não perecíveis, com validade.
+- **Dinheiro/Pix:** fora, para não gerar desconfiança.
+
+### IA
+
+Atrás de uma interface única, sempre com plano B determinístico: (1) assistente para quem quer ajudar (já existe, [README](../src/lib/assistente/README.md)); (2) apoio à Defesa Civil: locais duplicados e pedidos fora do padrão; (3) estimativa de metas pelo Projeto Esfera (P2).
+
+### Fora do escopo
+
+Dinheiro/Pix, organizar mensagens do WhatsApp (a COINPEL já faz), cadastro prévio de alojamentos, aprovação manual de cada pedido, acionar sirenes, medicamentos para voluntários e doadores, previsão do tempo, gamificação.
+
+## 2. Requisitos
+
+### P0 — precisa funcionar na demonstração
+
+| ID    | Requisito                                                                                                                            |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| RF-01 | Informante verificado cria um **local de ajuda** (tipo, endereço ou coordenada, foto).                                               |
+| RF-02 | Coordenador abre uma **necessidade** com item, quantidade-meta e validade.                                                           |
+| RF-03 | Cidadão vê no mapa e na lista o que falta, com barra de progresso e selo de confiança do local.                                      |
+| RF-04 | Cidadão **reserva** parte de uma necessidade e recebe QR e código de 6 dígitos, com endereço.                                        |
+| RF-05 | Coordenador **confirma a entrega** por QR ou código; a meta avança.                                                                  |
+| RF-06 | A necessidade sai da lista pública ao atingir a meta, ao expirar ou ao ser pausada.                                                  |
+| RF-07 | Defesa Civil vê todos os locais e **pausa, edita ou remove** qualquer local, necessidade ou tarefa, sem aprovação prévia dos demais. |
+| RF-08 | Necessidade de **medicamento** nunca aparece na lista pública nem para doadores; só a Defesa Civil a vê.                             |
+| RF-09 | Todo dado exibido indica se é **real, simulado ou pendente de validação**; dados de demonstração são marcados como simulados.        |
+
+### P1 — se o P0 estiver estável
+
+| ID    | Requisito                                                                                                                  |
+| ----- | -------------------------------------------------------------------------------------------------------------------------- |
+| RF-10 | Tarefas de voluntariado com vagas, reserva e check-in por QR; fecham ao lotar ou ao passar o horário.                      |
+| RF-11 | Selos de confiança: Informado, Confirmado pela comunidade, Confirmado pela Defesa Civil.                                   |
+| RF-12 | Painel público de transparência (arrecadado e entregue por local, horas), sem dados pessoais.                              |
+| RF-13 | **Modo offline do PWA**: criar local, reservar e confirmar entregas sem internet, com fila e sincronização.                |
+| RF-14 | **Simulador LoRa**: mensagens `NOVO`, `NEC`, `TAREFA`, `OK` criam e alteram locais pela API.                               |
+| RF-15 | IA de **apoio à Defesa Civil**: sinaliza locais duplicados e pedidos fora do padrão, com explicação e fallback por regras. |
+| RF-16 | Entrada avulsa e entrega "não confirmada", confirmada depois em lote.                                                      |
+
+**P2 (só com folga):** hardware Meshtastic real, estimativa de metas por IA, certificado de horas, pré-cadastro de voluntários, mapa de apoio à decisão com dados do kit, integração com a COINPEL.
+
+### Critérios de aceitação do P0
+
+Execute cada critério antes de marcar o requisito como concluído.
+
+| Req   | Critério                                                                                                                                                                                     |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RF-01 | Dado um informante autenticado, ao enviar tipo, localização e foto, o local aparece no mapa com autor e selo "Informado". Sem foto ou sem login, a criação é rejeitada com mensagem de erro. |
+| RF-02 | Necessidade exige item, meta > 0 e validade futura. Valores inválidos são rejeitados.                                                                                                        |
+| RF-03 | A lista mostra apenas necessidades ativas (não expiradas, não pausadas, meta não atingida), ordenadas por urgência e depois por distância quando houver localização.                         |
+| RF-04 | Reservar mais que o saldo (meta − reservado − entregue) é rejeitado, inclusive com duas reservas concorrentes. Cada reserva gera QR e código únicos.                                         |
+| RF-05 | Escanear ou digitar um código válido confirma a reserva uma única vez. Reutilizar o mesmo código não aumenta a meta. Só o coordenador do local confirma.                                     |
+| RF-06 | Ao atingir a meta, expirar ou pausar, o item some da lista pública sem ação manual (exceto a pausa). O saldo exibido nunca é negativo.                                                       |
+| RF-07 | Perfil Defesa Civil altera ou remove qualquer item; as ações ficam registradas (quem, quando, o quê). Um informante que teve locais removidos perde a permissão de criar.                    |
+| RF-08 | Anônimo e doador autenticado não recebem necessidades de medicamento por nenhuma rota. Isso é imposto por RLS, não só pela interface.                                                        |
+| RF-09 | Nenhuma tela da demonstração apresenta dado simulado sem o rótulo "simulado"; dados reais citam a fonte e a data.                                                                            |
+
+### Não funcionais
+
+- **Privacidade:** CPF e telefone só são lidos por quem precisa (Defesa Civil); nunca em páginas públicas, logs ou APIs a doadores.
+- **Segurança:** RLS em todas as tabelas expostas; `service_role` nunca vai ao cliente nem ao repositório; validação de entrada no servidor.
+- **Celular primeiro:** fluxos funcionam em 375 px, com estados de carregamento, vazio, erro e sem conexão.
+- **Reprodutibilidade:** a demonstração roda a partir do README, com dados semente simulados e sem depender de serviço externo imprevisível.
+- **Sem custo obrigatório:** nenhuma API paga é necessária para o P0; IA e geocodificação têm alternativa local.
+- **Acessibilidade básica:** contraste, alvos de toque confortáveis, selo legível sem depender só de cor.
+
+### Jornada de demonstração
+
+1. Informante cria um local com foto e abre uma necessidade e uma tarefa.
+2. Cidadão vê no mapa, reserva parte e recebe o QR.
+3. Coordenador escaneia; a barra avança; ao atingir a meta o item sai sozinho.
+4. Voluntário reserva vaga e faz check-in.
+5. Mensagem LoRa (real ou simulada) cria um local novo.
+6. Defesa Civil vê tudo no mapa e pausa um item; o painel público atualiza.
+
+Os passos 4 a 6 entram se o P1 estiver estável.
+
+## 3. Decisões vigentes
+
+- **DEC-01 Foco:** hub de ajuda (o que **sai** da Defesa Civil), não a plataforma completa de resiliência. Prevenção fica em P2.
+- **DEC-02 LoRa:** simulador em P1, hardware em P2. A demonstração nunca afirma integração física se só houver simulação.
+- **DEC-03 IA:** só onde há valor verificável, sempre com plano B; saída de IA nunca é dado oficial nem instrução de emergência.
+- **DEC-04 CPF:** só de informantes, em tabela separada legível apenas pelo próprio usuário e pela Defesa Civil; nunca em API pública, transparência ou logs. **Revisar a segurança antes da primeira migração que toque CPF.**
+- **DEC-05 Contrato:** é o esquema Supabase (RLS, tipos gerados) mais funções RPC para o que precisa de atomicidade (reservar, confirmar entrega). Sem API REST paralela.
+- **DEC-06 Responsáveis:** um dono por área, definido no [README](../README.md).
+- **DEC-07 Merge:** depende de autorização humana e dos checks obrigatórios; revisão de outra IA é opcional.
+
+### Perguntas em aberto
+
+| #   | Pergunta                                                                    | Bloqueia                    |
+| --- | --------------------------------------------------------------------------- | --------------------------- |
+| Q1  | Formato dos dados repassados pela COINPEL (API, planilha, webhook, campos). | Integração (P2)             |
+| Q2  | ONGs e paróquias podem ser pontos de coleta?                                | Tipos de local              |
+| Q3  | API de IA externa conta como software livre? (Arthur verifica)              | Provedor de IA (RF-15)      |
+| Q4  | Defesa Civil aceita publicação sem aprovação prévia, com selo "informado"?  | RF-01/RF-11                 |
+| Q5  | A Defesa Civil terá rádios LoRa? Quem os usaria?                            | Escopo real do LoRa (RF-14) |
+| Q6  | Prazo padrão de validade de uma necessidade (hipótese: 24 h).               | RF-02, RF-06                |
+
+### Pendências conhecidas (núcleo P0)
+
+- Mensagens de erro técnicas de constraint em `criar_local`/`criar_necessidade`; `criar_necessidade` não checa `bloqueado_de_criar`.
+- `locais.criado_por` é legível por anônimos e liga locais do mesmo autor; avaliar expor só `autor_nome`.
+- Tabelas futuras podem nascer com escrita para `anon`/`authenticated`: usar `ALTER DEFAULT PRIVILEGES`.
+- Bucket de fotos é público e pode mostrar pessoas (Q4).
+- Não há fluxo para um informante virar "verificado"; só a Defesa Civil promove, manualmente.
+
+## 4. Plano de implementação
+
+### Estado atual (main)
+
+| Já existe                                                                                                                          | Falta                                                                                             |
+| ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Auth e-mail/senha, proxy de sessão, perfis e papéis                                                                                | Cadastro de informante com CPF (DEC-04)                                                           |
+| Tabelas `profiles`, `locais`, `coordenadores_local`, `necessidades`, `reservas`, `auditoria` + RLS de SELECT                       | Tabelas de tarefas, check-in, entrada avulsa, CPF, voluntário/habilidades, sinais da IA, nós LoRa |
+| RPCs: `criar_local`, `criar_necessidade`, `reservar`, `cancelar_reserva`, `confirmar_entrega`, `alterar_status_*`, `definir_papel` | RPCs de tarefas, confirmação do local, entrada avulsa, lote, renovar validade, mensagens LoRa     |
+| Bucket de fotos com política por usuário                                                                                           | Leitura pública controlada das fotos, miniaturas                                                  |
+| Telas de exemplo (locais, reservas+QR, painel, defesa, mapa Leaflet), assistente de IA                                             | Design final, PWA/offline, transparência, LoRa, IA de apoio                                       |
+| CI, CodeQL, testes de banco (`npm run test:db`)                                                                                    | Testes por domínio                                                                                |
+
+### Estrutura alvo
+
+`src/app` só roteia (páginas finas, server actions, route handlers); regra de negócio e acesso a dados ficam em `src/lib/<domínio>/`, para o front poder ser refeito sem tocar no back. Atomicidade fica no banco (DEC-05). Cada pasta só nasce quando o primeiro código dela existir.
+
+```
+src/app/api/         lora, geocodificar, ia, cron, publico   (só o que RPC/RLS não cobre)
+src/components/      UI compartilhada
+src/hooks/           geolocalização, online/offline, scanner
+src/lib/             um domínio por pasta: locais, necessidades, reservas, tarefas, entregas,
+                     defesa, transparencia, lora, ia, geo, qr, fotos, offline, validacao, kit
+supabase/            migrations (uma por entrega, com teste), tests, seed.sql (dados simulados)
+```
+
+Tudo é TypeScript (`strict`); sem `.js`/`.jsx`, exceto configs. Por domínio: `tipos.ts`, `esquemas.ts`, `consultas.ts`, `servico.ts`, `*.test.ts`; módulos de servidor começam com `import "server-only"`.
+
+### Fases
+
+Cada tarefa tem o dono da área (README) e só é marcada como concluída após executar o critério.
+
+**Fase 1 — P0 back** (não depende do design)
+
+| #   | Tarefa                                                          | Req      | Critério                                       |
+| --- | --------------------------------------------------------------- | -------- | ---------------------------------------------- |
+| 1.1 | Foto obrigatória, selo "Informado", autor                       | RF-01    | sem foto/login → erro; teste SQL               |
+| 1.2 | Necessidade: item, meta > 0, validade futura                    | RF-02    | valores inválidos rejeitados                   |
+| 1.3 | Consulta pública de ativas, por urgência e distância            | RF-03/06 | saldo nunca negativo                           |
+| 1.4 | Reserva atômica + QR/código únicos                              | RF-04    | duas reservas concorrentes não passam do saldo |
+| 1.5 | Confirmação única, só coordenador                               | RF-05    | reuso do código não altera a meta              |
+| 1.6 | Fechamento automático (meta/validade)                           | RF-06    | item some sozinho                              |
+| 1.7 | Defesa Civil age em tudo + auditoria + perda de permissão       | RF-07    | auditoria registra quem/quando/o quê           |
+| 1.8 | Medicamento só para Defesa Civil, por RLS                       | RF-08    | anônimo e doador não recebem por rota nenhuma  |
+| 1.9 | CPF em tabela separada com RLS (**revisão de segurança antes**) | DEC-04   | CPF ilegível por doador/público                |
+
+**Fase 2 — P0 front** (só após o design final): telas da jornada, estados de carregamento/vazio/erro/sem conexão, 375 px, rótulo real/simulado. Consome só `lib/*`.
+
+**Fase 3 — P1:** tarefas e check-in (RF-10) → selos (RF-11) → transparência (RF-12) → simulador LoRa (RF-14) → offline (RF-13, exige idempotência em 1.4/1.5) → IA de apoio (RF-15) → entrada avulsa e lote (RF-16).
+
+**Fase 4 — P2**, só com folga. **Fase 5 — estabilização:** congelar funcionalidades, QA ponta a ponta da jornada, README reproduzível, pitch.
+
+### Riscos
+
+- CPF (DEC-04): revisar RLS antes de migrar.
+- Atomicidade e idempotência de reserva/entrega (base do offline).
+- Nominatim e IA externa indisponíveis: sempre ter alternativa local.
+- Mexer em `src/app` e `components` antes do design fechar gera retrabalho.
+
+## 5. Pitch (5 min)
+
+1. **Dor (45 s):** maio de 2024, milhares querendo ajudar sem saber onde; post no Instagram gerando roupa sobrando, água faltando e gente no lugar errado.
+2. **Solução (30 s):** a frase-resumo e o encaixe com a COINPEL.
+3. **Demonstração (2 min 30 s):** local criado no meio do caos, inclusive por LoRa; o cidadão reserva, entrega e a meta fecha sozinha.
+4. **Diferenciais (45 s):** só aparece o que falta, com quantidade e prazo; reserva com QR; confiança sem burocracia; funciona sem energia; transparência pública.
+5. **Expansão (30 s):** integração com a COINPEL, outras cidades do RS, SMS, avisos hidrológicos.

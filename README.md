@@ -30,10 +30,9 @@ Quem conduz a área é pedido como revisor (`.github/CODEOWNERS`). Avise o dono 
 | Assistente de IA                   | Miguel |
 | Plano, requisitos e produto (docs) | Arthur |
 | Telas e mapa                       | Felipe |
-| Testes, dados simulados e mockups  | Victor |
+| Testes e dados simulados           | Victor |
 
 ## Documentos
 
-- [docs/PROPOSTA.md](docs/PROPOSTA.md): conceito. [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md): requisitos e decisões. [docs/PLANO_IMPLEMENTACAO.md](docs/PLANO_IMPLEMENTACAO.md): plano.
-- [docs/telas](docs/telas): mockups HTML (referência visual, não são o app).
+- [docs/PROJETO.md](docs/PROJETO.md): conceito, requisitos, decisões e plano.
 - [src/lib/assistente/README.md](src/lib/assistente/README.md): assistente de IA. [CLAUDE.md](CLAUDE.md): guia para o Claude Code.
