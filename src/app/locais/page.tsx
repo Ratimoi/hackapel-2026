@@ -1,12 +1,22 @@
 import { Suspense } from "react";
 import { TelaMapa } from "@/components/tela-mapa";
+import { lerOrigem } from "@/lib/ordenar";
 
-export default function LocaisPage() {
+async function Conteudo({
+  searchParams,
+}: {
+  searchParams: PageProps<"/locais">["searchParams"];
+}) {
+  const { lat, lng } = await searchParams;
+  return <TelaMapa origem={lerOrigem(lat, lng)} />;
+}
+
+export default function LocaisPage({ searchParams }: PageProps<"/locais">) {
   return (
     <Suspense
       fallback={<div className="-mt-[76px] h-dvh animate-pulse bg-[#efebe3]" />}
     >
-      <TelaMapa />
+      <Conteudo searchParams={searchParams} />
     </Suspense>
   );
 }
