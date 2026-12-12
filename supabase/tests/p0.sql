@@ -1029,5 +1029,60 @@ begin
 end;
 $$;
 
+-- Simulador LoRa (RF-14): só a Defesa Civil; tudo simulado; OK é idempotente.
+do $$
+declare
+  dc constant uuid := '00000000-0000-0000-0000-0000000000d1';
+  v1 constant uuid := '00000000-0000-0000-0000-0000000000b2';
+  cod text; nec uuid; n integer; o text; ent integer;
+begin
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', v1, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  begin
+    perform public.lora_novo('alojamento', 'Alojamento LoRa X', 'R Teste 1');
+    raise exception 'FALHA: RF-14 cidadão usou o gateway LoRa';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', dc, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  cod := public.lora_novo('alojamento', 'Alojamento LoRa teste', 'R GOMES CARNEIRO 1200');
+  if cod !~ '^L[0-9]+$' then raise exception 'FALHA: RF-14 código LoRa inesperado (%)', cod; end if;
+  execute 'reset role';
+  if (select origem from public.locais where codigo_lora = cod) <> 'simulado' then
+    raise exception 'FALHA: RF-14 local LoRa não nasceu simulado';
+  end if;
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', dc, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  begin
+    perform public.lora_necessidade('L99999', 'Arroz', 15, true);
+    raise exception 'FALHA: RF-14 aceitou código desconhecido';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  nec := public.lora_necessidade(cod, 'Arroz (kg)', 15, true);
+  perform public.lora_tarefa(cod, 'Limpeza', 10, now() + interval '1 day');
+  execute 'reset role';
+  select origem into o from public.necessidades where id = nec;
+  if o <> 'simulado' then raise exception 'FALHA: RF-14 necessidade LoRa não é simulada'; end if;
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', dc, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  if public.lora_ok(cod, 'arroz') <> 15 then raise exception 'FALHA: RF-14 OK não fechou o saldo'; end if;
+  if public.lora_ok(cod, 'arroz') <> 0 then raise exception 'FALHA: RF-14 OK repetido alterou algo'; end if;
+  execute 'reset role';
+  select entregue into ent from public.necessidades where id = nec;
+  if ent <> 15 then raise exception 'FALHA: RF-14 entregue deveria ser 15 (é %)', ent; end if;
+
+  -- o código curto não é público
+  perform set_config('request.jwt.claims', '', true);
+  execute 'set local role anon';
+  begin
+    perform codigo_lora from public.locais limit 1;
+    raise exception 'FALHA: RF-14 anônimo leu codigo_lora';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  execute 'reset role';
+end;
+$$;
+
 select 'testes P0 ok' as resultado;
 rollback;
