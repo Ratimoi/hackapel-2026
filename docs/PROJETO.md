@@ -164,14 +164,16 @@ Os passos 4 a 6 entram se o P1 estiver estável.
 
 ### Estado atual (main)
 
-| Já existe                                                                                                                          | Falta                                                                                             |
-| ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Auth e-mail/senha, proxy de sessão, perfis e papéis                                                                                | Cadastro de informante com CPF (DEC-04)                                                           |
-| Tabelas `profiles`, `locais`, `coordenadores_local`, `necessidades`, `reservas`, `auditoria` + RLS de SELECT                       | Tabelas de tarefas, check-in, entrada avulsa, CPF, voluntário/habilidades, sinais da IA, nós LoRa |
-| RPCs: `criar_local`, `criar_necessidade`, `reservar`, `cancelar_reserva`, `confirmar_entrega`, `alterar_status_*`, `definir_papel` | RPCs de tarefas, confirmação do local, entrada avulsa, lote, renovar validade, mensagens LoRa     |
-| Bucket de fotos com política por usuário                                                                                           | Leitura pública controlada das fotos, miniaturas                                                  |
-| Telas de exemplo (locais, reservas+QR, painel, defesa, mapa Leaflet), assistente de IA                                             | Design final, PWA/offline, transparência, LoRa, IA de apoio                                       |
-| CI, CodeQL, testes de banco (`npm run test:db`)                                                                                    | Testes por domínio                                                                                |
+| Já existe                                                                                                                                                                                                    | Falta                                                                                             |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| Auth e-mail/senha, proxy de sessão, perfis e papéis                                                                                                                                                          | Cadastro de informante com CPF (DEC-04)                                                           |
+| Tabelas `profiles`, `locais`, `coordenadores_local`, `necessidades`, `reservas`, `auditoria` + RLS de SELECT                                                                                                 | Tabelas de tarefas, check-in, entrada avulsa, CPF, voluntário/habilidades, sinais da IA, nós LoRa |
+| RPCs: `criar_local`, `criar_necessidade`, `editar_necessidade`, `reservar`, `cancelar_reserva`, `confirmar_entrega`, `alterar_status_*`, `definir_papel`, `desbloquear_criacao`, `liberar_reservas_vencidas` | RPCs de tarefas, confirmação do local, entrada avulsa, lote, renovar validade, mensagens LoRa     |
+| Decisões da Defesa Civil travadas; reservas com prazo, expiração e limite de 5 por pessoa                                                                                                                    | Concorrência real de reservas testada (o teste é sequencial)                                      |
+| Bucket de fotos com política por usuário                                                                                                                                                                     | Leitura pública controlada das fotos, miniaturas                                                  |
+| Assistente de IA com plano B sem banco                                                                                                                                                                       | IA de apoio à Defesa Civil (RF-15)                                                                |
+| Telas de exemplo (locais, reservas+QR, painel, defesa, mapa Leaflet)                                                                                                                                         | Design final, PWA/offline, transparência, LoRa, IA de apoio                                       |
+| CI, CodeQL, testes de banco (`npm run test:db`), `seed.sql` simulado                                                                                                                                         | Testes por domínio; confirmar que o seed roda do zero                                             |
 
 ### Estrutura alvo
 
@@ -188,11 +190,29 @@ supabase/            migrations (uma por entrega, com teste), tests, seed.sql (d
 
 Tudo é TypeScript (`strict`); sem `.js`/`.jsx`, exceto configs. Por domínio: `tipos.ts`, `esquemas.ts`, `consultas.ts`, `servico.ts`, `*.test.ts`; módulos de servidor começam com `import "server-only"`.
 
+### Situação do P0 (auditoria de 2026-12-12)
+
+"Coberto" = há implementação e teste. **Nenhum requisito está concluído** até o critério ser executado no banco remoto e na interface.
+
+| Req   | Situação    | Lacuna                                                                                            |
+| ----- | ----------- | ------------------------------------------------------------------------------------------------- |
+| RF-01 | Coberto     | —                                                                                                 |
+| RF-02 | Coberto     | `criar_necessidade` não checa `bloqueado_de_criar`                                                |
+| RF-03 | **Parcial** | Lista ordenada por criação, não por urgência; **ordenação por distância não existe**              |
+| RF-04 | Coberto     | `reservar` usa `for update`, mas o teste de concorrência é sequencial                             |
+| RF-05 | Coberto     | —                                                                                                 |
+| RF-06 | Coberto     | Falta teste de necessidade **expirada** saindo da lista (só a atendida é testada)                 |
+| RF-07 | Coberto     | —                                                                                                 |
+| RF-08 | Coberto     | —                                                                                                 |
+| RF-09 | **Parcial** | Dado **real** não tem campo de fonte nem de data de verificação; o critério não tem onde aparecer |
+
 ### Fases
 
 Cada tarefa tem o dono da área (README) e só é marcada como concluída após executar o critério.
 
-**Fase 1 — P0 back** (não depende do design)
+**Fase 0 — Fundação:** CI local e Supabase configurados (feito); auditoria do esquema contra RF-01…RF-09 (feita, ver acima).
+
+**Fase 1 — P0 back** (dono: banco; não depende do design)
 
 | #   | Tarefa                                                          | Req      | Critério                                       |
 | --- | --------------------------------------------------------------- | -------- | ---------------------------------------------- |
