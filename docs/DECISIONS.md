@@ -31,7 +31,7 @@ Registro de decisões técnicas e de produto. Cada entrada traz a alternativa re
 - Contexto: a Defesa Civil valida informantes por nome, CPF e foto; o princípio 10 exige minimizar dados pessoais.
 - Decisão provisória: coletar CPF apenas de informantes (não de doadores); guardar em tabela separada, legível só pelo próprio usuário e pelo perfil Defesa Civil via RLS; nunca expor em API pública, painel de transparência ou logs; doador usa só nome e telefone. Avaliar guardar apenas o necessário para verificação e responsabilização.
 - Alternativa rejeitada: CPF no mesmo registro do perfil público, o que facilitaria vazamento por consulta mal filtrada.
-- Pendência: Codex 2 revisa o esquema e as políticas RLS antes da primeira migração que toque CPF.
+- Pendência: revisar o esquema e as políticas RLS (de preferência com uma segunda pessoa ou agente) antes da primeira migração que toque CPF. É uma recomendação de segurança, não uma aprovação exigida (ver DEC-07).
 
 ## DEC-05 — Contrato entre front e back é o esquema Supabase, não uma API REST própria
 
@@ -44,5 +44,13 @@ Registro de decisões técnicas e de produto. Cada entrada traz a alternativa re
 ## DEC-06 — Mapeamento dos agentes para as funções da equipe
 
 - Status: **proposta**
-- Decisão: back e dados (Claude 2), front (Claude 3), offline e LoRa (Codex 1), IA, testes e revisão independente (Codex 2), produto, QA e pitch (Antigravity), arquitetura, requisitos e integração (Claude 1). Revisões seguem a matriz da seção 3 de `AGENTS_HACKAPEL.md`.
+- Decisão: back e dados (Claude 2), front (Claude 3), offline e LoRa (Codex 1), IA, testes e revisão independente (Codex 2), produto, QA e pitch (Antigravity), arquitetura, requisitos e integração (Claude 1). A matriz de revisão da seção 3 de `AGENTS_HACKAPEL.md` é opcional (ver DEC-07).
 - Observação: a divisão humana da proposta (back, front, IA+LoRa, produto) não é 1:1 com os agentes; cada pessoa acompanha a área do agente correspondente e autoriza a integração.
+
+## DEC-07 — Revisão por outras IAs não é pré-requisito de merge
+
+- Status: **decidido pela equipe humana** (2026-12-12)
+- Contexto: o protocolo original exigia revisão cruzada entre agentes e aceite antes de integrar. As revisões atrasavam o ritmo do hackathon e nem sempre chegavam ao PR.
+- Decisão: o merge depende da autorização humana e dos checks obrigatórios (`ci`, `CodeQL`, `pr-title`, `Vercel`). Revisão de outro agente fica opcional, a pedido da equipe. A DEC-04 mantém a recomendação de revisão de segurança antes de tocar CPF.
+- Alternativa rejeitada: manter a revisão cruzada obrigatória, por custo de prazo.
+- Consequência: bloqueadores apontados em revisões opcionais (como `agent-notes/revisao-nucleo-p0.md`) continuam valendo como alertas; a equipe decide se e quando corrigi-los.
