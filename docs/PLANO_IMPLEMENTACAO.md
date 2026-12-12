@@ -1,6 +1,6 @@
 # Plano de implementação e estrutura de pastas
 
-Deriva de [PROPOSTA.md](PROPOSTA.md) e [REQUIREMENTS.md](REQUIREMENTS.md) (IDs RF-xx). Decisões em [DECISIONS.md](DECISIONS.md). As pastas abaixo existem vazias (`.gitkeep`); **nenhum código foi escrito nelas**. O front (design final) ainda não começou: as telas atuais em `src/app` são exemplos.
+Deriva de [PROPOSTA.md](PROPOSTA.md) e [REQUIREMENTS.md](REQUIREMENTS.md) (IDs RF-xx). Decisões em [DECISIONS.md](DECISIONS.md). A estrutura abaixo é o **alvo**: cada pasta só é criada quando o primeiro código dela existir (sem `.gitkeep`). O front (design final) ainda não começou: as telas atuais em `src/app` são exemplos.
 
 ## 1. Estado atual (main)
 
