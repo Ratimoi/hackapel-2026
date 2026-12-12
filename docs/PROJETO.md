@@ -174,16 +174,16 @@ Os passos 5 a 7 entram se o P1 estiver estável.
 
 ### Estado atual (main)
 
-| Já existe                                                                                                                                                                                                    | Falta                                                                                             |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
-| Auth e-mail/senha, proxy de sessão, perfis e papéis                                                                                                                                                          | Cadastro de informante com CPF (DEC-04)                                                           |
-| Tabelas `profiles`, `locais`, `coordenadores_local`, `necessidades`, `reservas`, `auditoria` + RLS de SELECT                                                                                                 | Tabelas de tarefas, check-in, entrada avulsa, CPF, voluntário/habilidades, sinais da IA, nós LoRa |
-| RPCs: `criar_local`, `criar_necessidade`, `editar_necessidade`, `reservar`, `cancelar_reserva`, `confirmar_entrega`, `alterar_status_*`, `definir_papel`, `desbloquear_criacao`, `liberar_reservas_vencidas` | RPCs de tarefas, confirmação do local, entrada avulsa, lote, renovar validade, mensagens LoRa     |
-| Decisões da Defesa Civil travadas; reservas com prazo, expiração e limite de 5 por pessoa                                                                                                                    | Concorrência real de reservas testada (o teste é sequencial)                                      |
-| Bucket de fotos com política por usuário                                                                                                                                                                     | Leitura pública controlada das fotos, miniaturas                                                  |
-| Assistente de IA (RF-17): rota `/api/assistente`, Gemini, regras, FAQ, plano B sem banco, limite por visitante, testes                                                                                       | Chat na tela inicial; `GEMINI_API_KEY` na Vercel; IA de apoio à Defesa Civil (RF-15)              |
-| Telas de exemplo (locais, reservas+QR, painel, defesa, mapa Leaflet)                                                                                                                                         | Design final, PWA/offline, transparência, LoRa, IA de apoio                                       |
-| CI, CodeQL, testes de banco (`npm run test:db`), `seed.sql` simulado                                                                                                                                         | Testes por domínio; confirmar que o seed roda do zero                                             |
+| Já existe                                                                                                                                                                                                                                                                            | Falta                                                                             |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| Auth e-mail/senha, proxy de sessão, perfis e papéis                                                                                                                                                                                                                                  | Cadastro de informante com CPF (DEC-04)                                           |
+| Tabelas `profiles`, `locais`, `coordenadores_local`, `necessidades`, `reservas`, `auditoria`, CPF em schema privado, tarefas, inscrições, entrada avulsa e sinais da IA + RLS                                                                                                        | Nós LoRa, fila offline                                                            |
+| RPCs do núcleo (`criar_local`, `criar_necessidade`, `reservar`, `confirmar_entrega`, `alterar_status_*`, `definir_origem`, ...) e do P1 (`criar_tarefa`, `inscrever_tarefa`, `fazer_checkin`, `registrar_entrada_avulsa`, `confirmar_avulsas`, `registrar_sinais`, `painel_publico`) | Renovar validade, mensagens LoRa                                                  |
+| Decisões da Defesa Civil travadas; reservas com prazo, expiração e limite de 5 por pessoa                                                                                                                                                                                            | Concorrência real de reservas testada (o teste é sequencial)                      |
+| Bucket de fotos com política por usuário                                                                                                                                                                                                                                             | Leitura pública controlada das fotos, miniaturas                                  |
+| Assistente de IA (RF-17): rota `/api/assistente` e chat na tela inicial; Gemini, regras, FAQ, plano B sem banco, limite por visitante, testes                                                                                                                                        | Confirmar `GEMINI_API_KEY` na Vercel                                              |
+| Telas do MVP na base visual (#54, #57): início e mapa, o que falta, detalhe, reservar, QR, minhas reservas, receber (leitor de QR), cadastro de informante com CPF, Defesa Civil, transparência                                                                                      | Telas de tarefas e entrada avulsa; panorama da IA na `/defesa`; PWA/offline; LoRa |
+| CI, CodeQL, testes de banco (`npm run test:db`), `seed.sql` simulado                                                                                                                                                                                                                 | Testes por domínio; confirmar que o seed roda do zero                             |
 
 ### Estrutura alvo
 
@@ -214,8 +214,20 @@ Tudo é TypeScript (`strict`); sem `.js`/`.jsx`, exceto configs. Por domínio: `
 | RF-06 | Coberto     | Teste de necessidade expirada incluído                                                                                                                                       |
 | RF-07 | Coberto     | —                                                                                                                                                                            |
 | RF-08 | Coberto     | —                                                                                                                                                                            |
-| RF-09 | **Parcial** | Banco pronto (`fonte`, `verificado_em`, `definir_origem`); falta a interface exibir os rótulos da DEC-09                                                                     |
-| RF-17 | **Parcial** | API pronta e testada (20 testes, chave real); falta o chat na tela inicial (Felipe) e a chave na Vercel                                                                      |
+| RF-09 | **Parcial** | Detalhe do local usa os textos da DEC-09; mapa, Defesa Civil e transparência ainda mostram os rótulos antigos de `ORIGEM` (Felipe)                                           |
+| RF-17 | Coberto     | Chat na tela inicial (#61); confirmar `GEMINI_API_KEY` na Vercel, senão o site publicado responde só pelo FAQ                                                                |
+
+### Situação do P1 (2026-12-12, depois de #54 a #62)
+
+| Req   | Situação      | O que falta                                                                                  |
+| ----- | ------------- | -------------------------------------------------------------------------------------------- |
+| RF-10 | Só banco      | Telas de tarefas, inscrição e check-in (RPCs prontas no #62)                                 |
+| RF-11 | Parcial       | Selos existem e a Defesa Civil altera; falta o fluxo "Confirmado pela comunidade"            |
+| RF-12 | **Bloqueado** | Tela `/transparencia` pronta, mas exige login; falta incluí-la nas rotas públicas do proxy   |
+| RF-13 | Não iniciado  | PWA offline, fila e sincronização                                                            |
+| RF-14 | Não iniciado  | Simulador LoRa                                                                               |
+| RF-15 | Só lógica     | Panorama e sinais prontos (#55; gravação dos sinais no #63); falta o componente na `/defesa` |
+| RF-16 | Só banco      | Telas de entrada avulsa e confirmação em lote (RPCs prontas no #62)                          |
 
 ### Fases
 
