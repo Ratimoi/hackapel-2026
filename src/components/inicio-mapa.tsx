@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ORIGEM, SELO, TIPO_LOCAL } from "@/lib/rotulos";
 import { MapaLocais } from "./mapa-lazy";
+import { PertoDeMim } from "./perto-de-mim";
 import type { PontoMapa } from "./mapa";
 import { pinDoTipo } from "./tipo-pin";
 
@@ -17,6 +18,7 @@ export type LocalTela = {
   selo: string;
   origem: string;
   urgente: boolean;
+  distanciaKm: number | null;
   necessidades: {
     id: string;
     item: string;
@@ -67,7 +69,13 @@ function principal(l: LocalTela) {
   return l.necessidades.find((n) => n.entregue < n.meta) ?? l.necessidades[0];
 }
 
-export function InicioMapa({ locais }: { locais: LocalTela[] }) {
+export function InicioMapa({
+  locais,
+  porPerto,
+}: {
+  locais: LocalTela[];
+  porPerto: boolean;
+}) {
   const [busca, setBusca] = useState("");
   const [filtro, setFiltro] = useState<Filtro>("todos");
   const [selecionadoId, setSelecionadoId] = useState<string | null>(null);
@@ -83,17 +91,15 @@ export function InicioMapa({ locais }: { locais: LocalTela[] }) {
 
   const filtrados = useMemo(() => {
     const termo = busca.trim().toLowerCase();
-    return locais
-      .filter((l) => {
-        if (filtro === "urgente" && !l.urgente) return false;
-        if (filtro === "confirmados" && l.selo === "informado") return false;
-        if (!termo) return true;
-        return [l.nome, l.endereco ?? "", ...l.necessidades.map((n) => n.item)]
-          .join(" ")
-          .toLowerCase()
-          .includes(termo);
-      })
-      .sort((a, b) => Number(b.urgente) - Number(a.urgente));
+    return locais.filter((l) => {
+      if (filtro === "urgente" && !l.urgente) return false;
+      if (filtro === "confirmados" && l.selo === "informado") return false;
+      if (!termo) return true;
+      return [l.nome, l.endereco ?? "", ...l.necessidades.map((n) => n.item)]
+        .join(" ")
+        .toLowerCase()
+        .includes(termo);
+    });
   }, [locais, busca, filtro]);
 
   const pontos = useMemo<PontoMapa[]>(
@@ -149,6 +155,8 @@ export function InicioMapa({ locais }: { locais: LocalTela[] }) {
           </div>
         </div>
 
+        <PertoDeMim ativo={porPerto} />
+
         <input
           type="search"
           value={busca}
@@ -203,6 +211,8 @@ export function InicioMapa({ locais }: { locais: LocalTela[] }) {
                     <span className="mt-0.5 block text-[11.5px] text-mudo">
                       {TIPO_LOCAL[l.tipo] ?? l.tipo}
                       {n && ` · ${n.item} ${n.entregue}/${n.meta}`}
+                      {l.distanciaKm !== null &&
+                        ` · a ${l.distanciaKm.toFixed(1).replace(".", ",")} km`}
                       {l.urgente && " · urgente"}
                     </span>
                   </span>

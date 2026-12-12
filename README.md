@@ -6,7 +6,7 @@ Hub de ajuda "Pelotas Resiliente": mostra a quem quer ajudar para onde ir e o qu
 
 ```bash
 npm install
-cp .env.example .env.local   # preencha as chaves
+cp .env.example .env.local   # as chaves públicas já vêm preenchidas
 npm run dev                  # http://localhost:3000
 ```
 

@@ -1,26 +1,34 @@
+import { ordemDosLocais, type Coordenada } from "@/lib/ordenar";
 import { createClient } from "@/lib/supabase/server";
 import { InicioMapa, type LocalTela } from "./inicio-mapa";
 
-const DOIS_DIAS = 48 * 60 * 60 * 1000;
-
-// Fora do componente: a hora atual muda a cada requisição (a página é dinâmica).
-const agoraMs = () => Date.now();
-
-export async function TelaMapa() {
+export async function TelaMapa({
+  origem = null,
+}: {
+  origem?: Coordenada | null;
+}) {
   const supabase = await createClient();
   // RLS já entrega só o que é público: necessidades ativas, no prazo e não atendidas.
-  const { data } = await supabase
-    .from("locais")
-    .select(
-      "id, nome, tipo, endereco, lat, lng, selo, origem, necessidades(id, item, meta, entregue, reservado, validade)",
-    )
-    .order("criado_em", { ascending: false });
+  // RF-03: a ordem vem do banco (necessidades_ativas): urgentes, depois mais perto, depois vencimento.
+  const [{ data }, { data: ativas }] = await Promise.all([
+    supabase
+      .from("locais")
+      .select(
+        "id, nome, tipo, endereco, lat, lng, selo, origem, necessidades(id, item, meta, entregue, reservado, validade, urgente)",
+      )
+      .order("criado_em", { ascending: false }),
+    supabase.rpc("necessidades_ativas", {
+      p_lat: origem?.lat,
+      p_lng: origem?.lng,
+    }),
+  ]);
 
-  const agora = agoraMs();
+  const ordem = ordemDosLocais(ativas ?? []);
+  const fim = ordem.size;
+
   const locais: LocalTela[] = (data ?? [])
     .filter((l) => l.necessidades.length > 0)
     .map((l) => {
-      // Urgência: o que vence antes aparece primeiro; "urgente" = vence em até 48 h.
       const necessidades = [...l.necessidades].sort(
         (a, b) => +new Date(a.validade) - +new Date(b.validade),
       );
@@ -33,10 +41,8 @@ export async function TelaMapa() {
         lng: l.lng,
         selo: l.selo,
         origem: l.origem,
-        urgente: necessidades.some(
-          (n) =>
-            n.entregue < n.meta && +new Date(n.validade) - agora <= DOIS_DIAS,
-        ),
+        distanciaKm: ordem.get(l.id)?.distanciaKm ?? null,
+        urgente: necessidades.some((n) => n.urgente && n.entregue < n.meta),
         necessidades: necessidades.map(
           ({ id, item, meta, entregue, reservado }) => ({
             id,
@@ -47,7 +53,11 @@ export async function TelaMapa() {
           }),
         ),
       };
-    });
+    })
+    .sort(
+      (a, b) =>
+        (ordem.get(a.id)?.posicao ?? fim) - (ordem.get(b.id)?.posicao ?? fim),
+    );
 
-  return <InicioMapa locais={locais} />;
+  return <InicioMapa locais={locais} porPerto={origem !== null} />;
 }
