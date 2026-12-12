@@ -24,7 +24,7 @@
 3. **Discordar com evidências.** Ao contestar uma implementação, apontar arquivo/trecho, cenário de falha, impacto e alternativa concreta. Não rejeitar por preferência pessoal.
 4. **Não sobrescrever trabalho alheio.** Verificar `git status`, branches e alterações não commitadas antes de editar. Não executar comandos destrutivos nem descartar mudanças de outro agente.
 5. **Trabalhar em escopo delimitado.** Não alterar arquivos fora da responsabilidade sem avisar o responsável e registrar o motivo.
-6. **Integração controlada.** Não fazer push forçado, não reescrever histórico compartilhado e não integrar diretamente na branch principal sem revisão e autorização humana.
+6. **Integração controlada.** Não fazer push forçado, não reescrever histórico compartilhado e não integrar diretamente na branch principal sem autorização humana e sem os checks do repositório.
 7. **Testar o que foi alterado.** Executar testes, lint, build ou validações aplicáveis. Se não for possível, declarar exatamente o que ficou sem validar.
 8. **Evitar complexidade prematura.** O prazo do hackathon exige um MVP demonstrável. Preferir uma solução simples, funcional, segura e expansível a uma arquitetura sofisticada que não fique pronta.
 9. **Não inventar dados.** Dados de risco, abrigos, ocorrências, alertas e recursos públicos devem ser identificados como reais, simulados ou pendentes de validação. Nunca apresentar dado fictício como oficial.
@@ -77,7 +77,7 @@ Cada agente tem um responsável principal. Isso define quem conduz a área, não
 - Não deve centralizar toda a implementação.
 - Não pode impor uma arquitetura sem explicar o benefício e o custo.
 - Não deve bloquear uma solução funcional por divergência estética ou preferência tecnológica.
-- Não aprova sozinho o próprio trabalho: outro agente e uma pessoa da equipe devem revisar mudanças estruturais.
+- Mudanças estruturais são comunicadas à equipe humana, que decide a integração. Revisão de outro agente é opcional.
 
 ### AGENTE 2 — CLAUDE PRO 2
 
@@ -222,9 +222,9 @@ Cada agente tem um responsável principal. Isso define quem conduz a área, não
 
 ---
 
-## 3. Revisão cruzada: ninguém trabalha em uma bolha
+## 3. Revisão cruzada (opcional)
 
-**A revisão é obrigatória e não é uma formalidade.** O agente responsável implementa; outro agente inspeciona criticamente; o responsável responde aos apontamentos. O revisor não precisa concordar com a implementação, e o autor não precisa aceitar toda sugestão.
+**A revisão por outro agente não é pré-requisito para integrar.** A integração depende da autorização humana e dos checks obrigatórios do repositório (ver `GOVERNANCA.md`). Quando a equipe humana pedir uma revisão, ou um agente quiser apontar um problema, vale o que segue: o revisor inspeciona criticamente, o responsável responde aos apontamentos, o revisor não precisa concordar com a implementação e o autor não precisa aceitar toda sugestão.
 
 ### Matriz de revisão
 
@@ -237,7 +237,7 @@ Cada agente tem um responsável principal. Isso define quem conduz a área, não
 | IA, dados e integrações            | Claude 2          | Antigravity         |
 | QA e roteiro de demonstração       | Claude 3          | Codex 1             |
 
-A matriz indica quem começa a revisão. **Qualquer agente pode apontar problemas em qualquer parte do repositório**, desde que apresente evidências e respeite o escopo de trabalho dos demais.
+Quando houver revisão, a matriz indica quem a começa. **Qualquer agente pode apontar problemas em qualquer parte do repositório**, desde que apresente evidências e respeite o escopo de trabalho dos demais.
 
 ### Como revisar uma entrega
 
@@ -260,9 +260,9 @@ O parecer deve conter evidências: arquivo, função, trecho ou passos para repr
 
 - Responder a cada apontamento relevante: `ACEITO`, `ACEITO PARCIALMENTE` ou `DISCORDO`.
 - Quando discordar, explicar o motivo técnico e, se possível, apresentar teste ou evidência.
-- Corrigir os bloqueadores antes da integração.
+- Quando houve revisão, corrigir os bloqueadores ou registrar por que não serão corrigidos antes da integração.
 - Não precisa implementar melhorias fora do escopo ou incompatíveis com o prazo; deve, porém, registrar a decisão.
-- Solicitar nova revisão após mudanças que alterem o comportamento revisado.
+- Se a revisão foi pedida pela equipe, avisar quando as mudanças alterarem o comportamento revisado.
 
 ### Resolução de divergências
 
@@ -272,7 +272,7 @@ O parecer deve conter evidências: arquivo, função, trecho ou passos para repr
 4. A decisão final de produto, prioridade e integração cabe à equipe humana.
 5. Registrar decisões relevantes em `DECISIONS.md`, incluindo a alternativa rejeitada e a justificativa.
 
-**Nenhum agente tem autoridade para aprovar o próprio trabalho.** Uma revisão automatizada ou feita por outro modelo também não substitui a validação humana dos fluxos críticos.
+**A integração é decisão da equipe humana.** Uma revisão feita por outro modelo, quando existe, não substitui a validação humana dos fluxos críticos.
 
 ---
 
@@ -305,7 +305,7 @@ Toda tarefa relevante deve registrar:
 ## [ID] Título da tarefa
 
 - Responsável:
-- Revisor:
+- Revisor (opcional):
 - Status: PENDENTE | EM ANDAMENTO | EM REVISÃO | BLOQUEADA | CONCLUÍDA
 - Prioridade: P0 | P1 | P2
 - Objetivo:
@@ -382,7 +382,7 @@ Não sobrescrever o registro de outro agente. Usar commits separados ou acrescen
 - Não trabalhar simultaneamente no mesmo arquivo sem combinar explicitamente.
 - Fazer commits pequenos, com mensagens que expliquem a mudança.
 - Antes de começar e antes de integrar, verificar `git status`, branch e histórico.
-- Não fazer merge na branch principal sem revisão e autorização humana.
+- Não fazer merge na branch principal sem autorização humana e sem os checks obrigatórios; aprovação de outro agente não é exigida.
 - Não usar `git reset --hard`, `git clean -fd`, force push ou comandos equivalentes em um diretório compartilhado.
 - Em conflito, preservar as duas versões até entender a intenção. Não resolver escolhendo arbitrariamente a versão mais recente.
 - Após integrar uma mudança, executar novamente os testes relevantes no estado integrado.
@@ -427,14 +427,13 @@ A ordem pode mudar quando o desafio oficial for revelado. Não implementar uma f
 ### Ciclo de trabalho
 
 1. **Planejar:** Claude 1 descreve o problema, os critérios e as dependências; Antigravity ajuda a priorizar.
-2. **Dividir:** tarefas pequenas recebem um responsável e um revisor.
+2. **Dividir:** tarefas pequenas recebem um responsável.
 3. **Implementar:** cada responsável trabalha em branch isolada e registra progresso.
 4. **Entregar:** o autor registra handoff, commit e testes.
-5. **Revisar:** o revisor inspeciona o código e tenta encontrar falhas reais.
-6. **Responder:** o autor aceita, corrige ou justifica discordâncias.
-7. **Integrar:** a equipe humana autoriza o merge; testes são executados novamente.
-8. **Validar o produto:** Antigravity percorre os fluxos e os demais ajudam a corrigir falhas.
-9. **Congelar:** reservar tempo para estabilização, ensaio e apresentação. Evitar novas funcionalidades perto do prazo final.
+5. **Revisar (opcional):** se a equipe pedir, um agente inspeciona o código e tenta encontrar falhas reais; o autor responde aos apontamentos.
+6. **Integrar:** a equipe humana autoriza o merge, os checks passam e os testes relevantes são executados novamente.
+7. **Validar o produto:** Antigravity percorre os fluxos e os demais ajudam a corrigir falhas.
+8. **Congelar:** reservar tempo para estabilização, ensaio e apresentação. Evitar novas funcionalidades perto do prazo final.
 
 ### Check-in curto entre agentes
 
@@ -445,7 +444,7 @@ Em cada rodada de trabalho, atualizar:
 - Qual é o próximo passo verificável?
 - Existe bloqueio ou dependência?
 - Houve mudança de contrato ou decisão?
-- Qual agente precisa revisar o trabalho?
+- Algum ponto pede a atenção da equipe humana?
 
 Não enviar relatórios longos a cada pequena alteração. Registrar apenas o necessário para o próximo agente continuar sem adivinhar.
 
@@ -456,8 +455,7 @@ Não enviar relatórios longos a cada pequena alteração. Registrar apenas o ne
 Uma tarefa só pode ser marcada como `CONCLUÍDA` quando:
 
 - [ ] Os critérios de aceitação foram atendidos.
-- [ ] O diff foi revisado por outro agente.
-- [ ] Os bloqueadores foram resolvidos.
+- [ ] Os bloqueadores conhecidos foram resolvidos ou registrados como limitação.
 - [ ] Os testes aplicáveis foram executados e os resultados registrados.
 - [ ] A documentação/contratos foram atualizados quando necessário.
 - [ ] A equipe humana autorizou a integração.
@@ -474,7 +472,7 @@ Antes de escrever código, leia este arquivo e inspecione o repositório. Em seg
 2. Compare o desafio oficial com a direção inicial descrita neste documento.
 3. Aponte contradições, riscos, escopo excessivo e decisões ainda não tomadas.
 4. Não implemente uma solução concorrente nem reescreva trabalho existente sem discutir.
-5. Confirme seu cargo, sua primeira tarefa e quem será seu revisor.
+5. Confirme seu cargo e sua primeira tarefa.
 6. Proponha um plano curto, com entregáveis verificáveis, e aguarde alinhamento humano quando a decisão afetar arquitetura, escopo ou contratos compartilhados.
 
-**Lembrete central:** os agentes são colaboradores críticos, não uma cadeia de aprovação automática. Cada um deve revisar o trabalho dos outros com rigor, aceitar boas soluções independentemente de quem as produziu e contestar decisões frágeis com argumentos e evidências. O objetivo comum é entregar um produto funcional, confiável e convincente — não maximizar a quantidade de código produzido por IA.
+**Lembrete central:** os agentes são colaboradores críticos, não uma cadeia de aprovação automática. Quando revisar o trabalho dos outros, deve fazê-lo com rigor; aceitar boas soluções independentemente de quem as produziu e contestar decisões frágeis com argumentos e evidências. O objetivo comum é entregar um produto funcional, confiável e convincente — não maximizar a quantidade de código produzido por IA.

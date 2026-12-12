@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Organização dos agentes
 
-Papéis, revisão cruzada e protocolo de handoff do hackathon estão em [docs/AGENTS_HACKAPEL.md](docs/AGENTS_HACKAPEL.md). Leia antes de começar qualquer tarefa.
+Papéis, protocolo de handoff e revisão cruzada (opcional) do hackathon estão em [docs/AGENTS_HACKAPEL.md](docs/AGENTS_HACKAPEL.md). Leia antes de começar qualquer tarefa.
 
 ## Comandos
 

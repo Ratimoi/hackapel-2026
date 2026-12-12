@@ -2,7 +2,7 @@
 
 Derivado de [PROPOSTA.md](PROPOSTA.md) (fonte do conceito). Este documento só acrescenta **prioridade e critérios de aceitação verificáveis**; em caso de conflito sobre o conceito, vale a proposta, e a divergência vai para [DECISIONS.md](DECISIONS.md).
 
-Status: **rascunho para revisão** (revisor principal: Codex 2; segunda perspectiva: Claude 2; decisão final: equipe humana).
+Status: **rascunho** (decisão final: equipe humana).
 
 ## 1. Problema e público
 
