@@ -27,9 +27,24 @@ export async function panoramaDefesaCivil(): Promise<ResultadoIA<Panorama>> {
     .neq("status", "removido");
   if (error) throw new Error(`Falha ao ler locais: ${error.message}`);
 
-  return gerarPanorama((data ?? []) as LocalEntrada[], (instrucao) =>
-    gerarComGemini(instrucao, [
-      { papel: "usuario", texto: "Escreva o panorama da situação agora." },
-    ]),
+  const resultado = await gerarPanorama(
+    (data ?? []) as LocalEntrada[],
+    (instrucao) =>
+      gerarComGemini(instrucao, [
+        { papel: "usuario", texto: "Escreva o panorama da situação agora." },
+      ]),
   );
+
+  // Cada sinal fica gravado para a Defesa Civil (sem repetir). Falha aqui não derruba o panorama.
+  if (resultado.saida.sinais.length > 0) {
+    await supabase.rpc("registrar_sinais", {
+      p_sinais: resultado.saida.sinais.map((s) => ({
+        tipo: s.tipo,
+        ids: s.ids,
+        explicacao: s.explicacao,
+        origem: "regras",
+      })),
+    });
+  }
+  return resultado;
 }

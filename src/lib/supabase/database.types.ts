@@ -12,6 +12,31 @@ export type Database = {
   __InternalSupabase: {
     PostgrestVersion: "17.1"
   }
+  graphql_public: {
+    Tables: {
+      [_ in never]: never
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      graphql: {
+        Args: {
+          extensions?: Json
+          operationName?: string
+          query?: string
+          variables?: Json
+        }
+        Returns: Json
+      }
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
   public: {
     Tables: {
       auditoria: {
@@ -69,15 +94,95 @@ export type Database = {
           },
         ]
       }
+      entregas_avulsas: {
+        Row: {
+          confirmada_em: string | null
+          criado_em: string
+          id: string
+          necessidade_id: string
+          observacao: string | null
+          quantidade: number
+          registrado_por: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          confirmada_em?: string | null
+          criado_em?: string
+          id?: string
+          necessidade_id: string
+          observacao?: string | null
+          quantidade: number
+          registrado_por?: string | null
+          status?: string
+        }
+        Update: {
+          confirmada_em?: string | null
+          criado_em?: string
+          id?: string
+          necessidade_id?: string
+          observacao?: string | null
+          quantidade?: number
+          registrado_por?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "entregas_avulsas_necessidade_id_fkey"
+            columns: ["necessidade_id"]
+            isOneToOne: false
+            referencedRelation: "necessidades"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inscricoes_tarefa: {
+        Row: {
+          codigo: string
+          criado_em: string
+          id: string
+          presente_em: string | null
+          status: string
+          tarefa_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          codigo: string
+          criado_em?: string
+          id?: string
+          presente_em?: string | null
+          status?: string
+          tarefa_id: string
+          user_id: string
+        }
+        Update: {
+          codigo?: string
+          criado_em?: string
+          id?: string
+          presente_em?: string | null
+          status?: string
+          tarefa_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inscricoes_tarefa_tarefa_id_fkey"
+            columns: ["tarefa_id"]
+            isOneToOne: false
+            referencedRelation: "tarefas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       locais: {
         Row: {
           autor_nome: string | null
           criado_em: string
           criado_por: string | null
           endereco: string | null
-          foto_path: string | null
           fonte: string | null
-          verificado_em: string | null
+          foto_path: string | null
           id: string
           lat: number | null
           lng: number | null
@@ -86,6 +191,8 @@ export type Database = {
           selo: string
           status: string
           tipo: string
+          travado_pela_dc: boolean
+          verificado_em: string | null
         }
         ComputedFields: never
         Insert: {
@@ -93,9 +200,8 @@ export type Database = {
           criado_em?: string
           criado_por?: string | null
           endereco?: string | null
-          foto_path?: string | null
           fonte?: string | null
-          verificado_em?: string | null
+          foto_path?: string | null
           id?: string
           lat?: number | null
           lng?: number | null
@@ -104,15 +210,16 @@ export type Database = {
           selo?: string
           status?: string
           tipo: string
+          travado_pela_dc?: boolean
+          verificado_em?: string | null
         }
         Update: {
           autor_nome?: string | null
           criado_em?: string
           criado_por?: string | null
           endereco?: string | null
-          foto_path?: string | null
           fonte?: string | null
-          verificado_em?: string | null
+          foto_path?: string | null
           id?: string
           lat?: number | null
           lng?: number | null
@@ -121,6 +228,8 @@ export type Database = {
           selo?: string
           status?: string
           tipo?: string
+          travado_pela_dc?: boolean
+          verificado_em?: string | null
         }
         Relationships: []
       }
@@ -129,6 +238,7 @@ export type Database = {
           categoria: string
           criado_em: string
           entregue: number
+          fonte: string | null
           id: string
           item: string
           local_id: string
@@ -136,9 +246,9 @@ export type Database = {
           origem: string
           reservado: number
           status: string
-          validade: string
+          travado_pela_dc: boolean
           urgente: boolean
-          fonte: string | null
+          validade: string
           verificado_em: string | null
         }
         ComputedFields: never
@@ -146,6 +256,7 @@ export type Database = {
           categoria?: string
           criado_em?: string
           entregue?: number
+          fonte?: string | null
           id?: string
           item: string
           local_id: string
@@ -153,15 +264,16 @@ export type Database = {
           origem?: string
           reservado?: number
           status?: string
-          validade: string
+          travado_pela_dc?: boolean
           urgente?: boolean
-          fonte?: string | null
+          validade: string
           verificado_em?: string | null
         }
         Update: {
           categoria?: string
           criado_em?: string
           entregue?: number
+          fonte?: string | null
           id?: string
           item?: string
           local_id?: string
@@ -169,9 +281,9 @@ export type Database = {
           origem?: string
           reservado?: number
           status?: string
-          validade?: string
+          travado_pela_dc?: boolean
           urgente?: boolean
-          fonte?: string | null
+          validade?: string
           verificado_em?: string | null
         }
         Relationships: [
@@ -254,6 +366,88 @@ export type Database = {
           },
         ]
       }
+      sinais: {
+        Row: {
+          chave: string
+          criado_em: string
+          explicacao: string
+          id: string
+          ids: string[]
+          origem: string
+          status: string
+          tipo: string
+        }
+        ComputedFields: never
+        Insert: {
+          chave: string
+          criado_em?: string
+          explicacao: string
+          id?: string
+          ids: string[]
+          origem?: string
+          status?: string
+          tipo: string
+        }
+        Update: {
+          chave?: string
+          criado_em?: string
+          explicacao?: string
+          id?: string
+          ids?: string[]
+          origem?: string
+          status?: string
+          tipo?: string
+        }
+        Relationships: []
+      }
+      tarefas: {
+        Row: {
+          criado_em: string
+          fim: string
+          id: string
+          inicio: string
+          inscritas: number
+          local_id: string
+          origem: string
+          status: string
+          titulo: string
+          vagas: number
+        }
+        ComputedFields: never
+        Insert: {
+          criado_em?: string
+          fim: string
+          id?: string
+          inicio: string
+          inscritas?: number
+          local_id: string
+          origem?: string
+          status?: string
+          titulo: string
+          vagas: number
+        }
+        Update: {
+          criado_em?: string
+          fim?: string
+          id?: string
+          inicio?: string
+          inscritas?: number
+          local_id?: string
+          origem?: string
+          status?: string
+          titulo?: string
+          vagas?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefas_local_id_fkey"
+            columns: ["local_id"]
+            isOneToOne: false
+            referencedRelation: "locais"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -276,7 +470,9 @@ export type Database = {
         }
         Returns: undefined
       }
+      cancelar_inscricao: { Args: { p_inscricao: string }; Returns: undefined }
       cancelar_reserva: { Args: { p_reserva: string }; Returns: undefined }
+      confirmar_avulsas: { Args: { p_ids: string[] }; Returns: number }
       confirmar_entrega: {
         Args: { p_codigo: string }
         Returns: {
@@ -308,9 +504,15 @@ export type Database = {
         }
         Returns: string
       }
-      definir_papel: {
-        Args: { p_papel: string; p_user: string }
-        Returns: undefined
+      criar_tarefa: {
+        Args: {
+          p_fim: string
+          p_inicio: string
+          p_local: string
+          p_titulo: string
+          p_vagas: number
+        }
+        Returns: string
       }
       definir_origem: {
         Args: {
@@ -321,9 +523,18 @@ export type Database = {
         }
         Returns: undefined
       }
-      excluir_meus_dados: { Args: never; Returns: undefined }
+      definir_papel: {
+        Args: { p_papel: string; p_user: string }
+        Returns: undefined
+      }
+      desbloquear_criacao: { Args: { p_user: string }; Returns: undefined }
       editar_local: {
-        Args: { p_endereco: string; p_id: string; p_nome: string; p_selo: string }
+        Args: {
+          p_endereco: string
+          p_id: string
+          p_nome: string
+          p_selo: string
+        }
         Returns: undefined
       }
       editar_necessidade: {
@@ -335,8 +546,31 @@ export type Database = {
         }
         Returns: undefined
       }
+      excluir_meus_dados: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      fazer_checkin: {
+        Args: { p_codigo: string }
+        Returns: {
+          presentes: number
+          titulo_tarefa: string
+          vagas_total: number
+        }[]
+      }
+      inscrever_tarefa: {
+        Args: { p_tarefa: string }
+        Returns: {
+          codigo_inscricao: string
+          inscricao_id: string
+        }[]
+      }
+      liberar_reservas_vencidas: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       listar_informantes_pendentes: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           r_criado_em: string
           r_nome: string
@@ -345,7 +579,7 @@ export type Database = {
         }[]
       }
       meu_cadastro: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           r_cpf_mascarado: string
           r_nome: string
@@ -370,7 +604,7 @@ export type Database = {
         }[]
       }
       painel_publico: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           r_abertas: number
           r_entregue: number
@@ -382,6 +616,22 @@ export type Database = {
           r_tipo: string
         }[]
       }
+      registrar_entrada_avulsa: {
+        Args: {
+          p_necessidade: string
+          p_observacao?: string
+          p_quantidade: number
+        }
+        Returns: string
+      }
+      registrar_sinais: { Args: { p_sinais: Json }; Returns: number }
+      reservar: {
+        Args: { p_necessidade: string; p_quantidade: number }
+        Returns: {
+          codigo_reserva: string
+          reserva_id: string
+        }[]
+      }
       ver_cpf_informante: {
         Args: { p_motivo: string; p_user: string }
         Returns: string
@@ -389,13 +639,6 @@ export type Database = {
       verificar_informante: {
         Args: { p_aprovar: boolean; p_user: string }
         Returns: undefined
-      }
-      reservar: {
-        Args: { p_necessidade: string; p_quantidade: number }
-        Returns: {
-          codigo_reserva: string
-          reserva_id: string
-        }[]
       }
     }
     Enums: {
@@ -525,6 +768,9 @@ export type CompositeTypes<
     : never
 
 export const Constants = {
+  graphql_public: {
+    Enums: {},
+  },
   public: {
     Enums: {},
   },
