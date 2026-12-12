@@ -13,7 +13,12 @@ export const REGRAS = `
 - Em emergência ou risco de vida: Defesa Civil 199, Bombeiros 193, SAMU 192.
 `.trim();
 
-function formatarNecessidades(necessidades: NecessidadeResumo[]): string {
+function formatarNecessidades(
+  necessidades: NecessidadeResumo[] | null,
+): string {
+  if (necessidades === null) {
+    return "A lista de necessidades está indisponível agora. Não diga que não há necessidades e não invente itens, locais ou quantidades: oriente a pessoa a consultar a lista no site.";
+  }
   if (necessidades.length === 0) {
     return "Nenhuma necessidade cadastrada no momento. Não invente itens, locais ou quantidades: oriente a pessoa a consultar a lista no site.";
   }
@@ -26,7 +31,9 @@ function formatarNecessidades(necessidades: NecessidadeResumo[]): string {
 }
 
 /** Instrução de sistema enviada ao modelo. */
-export function montarInstrucao(necessidades: NecessidadeResumo[]): string {
+export function montarInstrucao(
+  necessidades: NecessidadeResumo[] | null,
+): string {
   return `Você é o assistente do hub de ajuda da Defesa Civil de Pelotas (RS) para eventos climáticos.
 Sua função é explicar a quem quer ajudar COMO doar itens ou ser voluntário, usando só as regras e os dados abaixo.
 

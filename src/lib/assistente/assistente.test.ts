@@ -109,7 +109,7 @@ describe("responder", () => {
       { gerar, necessidades: () => Promise.reject(new Error("fora do ar")) },
     );
     expect(resultado.fonte).toBe("ia");
-    expect(gerar.mock.calls[0][0]).toMatch(/Nenhuma necessidade/);
+    expect(gerar.mock.calls[0][0]).toMatch(/indisponível/);
   });
 
   it("cai no FAQ quando a IA falha", async () => {
