@@ -62,7 +62,7 @@ Coordenação com branches abertas: `feat/assistente-ia` já usa `src/lib/assist
 
 ## 3. Fases
 
-Cada tarefa: dono da área ([GOVERNANCA.md](GOVERNANCA.md)) → critério. Marcar concluída só após executar o critério (REQUIREMENTS §3).
+Cada tarefa: dono da área ([README](../README.md)) → critério. Marcar concluída só após executar o critério (REQUIREMENTS §3).
 
 ### Fase 0 — Fundação (antes de qualquer tela nova)
 
