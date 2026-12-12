@@ -2,8 +2,13 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+<<<<<<< HEAD
 import { ORIGEM, TIPO_LOCAL } from "@/lib/rotulos";
 import { Icone, Selo } from "./local-ui";
+=======
+import { ORIGEM, SELO, TIPO_LOCAL } from "@/lib/rotulos";
+import { AssistenteChat } from "./assistente-chat";
+>>>>>>> 028e576 (feat: assistente de ajuda na tela inicial)
 import { MapaLocais } from "./mapa-lazy";
 import { PertoDeMim } from "./perto-de-mim";
 import type { PontoMapa } from "./mapa";
@@ -44,6 +49,7 @@ export function InicioMapa({
   const [busca, setBusca] = useState("");
   const [filtro, setFiltro] = useState<Filtro>("todos");
   const [selecionadoId, setSelecionadoId] = useState<string | null>(null);
+  const [assistenteAberto, setAssistenteAberto] = useState(false);
 
   const contagem = useMemo(
     () => ({
@@ -119,6 +125,15 @@ export function InicioMapa({
             </span>
           </div>
         </div>
+
+        <button
+          type="button"
+          onClick={() => setAssistenteAberto(true)}
+          aria-expanded={assistenteAberto}
+          className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-4 text-[13px] font-semibold text-azul shadow-[0_1px_4px_rgba(30,45,70,.14)]"
+        >
+          Como posso ajudar?
+        </button>
 
         <PertoDeMim ativo={porPerto} />
 
@@ -248,6 +263,9 @@ export function InicioMapa({
             Ver o que falta e reservar
           </Link>
         </div>
+      )}
+      {assistenteAberto && (
+        <AssistenteChat onFechar={() => setAssistenteAberto(false)} />
       )}
     </div>
   );
