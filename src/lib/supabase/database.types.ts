@@ -178,6 +178,7 @@ export type Database = {
       locais: {
         Row: {
           autor_nome: string | null
+          codigo_lora: string | null
           criado_em: string
           criado_por: string | null
           endereco: string | null
@@ -197,6 +198,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           autor_nome?: string | null
+          codigo_lora?: string | null
           criado_em?: string
           criado_por?: string | null
           endereco?: string | null
@@ -215,6 +217,7 @@ export type Database = {
         }
         Update: {
           autor_nome?: string | null
+          codigo_lora?: string | null
           criado_em?: string
           criado_por?: string | null
           endereco?: string | null
@@ -577,6 +580,29 @@ export type Database = {
           r_telefone: string
           r_user: string
         }[]
+      }
+      lora_necessidade: {
+        Args: {
+          p_codigo: string
+          p_item: string
+          p_meta: number
+          p_urgente?: boolean
+        }
+        Returns: string
+      }
+      lora_novo: {
+        Args: { p_endereco: string; p_nome: string; p_tipo: string }
+        Returns: string
+      }
+      lora_ok: { Args: { p_codigo: string; p_item: string }; Returns: number }
+      lora_tarefa: {
+        Args: {
+          p_codigo: string
+          p_inicio: string
+          p_titulo: string
+          p_vagas: number
+        }
+        Returns: string
       }
       meu_cadastro: {
         Args: Record<PropertyKey, never>

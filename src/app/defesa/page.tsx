@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { verificarInformante } from "./actions";
@@ -195,6 +196,9 @@ export default function DefesaPage() {
       titulo="Defesa Civil"
       subtitulo="Pause, edite ou remova qualquer local ou pedido. Tudo fica registrado."
     >
+      <Link href="/defesa/lora" className={`${botaoSecCls} self-start`}>
+        Simulador LoRa
+      </Link>
       <Suspense
         fallback={
           <div className="h-48 animate-pulse rounded-[22px] bg-white" />
