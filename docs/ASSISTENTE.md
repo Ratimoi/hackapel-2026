@@ -32,7 +32,7 @@ Em `.env.local` (nunca commitado):
 
 ```
 GEMINI_API_KEY=sua-chave
-GEMINI_MODEL=            # opcional, padrão gemini-2.5-flash
+GEMINI_MODEL=            # opcional, padrão gemini-3.5-flash-lite
 ```
 
 Chave gratuita em https://aistudio.google.com/apikey. Na Vercel, cadastrar a mesma variável em Settings → Environment Variables. Nunca usar o prefixo `NEXT_PUBLIC_`.

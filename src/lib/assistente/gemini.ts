@@ -1,7 +1,7 @@
 // Só pode ser importado no servidor: lê GEMINI_API_KEY.
 import type { Mensagem } from "./tipos";
 
-const MODELO_PADRAO = "gemini-2.5-flash";
+const MODELO_PADRAO = "gemini-3.5-flash-lite";
 const TIMEOUT_MS = 10_000;
 
 /** Chama a API do Gemini. Lança erro em falha; quem chama decide o plano B. */
