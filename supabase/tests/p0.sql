@@ -615,5 +615,162 @@ begin
 end;
 $$;
 
+-- CPF do informante (DEC-04, docs/RFC-CPF.md).
+insert into auth.users (id, email, aud, role) values
+  ('00000000-0000-0000-0000-0000000000f1', 'dc6@teste.local', 'authenticated', 'authenticated'),
+  ('00000000-0000-0000-0000-0000000000f2', 'cpf1@teste.local', 'authenticated', 'authenticated'),
+  ('00000000-0000-0000-0000-0000000000f3', 'cpf2@teste.local', 'authenticated', 'authenticated');
+
+do $$
+declare
+  dc constant uuid := '00000000-0000-0000-0000-0000000000f1';
+  u1 constant uuid := '00000000-0000-0000-0000-0000000000f2';
+  u2 constant uuid := '00000000-0000-0000-0000-0000000000f3';
+  cpf_ok constant text := '529.982.247-25';
+  v text; n integer; msg text; loc uuid;
+begin
+  update public.profiles set papel = 'defesa_civil' where id = dc;
+
+  -- anônimo não cadastra
+  execute 'reset role';
+  perform set_config('request.jwt.claims', '', true);
+  execute 'set local role anon';
+  begin
+    perform public.cadastrar_informante('Maria da Silva', cpf_ok, '53999990000', true);
+    raise exception 'FALHA: anônimo cadastrou informante';
+  exception when others then
+    if sqlerrm like 'FALHA%' then raise; end if;
+  end;
+
+  -- u1: validações
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', u1, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  begin
+    perform public.cadastrar_informante('Maria da Silva', '111.111.111-11', '53999990000', true);
+    raise exception 'FALHA: CPF de dígitos repetidos aceito';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  begin
+    perform public.cadastrar_informante('Maria da Silva', '529.982.247-26', '53999990000', true);
+    raise exception 'FALHA: CPF com dígito verificador errado aceito';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  begin
+    perform public.cadastrar_informante('Maria da Silva', cpf_ok, '53999990000', false);
+    raise exception 'FALHA: cadastro sem consentimento aceito';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+
+  perform public.cadastrar_informante('Maria da Silva', cpf_ok, '(53) 99999-0000', true);
+
+  -- ninguém lê a tabela direto, nem o próprio dono
+  begin
+    perform 1 from private.informantes;
+    raise exception 'FALHA: authenticated leu private.informantes';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+
+  -- o dono vê só o CPF mascarado
+  select r_cpf_mascarado into v from public.meu_cadastro();
+  if v <> '***.982.247-**' then raise exception 'FALHA: máscara inesperada: %', v; end if;
+  if exists (select 1 from public.meu_cadastro() m where m::text like '%52998224725%') then
+    raise exception 'FALHA: meu_cadastro devolveu o CPF completo';
+  end if;
+  begin
+    perform public.ver_cpf_informante(u1, 'quero ver o meu proprio cpf');
+    raise exception 'FALHA: usuário comum leu CPF';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+
+  -- R2: CPF duplicado não vaza o número na mensagem
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', u2, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  begin
+    perform public.cadastrar_informante('Joao Pereira', '52998224725', '53988880000', true);
+    raise exception 'FALHA: CPF duplicado aceito';
+  exception when others then
+    if sqlerrm like 'FALHA%' then raise; end if;
+    msg := sqlerrm;
+    if msg like '%52998224725%' or msg like '%duplicate%' then
+      raise exception 'FALHA: R2 mensagem vazou dado técnico: %', msg;
+    end if;
+  end;
+
+  -- R4: sem verificação não vira informante, nem pela Defesa Civil
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', dc, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  begin
+    perform public.definir_papel(u1, 'informante');
+    raise exception 'FALHA: R4 promoveu informante sem verificação';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  if not exists (select 1 from public.listar_informantes_pendentes() p where p.r_user = u1) then
+    raise exception 'FALHA: pendente não listado';
+  end if;
+
+  -- S2: motivo obrigatório; leitura auditada sem o CPF
+  begin
+    perform public.ver_cpf_informante(u1, 'curto');
+    raise exception 'FALHA: leitura de CPF sem motivo aceita';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  v := public.ver_cpf_informante(u1, 'conferir documento enviado');
+  if v <> '52998224725' then raise exception 'FALHA: CPF lido incorreto'; end if;
+  if not exists (select 1 from public.auditoria where acao = 'ver_cpf' and entidade_id = u1) then
+    raise exception 'FALHA: leitura de CPF sem auditoria';
+  end if;
+  if exists (select 1 from public.auditoria where detalhe::text like '%52998224725%') then
+    raise exception 'FALHA: CPF gravado na auditoria';
+  end if;
+
+  perform public.verificar_informante(u1, true);
+  if (select papel from public.profiles where id = u1) <> 'informante' then
+    raise exception 'FALHA: verificação não promoveu o informante';
+  end if;
+
+  -- R5: depois de verificado, o cadastro não muda por autoatendimento
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', u1, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  begin
+    perform public.cadastrar_informante('Outra Pessoa', '11144477735', '53977770000', true);
+    raise exception 'FALHA: R5 cadastro verificado foi alterado';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+
+  -- R3: quem criou local não apaga os dados
+  loc := public.criar_local('ponto_coleta', 'Local CPF', 'Rua Teste, 1', null, null, u1 || '/f.jpg');
+  begin
+    perform public.excluir_meus_dados();
+    raise exception 'FALHA: R3 excluiu dados de quem criou local';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+
+  -- S5: limite de 30 leituras por hora
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', dc, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  for n in 1..28 loop
+    perform public.ver_cpf_informante(u1, 'auditoria periodica de teste');
+  end loop;   -- já houve 2 leituras acima? (1 com sucesso) -> total 29
+  perform public.ver_cpf_informante(u1, 'auditoria periodica de teste');  -- 30ª
+  begin
+    perform public.ver_cpf_informante(u1, 'auditoria periodica de teste');
+    raise exception 'FALHA: S5 31ª leitura aceita';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+
+  -- recusa libera o CPF para outro cadastro e rebaixa o papel
+  perform public.verificar_informante(u1, false);
+  if (select papel from public.profiles where id = u1) <> 'cidadao' then
+    raise exception 'FALHA: recusa não rebaixou o papel';
+  end if;
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', u2, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  perform public.cadastrar_informante('Joao Pereira', '52998224725', '53988880000', true);
+
+  -- exclusão permitida a quem não criou locais
+  perform public.excluir_meus_dados();
+  execute 'reset role';
+  if exists (select 1 from private.informantes where user_id = u2) then
+    raise exception 'FALHA: dados não foram excluídos';
+  end if;
+end;
+$$;
+
 select 'testes P0 ok' as resultado;
 rollback;
