@@ -10,6 +10,8 @@ cp .env.example .env.local   # as chaves públicas já vêm preenchidas
 npm run dev                  # http://localhost:3000
 ```
 
+Segredos (nunca no repositório, que é público): `GEMINI_API_KEY` é gerada por cada pessoa, grátis, em aistudio.google.com/apikey; `SUPABASE_DB_PASSWORD` só é necessária para aplicar migrations e fica com o Ramiro. Para o assistente funcionar só é preciso a chave do Gemini.
+
 Antes de abrir PR: `npm run format:check && npm run lint && npm run typecheck && npm test && npm run build` (o CI repete isso).
 
 ## Fluxo
