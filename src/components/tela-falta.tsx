@@ -1,0 +1,51 @@
+import { rotuloExpira } from "@/lib/expira";
+import { type Coordenada } from "@/lib/ordenar";
+import { createClient } from "@/lib/supabase/server";
+import { ListaFalta, type PedidoTela } from "./lista-falta";
+
+// Fora do componente: a hora atual muda a cada requisição (a página é dinâmica).
+const agoraMs = () => Date.now();
+
+export async function TelaFalta({
+  origem = null,
+}: {
+  origem?: Coordenada | null;
+}) {
+  const supabase = await createClient();
+  // RF-03: ordem do banco (urgentes, depois mais perto, depois vencimento).
+  // RF-08: a função e a RLS já deixam medicamento de fora.
+  const [{ data: ativas }, { data: locais }] = await Promise.all([
+    supabase.rpc("necessidades_ativas", {
+      p_lat: origem?.lat,
+      p_lng: origem?.lng,
+    }),
+    supabase.from("locais").select("id, nome, tipo, selo"),
+  ]);
+
+  const porId = new Map((locais ?? []).map((l) => [l.id, l]));
+  const agora = agoraMs();
+
+  const pedidos: PedidoTela[] = (ativas ?? []).flatMap((a) => {
+    const local = porId.get(a.local_id);
+    if (!local) return [];
+    return [
+      {
+        id: a.necessidade_id,
+        item: a.item_nome,
+        meta: a.meta_total,
+        entregue: a.qtd_entregue,
+        reservado: a.qtd_reservada,
+        saldo: a.saldo,
+        urgente: a.urgente,
+        expira: rotuloExpira(a.validade_em, agora),
+        distanciaKm: a.distancia_km,
+        localId: local.id,
+        localNome: local.nome,
+        localTipo: local.tipo,
+        selo: local.selo,
+      },
+    ];
+  });
+
+  return <ListaFalta pedidos={pedidos} porPerto={origem !== null} />;
+}

@@ -25,14 +25,15 @@ export async function reservar(
   if (!Number.isInteger(quantidade) || quantidade <= 0)
     return { error: "Informe uma quantidade maior que zero." };
 
-  const { error } = await supabase.rpc("reservar", {
+  const { data, error } = await supabase.rpc("reservar", {
     p_necessidade: String(formData.get("necessidade")),
     p_quantidade: quantidade,
   });
   if (error) return { error: mensagemErro(error) };
 
   revalidatePath("/locais", "layout");
-  redirect("/reservas");
+  const reservaId = data?.[0]?.reserva_id;
+  redirect(reservaId ? `/reservas/${reservaId}` : "/reservas");
 }
 
 export async function cancelarReserva(formData: FormData) {
@@ -42,6 +43,8 @@ export async function cancelarReserva(formData: FormData) {
   });
   revalidatePath("/reservas");
   revalidatePath("/locais", "layout");
+  // Quem cancela pela tela da reserva volta para a lista.
+  if (formData.get("destino") === "lista") redirect("/reservas");
 }
 
 export async function criarNecessidade(
