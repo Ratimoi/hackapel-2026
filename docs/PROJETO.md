@@ -154,9 +154,7 @@ Os passos 4 a 6 entram se o P1 estiver estável.
 
 ### Pendências conhecidas (núcleo P0)
 
-- Mensagens de erro técnicas de constraint em `criar_local`/`criar_necessidade`; `criar_necessidade` não checa `bloqueado_de_criar`.
 - `locais.criado_por` é legível por anônimos e liga locais do mesmo autor; avaliar expor só `autor_nome`.
-- Tabelas futuras podem nascer com escrita para `anon`/`authenticated`: usar `ALTER DEFAULT PRIVILEGES`.
 - Bucket de fotos é público e pode mostrar pessoas (Q4).
 - Não há fluxo para um informante virar "verificado"; só a Defesa Civil promove, manualmente.
 
@@ -194,17 +192,17 @@ Tudo é TypeScript (`strict`); sem `.js`/`.jsx`, exceto configs. Por domínio: `
 
 "Coberto" = há implementação e teste. **Nenhum requisito está concluído** até o critério ser executado no banco remoto e na interface.
 
-| Req   | Situação    | Lacuna                                                                                            |
-| ----- | ----------- | ------------------------------------------------------------------------------------------------- |
-| RF-01 | Coberto     | —                                                                                                 |
-| RF-02 | Coberto     | `criar_necessidade` não checa `bloqueado_de_criar`                                                |
-| RF-03 | **Parcial** | Lista ordenada por criação, não por urgência; **ordenação por distância não existe**              |
-| RF-04 | Coberto     | `reservar` usa `for update`, mas o teste de concorrência é sequencial                             |
-| RF-05 | Coberto     | —                                                                                                 |
-| RF-06 | Coberto     | Falta teste de necessidade **expirada** saindo da lista (só a atendida é testada)                 |
-| RF-07 | Coberto     | —                                                                                                 |
-| RF-08 | Coberto     | —                                                                                                 |
-| RF-09 | **Parcial** | Dado **real** não tem campo de fonte nem de data de verificação; o critério não tem onde aparecer |
+| Req   | Situação    | Lacuna                                                                                    |
+| ----- | ----------- | ----------------------------------------------------------------------------------------- |
+| RF-01 | Coberto     | —                                                                                         |
+| RF-02 | Coberto     | — (migration `lacunas_p0`: checa bloqueio e dá mensagens claras)                          |
+| RF-03 | **Parcial** | Banco pronto (`necessidades_ativas`: urgência, distância); falta a tela consumir (Felipe) |
+| RF-04 | Coberto     | `reservar` usa `for update`, mas o teste de concorrência é sequencial                     |
+| RF-05 | Coberto     | —                                                                                         |
+| RF-06 | Coberto     | Teste de necessidade expirada incluído                                                    |
+| RF-07 | Coberto     | —                                                                                         |
+| RF-08 | Coberto     | —                                                                                         |
+| RF-09 | **Parcial** | Banco pronto (`fonte`, `verificado_em`, `definir_origem`); falta a interface exibir       |
 
 ### Fases
 
