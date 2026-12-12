@@ -4,14 +4,16 @@ Deriva de [PROPOSTA.md](PROPOSTA.md) e [REQUIREMENTS.md](REQUIREMENTS.md) (IDs R
 
 ## 1. Estado atual (main)
 
-| Já existe                                                                                                                          | Falta                                                                                             |
-| ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Auth e-mail/senha, proxy de sessão, perfis e papéis                                                                                | Cadastro de informante com CPF (DEC-04)                                                           |
-| Tabelas `profiles`, `locais`, `coordenadores_local`, `necessidades`, `reservas`, `auditoria` + RLS de SELECT                       | Tabelas de tarefas, check-in, entrada avulsa, CPF, voluntário/habilidades, sinais da IA, nós LoRa |
-| RPCs: `criar_local`, `criar_necessidade`, `reservar`, `cancelar_reserva`, `confirmar_entrega`, `alterar_status_*`, `definir_papel` | RPCs de tarefas, confirmação do local, entrada avulsa, lote, renovar validade, mensagens LoRa     |
-| Bucket de fotos com política por usuário                                                                                           | Leitura pública controlada das fotos, miniaturas                                                  |
-| Telas de exemplo (locais, reservas+QR, painel, defesa, mapa Leaflet)                                                               | Design final, PWA/offline, transparência, LoRa, IA de apoio                                       |
-| CI, CodeQL, governança, testes de banco `supabase/tests/p0.sql`                                                                    | Testes por domínio, seed de demonstração (simulado)                                               |
+| Já existe                                                                                                                                                                                                    | Falta                                                                                             |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| Auth e-mail/senha, proxy de sessão, perfis e papéis                                                                                                                                                          | Cadastro de informante com CPF (DEC-04)                                                           |
+| Tabelas `profiles`, `locais`, `coordenadores_local`, `necessidades`, `reservas`, `auditoria` + RLS de SELECT                                                                                                 | Tabelas de tarefas, check-in, entrada avulsa, CPF, voluntário/habilidades, sinais da IA, nós LoRa |
+| RPCs: `criar_local`, `criar_necessidade`, `editar_necessidade`, `reservar`, `cancelar_reserva`, `confirmar_entrega`, `alterar_status_*`, `definir_papel`, `desbloquear_criacao`, `liberar_reservas_vencidas` | RPCs de tarefas, confirmação do local, entrada avulsa, lote, renovar validade, mensagens LoRa     |
+| Decisões da Defesa Civil travadas (#26); reservas com prazo, expiração e limite de 5 por pessoa (#28)                                                                                                        | Concorrência real de reservas testada (hoje o teste é sequencial)                                 |
+| Bucket de fotos com política por usuário                                                                                                                                                                     | Leitura pública controlada das fotos, miniaturas                                                  |
+| Assistente de IA para quem quer ajudar, com plano B sem banco (#22, #27; ver [README do assistente](../src/lib/assistente/README.md))                                                                        | IA de apoio à Defesa Civil (RF-15)                                                                |
+| Telas de exemplo (locais, reservas+QR, painel, defesa, mapa Leaflet)                                                                                                                                         | Design final, PWA/offline, transparência, LoRa, IA de apoio                                       |
+| CI, CodeQL, governança, testes de banco `supabase/tests/p0.sql`                                                                                                                                              | Testes por domínio; seed simulado existe em `supabase/seed.sql`                                   |
 
 ## 2. Estrutura de pastas
 
@@ -24,7 +26,7 @@ src/
 │  └─ api/                   route handlers: só o que RPC/RLS não cobre
 │     ├─ lora/               gateway/simulador → NOVO, NEC, TAREFA, OK
 │     ├─ geocodificar/       proxy Nominatim (cache, limite, fallback)
-│     ├─ ia/                 duplicados, fora do padrão (assistente: ver branch feat/assistente-ia)
+│     ├─ ia/                 duplicados, fora do padrão (assistente já está em `lib/assistente`)
 │     ├─ cron/               expiração/fechamento automático (se não for pg_cron)
 │     └─ publico/            dados da transparência, sem dados pessoais
 ├─ components/               UI compartilhada (front, fase posterior)
@@ -58,7 +60,7 @@ supabase/
 
 Convenção por domínio (quando for preencher): `tipos.ts`, `esquemas.ts` (validação), `consultas.ts` (leitura), `servico.ts` (regras/RPC), `*.test.ts`. Módulos de servidor começam com `import "server-only"`.
 
-Coordenação com branches abertas: `feat/assistente-ia` já usa `src/lib/assistente/` e `src/app/api/assistente/` — mantidos como estão; a IA de apoio à Defesa Civil fica em `lib/ia/`. `docs/telas-mockups` só adiciona `docs/telas/`.
+O assistente (já na `main`) usa `src/lib/assistente/` e `src/app/api/assistente/`; a IA de apoio à Defesa Civil fica em `lib/ia/`. Os mockups ficam em `docs/telas/`.
 
 ## 3. Fases
 
@@ -66,12 +68,12 @@ Cada tarefa: dono da área ([README](../README.md)) → critério. Marcar conclu
 
 ### Fase 0 — Fundação (antes de qualquer tela nova)
 
-1. Instalar/rodar CI localmente; confirmar `.env` e projeto Supabase. → `npm run typecheck && npm test && npm run build` verdes.
+1. ✅ Instalar/rodar CI localmente; confirmar `.env` e projeto Supabase. → `npm run typecheck && npm test && npm run build` verdes (2026-12-12).
 2. Decidir biblioteca de validação (sugestão: `zod`) e registrar em §Decisões de REQUIREMENTS. → decisão registrada.
-3. Revisar o esquema atual contra RF-01…RF-09 e listar lacunas. → lista em issue.
-4. Seed simulado com rótulo `origem = simulado` (RF-09). → seed roda do zero.
+3. ✅ Revisar o esquema atual contra RF-01…RF-09 e listar lacunas. → [REQUIREMENTS §3.1](REQUIREMENTS.md). Lacunas abertas: ordenação por urgência/distância (RF-03) e fonte/data de dado real (RF-09).
+4. Seed simulado com rótulo `origem = simulado` (RF-09). → seed roda do zero. Arquivo existe (`supabase/seed.sql`); falta confirmar que roda do zero.
 
-### Fase 1 — P0 back (Claude 2 / Codex 2 revisa)
+### Fase 1 — P0 back (dono: banco)
 
 | #   | Tarefa                                                                                             | Req      | Pasta                          | Critério                                       |
 | --- | -------------------------------------------------------------------------------------------------- | -------- | ------------------------------ | ---------------------------------------------- |
@@ -103,7 +105,7 @@ Telas da jornada: início/mapa, item → reservar → QR, criar local, painel do
 
 ### Fase 4 — P2 (só com folga)
 
-Hardware Meshtastic, assistente por linguagem natural (branch `feat/assistente-ia`), estimativa de metas, certificado de horas, pré-cadastro, mapa com dados do kit (`lib/kit`), integração COINPEL (Q1).
+Hardware Meshtastic, evolução do assistente por linguagem natural (já na `main`), estimativa de metas, certificado de horas, pré-cadastro, mapa com dados do kit (`lib/kit`), integração COINPEL (Q1).
 
 ### Fase 5 — Estabilização
 

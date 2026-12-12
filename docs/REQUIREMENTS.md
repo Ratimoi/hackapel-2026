@@ -67,6 +67,22 @@ Cada critério deve ser executado, não presumido, antes de marcar o requisito c
 | RF-08 | Teste de acesso: anônimo e doador autenticado não recebem necessidades de medicamento por nenhuma rota (lista, detalhe, busca, API). Isso é imposto por RLS, não só pela interface.          |
 | RF-09 | Nenhuma tela da demonstração apresenta dado simulado sem o rótulo "simulado"; dados de origem real citam a fonte e a data.                                                                   |
 
+### 3.1 Situação do P0 (auditoria de 2026-12-12, `main` em `a6ee61e`)
+
+Leitura do código, das migrations e de `supabase/tests/p0.sql`. "Coberto" quer dizer que existe implementação e teste; **nenhum requisito está concluído** até o critério acima ser executado no banco remoto e na interface.
+
+| Req   | Situação    | Evidência                                                               | Lacuna                                                                                                                        |
+| ----- | ----------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| RF-01 | Coberto     | `criar_local` exige foto, login e papel; selo inicial `informado`       | —                                                                                                                             |
+| RF-02 | Coberto     | `criar_necessidade` rejeita meta ≤ 0 e validade passada                 | Não checa `bloqueado_de_criar` (ver pendências)                                                                               |
+| RF-03 | **Parcial** | RLS só entrega ativas; itens de cada local ordenados por validade       | Lista de locais ordenada por criação, não por urgência; **ordenação por distância não existe**                                |
+| RF-04 | Coberto     | `reservar` com `for update`, código de 6 dígitos único, limite de 5     | Concorrência garantida pelo bloqueio, mas o teste é sequencial                                                                |
+| RF-05 | Coberto     | `confirmar_entrega` só pelo coordenador; reuso do código não soma       | —                                                                                                                             |
+| RF-06 | Coberto     | RLS esconde atendida, expirada e pausada; botão "Já temos o suficiente" | Falta teste de necessidade **expirada** saindo da lista (hoje só a atendida é testada)                                        |
+| RF-07 | Coberto     | Ações da Defesa Civil auditadas, travadas e com bloqueio do informante  | —                                                                                                                             |
+| RF-08 | Coberto     | Policy `necessidades_select`; o assistente também filtra medicamento    | —                                                                                                                             |
+| RF-09 | **Parcial** | Coluna `origem` (real, simulado, pendente) e seed rotulado `simulado`   | Dado **real** não tem campo de fonte nem de data de verificação; o critério "citam a fonte e a data" não tem onde ser exibido |
+
 ## 4. Requisitos não funcionais
 
 - **RNF-01 Privacidade:** CPF e telefone só são lidos por quem precisa (Defesa Civil) e nunca aparecem em páginas públicas, logs ou respostas de API a doadores. Ver DEC-04.
@@ -107,6 +123,8 @@ Os passos de voluntário, LoRa e painel público entram na jornada se o P1 estiv
 - **DEC-07 Merge:** depende de autorização humana e dos checks obrigatórios; revisão de outra IA é opcional.
 
 ## Pendências conhecidas (núcleo P0)
+
+Conferidas em 2026-12-12, depois dos PRs #26 e #28: continuam abertas. Dono: banco (ver donos por área no [README](../README.md)).
 
 - Mensagens de erro técnicas de constraint em `criar_local`/`criar_necessidade`; `criar_necessidade` não checa `bloqueado_de_criar`.
 - `locais.criado_por` é legível por anônimos e permite ligar locais do mesmo autor; avaliar expor só `autor_nome`.
