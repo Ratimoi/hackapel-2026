@@ -167,7 +167,6 @@ Os passos 5 a 7 entram se o P1 estiver estável.
 
 ### Pendências conhecidas (núcleo P0)
 
-- `locais.criado_por` é legível por anônimos e liga locais do mesmo autor; avaliar expor só `autor_nome`.
 - Bucket de fotos é público e pode mostrar pessoas (Q4).
 - Cadastro de informante (CPF) existe só no banco ([RFC-CPF](RFC-CPF.md)); falta a tela de cadastro e a de verificação pela Defesa Civil. O CPF é autodeclarado: a conferência do documento é humana.
 
@@ -210,7 +209,7 @@ Tudo é TypeScript (`strict`); sem `.js`/`.jsx`, exceto configs. Por domínio: `
 | RF-01 | Coberto     | —                                                                                                                                                                            |
 | RF-02 | Coberto     | — (migration `lacunas_p0`: checa bloqueio e dá mensagens claras)                                                                                                             |
 | RF-03 | **Parcial** | `/locais` consome `necessidades_ativas` (urgência, depois distância) e tem o botão "Ordenar por perto de mim"; falta o banco aplicar a regra de vencimento em 24 h da DEC-08 |
-| RF-04 | Coberto     | `reservar` usa `for update`, mas o teste de concorrência é sequencial                                                                                                        |
+| RF-04 | Coberto     | `reservar` usa `for update` (guarda estrutural no teste); a corrida entre duas sessões não cabe numa transação com rollback e é conferida à mão                              |
 | RF-05 | Coberto     | —                                                                                                                                                                            |
 | RF-06 | Coberto     | Teste de necessidade expirada incluído                                                                                                                                       |
 | RF-07 | Coberto     | —                                                                                                                                                                            |
