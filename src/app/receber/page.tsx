@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { CheckinVoluntario } from "./checkin";
 import { ReceberEntrega } from "./leitor";
 import { Pagina, botaoCls, cartaoCls } from "@/components/ui";
 import { getPerfil } from "@/lib/perfil";
@@ -37,9 +38,14 @@ async function Conteudo() {
     );
 
   return (
-    <div className={`${cartaoCls} p-5`}>
-      <ReceberEntrega />
-    </div>
+    <>
+      <div className={`${cartaoCls} p-5`}>
+        <ReceberEntrega />
+      </div>
+      <div className={`${cartaoCls} p-5`}>
+        <CheckinVoluntario />
+      </div>
+    </>
   );
 }
 

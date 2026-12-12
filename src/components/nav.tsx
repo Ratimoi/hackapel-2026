@@ -16,7 +16,7 @@ export async function Nav() {
       href: "/",
       tambem: ["/locais"],
     },
-    { rotulo: "Doar tempo" },
+    { rotulo: "Doar tempo", href: "/tarefas" },
     { rotulo: "Receber", href: "/receber" },
     { rotulo: "Transparência", href: "/transparencia" },
   ];

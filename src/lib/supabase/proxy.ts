@@ -7,6 +7,7 @@ const PUBLIC_PATHS = [
   "/auth",
   "/locais",
   "/transparencia",
+  "/tarefas",
   "/api/assistente",
 ];
 
