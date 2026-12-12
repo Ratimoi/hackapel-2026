@@ -7,26 +7,9 @@ import {
   reservar,
   type FormState,
 } from "../actions";
-import { Campo, botaoCls, inputCls } from "@/components/ui";
+import { Aviso, Campo, botaoCls, inputCls } from "@/components/ui";
 
 const inicial: FormState = {};
-
-function Aviso({ state }: { state: FormState }) {
-  return (
-    <>
-      {state.error && (
-        <p role="alert" className="text-sm text-red-700">
-          {state.error}
-        </p>
-      )}
-      {state.message && (
-        <p role="status" className="text-sm text-green-800">
-          {state.message}
-        </p>
-      )}
-    </>
-  );
-}
 
 export function FormReservar({
   necessidade,
@@ -36,10 +19,16 @@ export function FormReservar({
   saldo: number;
 }) {
   const [state, action, pending] = useActionState(reservar, inicial);
+  if (saldo <= 0)
+    return (
+      <p className="mt-3 rounded-2xl bg-[#ecedef] px-4 py-3 text-sm font-medium text-texto">
+        Tudo já está reservado. Se alguma reserva vencer, o saldo volta.
+      </p>
+    );
   return (
-    <form action={action} className="mt-2 flex flex-col gap-2">
+    <form action={action} className="mt-3 flex flex-col gap-2">
       <input type="hidden" name="necessidade" value={necessidade} />
-      <Campo rotulo="Quantidade que vou levar">
+      <Campo rotulo={`Quantidade que vou levar (até ${saldo})`}>
         <input
           name="quantidade"
           type="number"
@@ -51,10 +40,14 @@ export function FormReservar({
           className={inputCls}
         />
       </Campo>
-      <Aviso state={state} />
-      <button disabled={pending || saldo <= 0} className={botaoCls}>
-        {saldo <= 0 ? "Tudo reservado" : "Reservar"}
+      <Aviso erro={state.error} mensagem={state.message} />
+      <button disabled={pending} className={botaoCls}>
+        {pending ? "Reservando…" : "Reservar e receber o QR"}
       </button>
+      <p className="text-xs text-mudo">
+        A reserva vale por 2 horas. Você recebe um QR e um código de 6 dígitos
+        para mostrar na entrega.
+      </p>
     </form>
   );
 }
@@ -62,39 +55,52 @@ export function FormReservar({
 export function FormNecessidade({ local }: { local: string }) {
   const [state, action, pending] = useActionState(criarNecessidade, inicial);
   return (
-    <form action={action} className="flex flex-col gap-2">
+    <form action={action} className="flex flex-col gap-3">
       <input type="hidden" name="local" value={local} />
       <Campo rotulo="Item">
-        <input name="item" required minLength={2} className={inputCls} />
-      </Campo>
-      <Campo rotulo="Quantidade necessária (meta)">
         <input
-          name="meta"
-          type="number"
-          min={1}
+          name="item"
           required
-          inputMode="numeric"
+          minLength={2}
+          maxLength={120}
+          placeholder="Ex.: Água potável (garrafas 1,5 L)"
           className={inputCls}
         />
       </Campo>
-      <Campo rotulo="Vale por quantas horas">
-        <input
-          name="horas"
-          type="number"
-          min={1}
-          defaultValue={24}
-          required
-          inputMode="numeric"
-          className={inputCls}
-        />
-      </Campo>
-      <label className="flex items-center gap-2 text-sm">
-        <input name="medicamento" type="checkbox" /> É medicamento (só a Defesa
-        Civil verá)
+      <div className="grid grid-cols-2 gap-3">
+        <Campo rotulo="Quantidade (meta)">
+          <input
+            name="meta"
+            type="number"
+            min={1}
+            required
+            inputMode="numeric"
+            className={inputCls}
+          />
+        </Campo>
+        <Campo rotulo="Vale por (horas)">
+          <input
+            name="horas"
+            type="number"
+            min={1}
+            defaultValue={24}
+            required
+            inputMode="numeric"
+            className={inputCls}
+          />
+        </Campo>
+      </div>
+      <label className="flex min-h-11 items-center gap-2 text-sm text-texto">
+        <input name="urgente" type="checkbox" className="h-5 w-5" /> Urgente
+        (aparece primeiro na lista)
       </label>
-      <Aviso state={state} />
+      <label className="flex min-h-11 items-center gap-2 text-sm text-texto">
+        <input name="medicamento" type="checkbox" className="h-5 w-5" /> É
+        medicamento (só a Defesa Civil verá)
+      </label>
+      <Aviso erro={state.error} mensagem={state.message} />
       <button disabled={pending} className={botaoCls}>
-        Abrir necessidade
+        {pending ? "Abrindo…" : "Abrir necessidade"}
       </button>
     </form>
   );
@@ -112,12 +118,12 @@ export function FormConfirmar() {
           maxLength={6}
           inputMode="numeric"
           autoComplete="off"
-          className={inputCls}
+          className={`${inputCls} text-center font-mono text-2xl tracking-[0.3em]`}
         />
       </Campo>
-      <Aviso state={state} />
+      <Aviso erro={state.error} mensagem={state.message} />
       <button disabled={pending} className={botaoCls}>
-        Confirmar entrega
+        {pending ? "Confirmando…" : "Confirmar entrega"}
       </button>
     </form>
   );

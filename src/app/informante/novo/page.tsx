@@ -1,26 +1,46 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { FormLocal } from "./form";
+import { Pagina, botaoCls, cartaoCls } from "@/components/ui";
 import { getPerfil, podeCriarLocal } from "@/lib/perfil";
 
 async function Conteudo() {
-  const { papel } = await getPerfil();
+  const { user, papel } = await getPerfil();
   if (!podeCriarLocal(papel))
     return (
-      <p className="rounded border border-zinc-300 p-4 text-sm">
-        Seu perfil ainda não pode criar locais. A Defesa Civil libera o acesso
-        de informantes verificados.
-      </p>
+      <div className={`${cartaoCls} flex flex-col gap-3 p-5`}>
+        <p className="text-sm text-texto">
+          Só informantes verificados registram locais. A Defesa Civil confere
+          nome, CPF e telefone antes de liberar.
+        </p>
+        <Link
+          href={user ? "/informante/cadastro" : "/login"}
+          className={botaoCls}
+        >
+          {user ? "Fazer meu cadastro" : "Entrar"}
+        </Link>
+      </div>
     );
-  return <FormLocal />;
+  return (
+    <div className={`${cartaoCls} p-5`}>
+      <FormLocal />
+    </div>
+  );
 }
 
 export default function NovoLocalPage() {
   return (
-    <main className="mx-auto flex max-w-md flex-col gap-4 p-4">
-      <h1 className="text-2xl font-semibold">Registrar um local de ajuda</h1>
-      <Suspense fallback={<p className="text-sm">Carregando…</p>}>
+    <Pagina
+      titulo="Registrar um local de ajuda"
+      subtitulo="Com a foto do que acontece no local. Depois você abre os pedidos."
+    >
+      <Suspense
+        fallback={
+          <div className="h-64 animate-pulse rounded-[22px] bg-white" />
+        }
+      >
         <Conteudo />
       </Suspense>
-    </main>
+    </Pagina>
   );
 }

@@ -831,5 +831,25 @@ begin
 end;
 $$;
 
+-- Painel público (RF-12): anônimo lê totais, sem medicamento nem dados pessoais.
+do $$
+declare n integer; j text;
+begin
+  execute 'reset role';
+  perform set_config('request.jwt.claims', '', true);
+  execute 'set local role anon';
+  select count(*) into n from public.painel_publico();
+  if n = 0 then raise exception 'FALHA: painel público vazio para anônimo'; end if;
+  select string_agg(p::text, ' ') into j from public.painel_publico() p;
+  if j like '%Insulina%' or j like '%teste.local%' then
+    raise exception 'FALHA: painel público vazou medicamento ou dado pessoal';
+  end if;
+  if exists (select 1 from public.painel_publico() p where p.r_entregue > p.r_meta) then
+    raise exception 'FALHA: painel com entregue maior que meta';
+  end if;
+  execute 'reset role';
+end;
+$$;
+
 select 'testes P0 ok' as resultado;
 rollback;

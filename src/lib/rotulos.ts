@@ -23,3 +23,15 @@ export function mensagemErro(error: { code?: string; message: string }) {
     ? error.message
     : "Algo deu errado. Tente novamente.";
 }
+
+export const STATUS_RESERVA: Record<string, string> = {
+  reservada: "Aguardando entrega",
+  entregue: "Entregue",
+  cancelada: "Cancelada",
+};
+
+export const STATUS_VERIFICACAO: Record<string, string> = {
+  pendente: "Aguardando verificação",
+  verificado: "Verificado",
+  recusado: "Recusado",
+};
