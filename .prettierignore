@@ -2,3 +2,4 @@
 node_modules
 package-lock.json
 supabase
+src/lib/supabase/database.types.ts
