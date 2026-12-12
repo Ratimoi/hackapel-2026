@@ -17,8 +17,8 @@ export async function Nav() {
       tambem: ["/locais"],
     },
     { rotulo: "Doar tempo" },
-    { rotulo: "Receber" },
-    { rotulo: "Transparência" },
+    { rotulo: "Receber", href: "/receber" },
+    { rotulo: "Transparência", href: "/transparencia" },
   ];
   if (user) itens.push({ rotulo: "Minhas reservas", href: "/reservas" });
   if (papel === "defesa_civil")

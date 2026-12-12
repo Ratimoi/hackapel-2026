@@ -6,8 +6,9 @@ import { FormConfirmar, FormNecessidade } from "./painel";
 import { Icone, Selo } from "@/components/local-ui";
 import { botaoSecCls } from "@/components/ui";
 import { rotuloExpira } from "@/lib/expira";
+import { dataHora } from "@/lib/formato";
 import { getPerfil } from "@/lib/perfil";
-import { ORIGEM, TIPO_LOCAL } from "@/lib/rotulos";
+import { TIPO_LOCAL } from "@/lib/rotulos";
 import { createClient } from "@/lib/supabase/server";
 
 // Fora do componente: a hora atual muda a cada requisição (a página é dinâmica).
@@ -20,7 +21,7 @@ async function Detalhe({ id }: { id: string }) {
   const { data: local } = await supabase
     .from("locais")
     .select(
-      "id, nome, tipo, endereco, lat, lng, foto_path, selo, origem, autor_nome, status, necessidades(id, item, meta, reservado, entregue, validade, status, origem, urgente)",
+      "id, nome, tipo, endereco, lat, lng, foto_path, selo, origem, fonte, verificado_em, autor_nome, status, necessidades(id, item, meta, reservado, entregue, validade, status, origem, urgente)",
     )
     .eq("id", id)
     .maybeSingle();
@@ -42,9 +43,16 @@ async function Detalhe({ id }: { id: string }) {
         .publicUrl
     : null;
   const agora = agoraMs();
+  // Urgentes primeiro (DEC-08), depois o que vence antes.
   const necessidades = [...local.necessidades].sort(
-    (a, b) => +new Date(a.validade) - +new Date(b.validade),
+    (a, b) =>
+      Number(b.urgente) - Number(a.urgente) ||
+      +new Date(a.validade) - +new Date(b.validade),
   );
+  const rota =
+    local.lat !== null && local.lng !== null
+      ? `https://www.google.com/maps/dir/?api=1&destination=${local.lat},${local.lng}`
+      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(local.endereco ?? local.nome)}`;
   // Meta atingida sai da lista de pedidos e vira o aviso "já temos o suficiente".
   const atingidas = necessidades.filter((n) => n.entregue >= n.meta);
   const abertas = necessidades.filter((n) => n.entregue < n.meta);
@@ -95,8 +103,23 @@ async function Detalhe({ id }: { id: string }) {
             {local.endereco ?? "Localização no mapa"}
           </li>
           <li>Informado por {local.autor_nome ?? "—"}</li>
-          <li className="text-mudo">{ORIGEM[local.origem] ?? local.origem}</li>
+          <li className="text-mudo">
+            {local.origem === "real" && local.fonte && local.verificado_em
+              ? `Verificado em ${dataHora(local.verificado_em)} · Fonte: ${local.fonte}`
+              : local.origem === "simulado"
+                ? "Simulado · dado de demonstração"
+                : "Aguardando confirmação"}
+          </li>
         </ul>
+
+        <a
+          href={rota}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${botaoSecCls} w-full`}
+        >
+          Como chegar
+        </a>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col gap-3">

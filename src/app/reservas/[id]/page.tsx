@@ -59,7 +59,7 @@ async function Reserva({ id }: { id: string }) {
   const { data: r } = await supabase
     .from("reservas")
     .select(
-      "id, quantidade, codigo, status, necessidade:necessidades(item, validade, local:locais(id, nome, endereco, selo))",
+      "id, quantidade, codigo, status, expira_em, necessidade:necessidades(item, validade, local:locais(id, nome, endereco, selo))",
     )
     .eq("id", id)
     .maybeSingle();
@@ -115,7 +115,7 @@ async function Reserva({ id }: { id: string }) {
           </div>
           {aberta && r.necessidade && (
             <span className="text-xs text-mudo">
-              Entregar até {dataCurta.format(new Date(r.necessidade.validade))}
+              Entregar até {dataCurta.format(new Date(r.expira_em))}
             </span>
           )}
         </div>

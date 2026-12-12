@@ -1,10 +1,20 @@
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { verificarInformante } from "./actions";
+import { VerCpf } from "./ver-cpf";
 import {
   alterarStatusLocal,
   alterarStatusNecessidade,
 } from "@/app/locais/actions";
-import { Etiqueta, botaoSecCls } from "@/components/ui";
+import {
+  Pagina,
+  Pilula,
+  Vazio,
+  botaoCls,
+  botaoSecCls,
+  cartaoCls,
+} from "@/components/ui";
+import { dataHora } from "@/lib/formato";
 import { getPerfil } from "@/lib/perfil";
 import { ORIGEM, SELO, TIPO_LOCAL } from "@/lib/rotulos";
 import { createClient } from "@/lib/supabase/server";
@@ -24,8 +34,50 @@ function Acao({
     <form action={action}>
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="status" value={status} />
-      <button className={`${botaoSecCls} px-3 py-1 text-sm`}>{children}</button>
+      <button className={`${botaoSecCls} min-h-10 px-4 text-[13px]`}>
+        {children}
+      </button>
     </form>
+  );
+}
+
+async function Pendentes() {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("listar_informantes_pendentes");
+  return (
+    <section className="flex flex-col gap-3">
+      <h2 className="text-lg font-bold text-tinta">
+        Informantes aguardando verificação
+      </h2>
+      {!data?.length && <Vazio titulo="Nenhum cadastro pendente." />}
+      {data?.map((i) => (
+        <article
+          key={i.r_user}
+          className={`${cartaoCls} flex flex-col gap-3 p-4`}
+        >
+          <div>
+            <p className="font-semibold text-tinta">{i.r_nome}</p>
+            <p className="text-sm text-mudo">
+              {i.r_telefone} · enviado em {dataHora(i.r_criado_em)}
+            </p>
+          </div>
+          <VerCpf user={i.r_user} />
+          <div className="grid grid-cols-2 gap-2">
+            {(["sim", "nao"] as const).map((v) => (
+              <form key={v} action={verificarInformante}>
+                <input type="hidden" name="user" value={i.r_user} />
+                <input type="hidden" name="aprovar" value={v} />
+                <button
+                  className={`${v === "sim" ? botaoCls : botaoSecCls} w-full`}
+                >
+                  {v === "sim" ? "Verificar e liberar" : "Recusar"}
+                </button>
+              </form>
+            ))}
+          </div>
+        </article>
+      ))}
+    </section>
   );
 }
 
@@ -50,17 +102,25 @@ async function Painel() {
 
   return (
     <>
-      <ul className="flex flex-col gap-4">
+      <Pendentes />
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-lg font-bold text-tinta">Todos os locais</h2>
+        {!locais?.length && <Vazio titulo="Nenhum local cadastrado." />}
         {(locais ?? []).map((l) => (
-          <li key={l.id} className="rounded border border-zinc-300 p-3">
-            <p className="font-medium">{l.nome}</p>
-            <p className="text-sm text-zinc-600">
+          <article key={l.id} className={`${cartaoCls} p-4`}>
+            <p className="text-base font-semibold text-tinta">{l.nome}</p>
+            <p className="text-sm text-mudo">
               {TIPO_LOCAL[l.tipo]} · por {l.autor_nome ?? "—"}
             </p>
-            <div className="my-1 flex flex-wrap gap-1">
-              <Etiqueta>{l.status}</Etiqueta>
-              <Etiqueta>{SELO[l.selo]}</Etiqueta>
-              <Etiqueta>{ORIGEM[l.origem]}</Etiqueta>
+            <div className="my-2 flex flex-wrap gap-1.5">
+              <Pilula tom={l.status === "ativo" ? "verde" : "vermelho"}>
+                {l.status}
+              </Pilula>
+              <Pilula>{SELO[l.selo]}</Pilula>
+              <Pilula tom={l.origem === "real" ? "verde" : "laranja"}>
+                {ORIGEM[l.origem]}
+              </Pilula>
             </div>
             <div className="flex flex-wrap gap-2">
               {l.status === "ativo" ? (
@@ -80,10 +140,13 @@ async function Painel() {
             </div>
             <ul className="mt-3 flex flex-col gap-2">
               {l.necessidades.map((n) => (
-                <li key={n.id} className="rounded bg-zinc-50 p-2 text-sm">
-                  {n.item} — {n.entregue}/{n.meta} · {n.status}
-                  {n.categoria === "medicamento" && " · medicamento (privado)"}
-                  <div className="mt-1 flex gap-2">
+                <li key={n.id} className="rounded-2xl bg-papel p-3 text-sm">
+                  <p className="font-medium text-tinta">
+                    {n.item} — {n.entregue}/{n.meta} · {n.status}
+                    {n.categoria === "medicamento" &&
+                      " · medicamento (privado)"}
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-2">
                     <Acao
                       action={alterarStatusNecessidade}
                       id={n.id}
@@ -104,15 +167,20 @@ async function Painel() {
                 </li>
               ))}
             </ul>
-          </li>
+          </article>
         ))}
-      </ul>
-      <section>
-        <h2 className="text-lg font-medium">Últimas ações registradas</h2>
-        <ul className="text-sm text-zinc-700">
+      </section>
+
+      <section className="flex flex-col gap-2">
+        <h2 className="text-lg font-bold text-tinta">
+          Últimas ações registradas
+        </h2>
+        <ul
+          className={`${cartaoCls} flex flex-col gap-1 p-4 text-sm text-texto`}
+        >
           {(auditoria ?? []).map((a) => (
             <li key={a.id}>
-              {new Date(a.em).toLocaleString("pt-BR")} · {a.acao} ({a.entidade})
+              {dataHora(a.em)} · {a.acao} ({a.entidade})
             </li>
           ))}
         </ul>
@@ -123,11 +191,17 @@ async function Painel() {
 
 export default function DefesaPage() {
   return (
-    <main className="mx-auto flex max-w-md flex-col gap-4 p-4">
-      <h1 className="text-2xl font-semibold">Defesa Civil</h1>
-      <Suspense fallback={<p className="text-sm">Carregando…</p>}>
+    <Pagina
+      titulo="Defesa Civil"
+      subtitulo="Pause, edite ou remova qualquer local ou pedido. Tudo fica registrado."
+    >
+      <Suspense
+        fallback={
+          <div className="h-48 animate-pulse rounded-[22px] bg-white" />
+        }
+      >
         <Painel />
       </Suspense>
-    </main>
+    </Pagina>
   );
 }

@@ -19,7 +19,7 @@ async function Reservas() {
   const { data } = await supabase
     .from("reservas")
     .select(
-      "id, quantidade, codigo, status, criado_em, necessidade:necessidades(item, validade, local:locais(nome, tipo))",
+      "id, quantidade, codigo, status, criado_em, expira_em, necessidade:necessidades(item, validade, local:locais(nome, tipo))",
     )
     .order("criado_em", { ascending: false });
 
@@ -32,9 +32,8 @@ async function Reservas() {
     localNome: r.necessidade?.local?.nome ?? "—",
     localTipo: r.necessidade?.local?.tipo ?? "",
     quando: dia.format(new Date(r.criado_em)),
-    entregarAte: r.necessidade
-      ? diaHora.format(new Date(r.necessidade.validade))
-      : null,
+    // A reserva vale 2 h (expira_em); depois disso o saldo volta ao pedido.
+    entregarAte: diaHora.format(new Date(r.expira_em)),
   }));
 
   return <ListaReservas reservas={reservas} />;
