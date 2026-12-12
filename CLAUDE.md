@@ -1,0 +1,35 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+@AGENTS.md
+
+## Comandos
+
+- `npm run dev` — servidor de desenvolvimento
+- `npm run lint` / `npm run format:check` / `npm run typecheck` — o CI roda os três, mais `npm test` e `npm run build`
+- `npm test` — Vitest (só `src/**/*.test.ts`, ambiente node); um arquivo: `npx vitest run src/lib/sum.test.ts`; um teste: `npx vitest run -t "nome"`
+- `npm run format` — aplica o Prettier
+
+`typecheck` chama `next typegen` antes do `tsc`: tipos como `LayoutProps` são gerados pelo Next, então `tsc` sozinho falha em checkout limpo.
+
+## Stack
+
+Next.js (App Router, `src/app`) + TypeScript + Tailwind v4 + Vitest + Prettier. Alias `@/*` aponta para `src/*` (também configurado em `vitest.config.ts`). Banco/auth previstos: Supabase. Deploy: Vercel.
+
+## Fluxo do repositório
+
+- A `main` é protegida por ruleset: nada de push direto; só PR com squash merge e histórico linear.
+- Checks obrigatórios (nomes exatos): `ci`, `CodeQL`, `pr-title`, `Vercel`. Cada PR precisa de 1 aprovação (admin tem bypass via PR). A branch precisa estar atualizada com a `main` para mergear.
+- O título do PR segue Conventional Commits (`feat:`, `fix:`, `chore:`...), pois vira a mensagem do squash.
+- Release (CD): tag `vX.Y.Z` dispara `release.yml`; o job de release espera aprovação do environment `production`. Tags `v*` são imutáveis, então corrija com uma nova versão.
+- Regras detalhadas: `docs/GOVERNANCA.md`.
+
+## Autenticação (Supabase)
+
+- Login/cadastro por e-mail e senha: `src/app/login` (server actions em `actions.ts`), `/conta` é a área logada e `/auth/callback` troca o `code` do link de confirmação por sessão.
+- `src/proxy.ts` (convenção `proxy`, não `middleware`) renova a sessão e manda anônimos para `/login`. Rotas públicas ficam em `PUBLIC_PATHS` em `src/lib/supabase/proxy.ts`; qualquer rota nova é protegida por padrão.
+- Use sempre `supabase.auth.getUser()` no servidor; `getSession()` não valida o token.
+- `cacheComponents` está ligado: leitura de `cookies()`/`headers()` (inclusive via cliente Supabase do servidor) precisa ficar dentro de `<Suspense>`, senão o `next build` falha.
+- Config do Supabase como código em `supabase/config.jsonc`: `npx supabase config diff --remote=<ref>` antes de `config push`. Site URL e redirects de produção/preview/local ficam ali.
+- Variáveis: `.env.example` lista o que é necessário. Chave anon é pública (exige RLS nas tabelas); senha do banco e `service_role` nunca vão para a Vercel nem para o repositório.
