@@ -1,4 +1,9 @@
-import { AcessoNegado, panoramaDefesaCivil } from "@/lib/ia";
+import {
+  AcessoNegado,
+  panoramaDefesaCivil,
+  resumoCurto,
+  textoPorRegras,
+} from "@/lib/ia";
 import { Pilula, cartaoCls } from "@/components/ui";
 
 /** "Região de Escola X (simulado)" → "Escola X": a pílula já diz que é simulado. */
@@ -31,6 +36,8 @@ export async function PanoramaIA() {
     );
   }
   const { saida, explicacao, origem } = resultado;
+  // Topo: até 3 frases (IA ou regras). Todos os números ficam na tabela e no texto completo.
+  const resumo = origem === "ia" ? explicacao : resumoCurto(saida);
 
   return (
     <section className={`${cartaoCls} flex flex-col gap-3 p-4`}>
@@ -44,6 +51,10 @@ export async function PanoramaIA() {
             : "Resumo automático por regras"}
         </span>
       </header>
+
+      <p className="text-[15px] leading-relaxed text-tinta">
+        {limparResumo(resumo)}
+      </p>
 
       {saida.zonas.length > 0 && (
         <div className="-mx-1 overflow-x-auto px-1">
@@ -59,34 +70,56 @@ export async function PanoramaIA() {
               </tr>
             </thead>
             <tbody>
-              {saida.zonas.map((z) => (
-                <tr key={z.nome} className="border-t border-linha">
+              {saida.zonas.map((z, i) => (
+                <tr key={i} className="border-t border-linha align-top">
                   <td className="py-1.5 pr-2">
-                    {nomeZona(z.nome)}
-                    {z.simulado && (
-                      <span className="ml-1.5 inline-block align-middle">
-                        <Pilula tom="laranja">simulado</Pilula>
+                    {z.criticos.length ? (
+                      <details>
+                        <summary className="flex min-h-11 cursor-pointer flex-wrap items-center gap-1.5 font-medium">
+                          {nomeZona(z.nome)}
+                          {z.simulado && (
+                            <Pilula tom="laranja">simulado</Pilula>
+                          )}
+                        </summary>
+                        <p className="mt-1 text-xs text-mudo">Mais urgente:</p>
+                        <ul className="mb-1 list-disc pl-4 text-xs text-texto">
+                          {z.criticos.map((c) => (
+                            <li key={`${c.item}-${c.local}`}>
+                              {c.item}: faltam {c.falta} · {nomeZona(c.local)}
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    ) : (
+                      <span className="flex min-h-11 flex-wrap items-center gap-1.5">
+                        {nomeZona(z.nome)}
+                        {z.simulado && <Pilula tom="laranja">simulado</Pilula>}
                       </span>
                     )}
                   </td>
-                  <td>{z.locais}</td>
-                  <td>{z.pedidosAbertos}</td>
-                  <td>{z.percentualAtendido}%</td>
-                  <td>{z.vencendo24h}</td>
-                  <td>{z.pedidosMedicamento}</td>
+                  <td className="py-3">{z.locais}</td>
+                  <td className="py-3">{z.pedidosAbertos}</td>
+                  <td className="py-3">{z.percentualAtendido}%</td>
+                  <td className="py-3">{z.vencendo24h}</td>
+                  <td className="py-3">{z.pedidosMedicamento}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       )}
+      {saida.zonas.some((z) => z.criticos.length) && (
+        <p className="-mt-1 text-xs text-mudo">
+          Toque no nome da zona para ver os itens mais urgentes.
+        </p>
+      )}
 
       <details>
         <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-azul">
-          Ver detalhes
+          Ver texto completo por zona
         </summary>
         <p className="text-sm whitespace-pre-line text-texto">
-          {limparResumo(explicacao)}
+          {limparResumo(textoPorRegras(saida))}
         </p>
       </details>
 
