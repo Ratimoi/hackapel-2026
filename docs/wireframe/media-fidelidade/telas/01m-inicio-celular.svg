@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="940" viewBox="0 0 900 940" font-family="'Segoe UI', Arial, sans-serif">
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker></defs>
+<rect width="900" height="940" fill="#ffffff"/>
+<text font-size="22" fill="#222222" font-weight="700"><tspan x="20.0" y="36.9">1m · Início no celular</tspan></text>
+<text font-size="13" fill="#666"><tspan x="20.0" y="56.4">Rota /  ·  celular (390 px)  ·  painel vira gaveta embaixo</tspan></text>
+<rect x="28.0" y="68.0" width="414.0" height="844.0" rx="40.0" fill="#d6d6d6" stroke="#222222" stroke-width="2"/>
+<rect x="40.0" y="80.0" width="390.0" height="820.0" rx="28.0" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<rect x="40.0" y="110.0" width="390.0" height="760.0" rx="0.0" fill="#f2f2f2" stroke="#555555" stroke-width="1.5"/>
+<polyline points="40.0,110.0 430.0,870.0" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<polyline points="430.0,110.0 40.0,870.0" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<text font-size="13" fill="#777" text-anchor="middle"><tspan x="235.0" y="342.4">MAPA</tspan></text>
+<circle cx="120.0" cy="280.0" r="11" fill="#d6d6d6" stroke="#555555" stroke-width="1.5"/>
+<circle cx="240.0" cy="380.0" r="11" fill="#d6d6d6" stroke="#555555" stroke-width="1.5"/>
+<circle cx="340.0" cy="290.0" r="11" fill="#d6d6d6" stroke="#555555" stroke-width="1.5"/>
+<circle cx="190.0" cy="460.0" r="11" fill="#d6d6d6" stroke="#555555" stroke-width="1.5"/>
+<rect x="54.0" y="120.0" width="20.0" height="20.0" rx="5.0" fill="#d6d6d6" stroke="#555555" stroke-width="1.5"/>
+<text font-size="15" fill="#222222" font-weight="700"><tspan x="80.0" y="135.2">Pelotas Resiliente</tspan></text>
+<rect x="346.0" y="116.0" width="70.0" height="30.0" rx="15.0" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="381.0" y="135.0">Entrar</tspan></text>
+<rect x="54.0" y="156.0" width="362.0" height="64.0" rx="20.0" fill="#f2f2f2" stroke="#555555" stroke-width="1.5"/>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="235.0" y="177.9">Doar itens · Doar tempo · Receber</tspan></text>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="235.0" y="203.9">Transparência</tspan></text>
+<rect x="230.0" y="232.0" width="186.0" height="36.0" rx="18.0" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="323.0" y="254.0">Perguntar ao assistente</tspan></text>
+<rect x="50.0" y="510.0" width="370.0" height="370.0" rx="24.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text font-size="17" fill="#222222" font-weight="700"><tspan x="66.0" y="542.1">Como você quer ajudar?</tspan></text>
+<rect x="66.0" y="556.0" width="165.0" height="40.0" rx="20.0" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="148.5" y="580.3">Doar itens</tspan></text>
+<rect x="239.0" y="556.0" width="165.0" height="40.0" rx="20.0" fill="#ffffff" stroke="#aaaaaa" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#888888" text-anchor="middle" font-weight="700"><tspan x="321.5" y="580.3">Doar tempo</tspan></text>
+<rect x="66.0" y="606.0" width="180.0" height="30.0" rx="15.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="11.5" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="156.0" y="624.8">Ordenar por perto de mim</tspan></text>
+<rect x="66.0" y="646.0" width="338.0" height="40.0" rx="10.0" fill="#f2f2f2" stroke="#999" stroke-width="1.5"/>
+<text font-size="13" fill="#777"><tspan x="78.0" y="670.3">Buscar locais, ruas ou itens</tspan></text>
+<rect x="66.0" y="696.0" width="64.7" height="21.5" rx="10.8" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="98.3" y="710.9">Todos 6</tspan></text>
+<rect x="138.7" y="696.0" width="78.0" height="21.5" rx="10.8" fill="#d6d6d6" stroke="#999" stroke-width="1.5"/>
+<text font-size="11.5" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="177.7" y="710.9">Urgente 2</tspan></text>
+<rect x="224.7" y="696.0" width="104.7" height="21.5" rx="10.8" fill="#d6d6d6" stroke="#999" stroke-width="1.5"/>
+<text font-size="11.5" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="277.1" y="710.9">Confirmados 4</tspan></text>
+<text font-size="14" fill="#222222" font-weight="700"><tspan x="66.0" y="745.3">Precisam agora</tspan></text>
+<polyline points="66.0,758.0 404.0,758.0" fill="none" stroke="#ccc" stroke-width="1"/>
+<rect x="68.0" y="768.0" width="28.0" height="28.0" rx="8.0" fill="#d6d6d6" stroke="#555555" stroke-width="1.5"/>
+<text font-size="13" fill="#222222" font-weight="700"><tspan x="106.0" y="778.4">Escola Ferreira Vianna</tspan></text>
+<text font-size="11" fill="#666"><tspan x="106.0" y="795.5">Ponto de coleta · Água 40/100 · urgente</tspan></text>
+<polyline points="66.0,814.0 404.0,814.0" fill="none" stroke="#ccc" stroke-width="1"/>
+<rect x="68.0" y="824.0" width="28.0" height="28.0" rx="8.0" fill="#d6d6d6" stroke="#555555" stroke-width="1.5"/>
+<text font-size="13" fill="#222222" font-weight="700"><tspan x="106.0" y="834.4">Salão Comunitário Navegantes</tspan></text>
+<text font-size="11" fill="#666"><tspan x="106.0" y="851.5">Alojamento · Cobertores 12/50</tspan></text>
+<rect x="480.0" y="90.0" width="380.0" height="31.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="514.0" y="110.3">O menu quebra em duas linhas no celular.</tspan></text>
+<circle cx="496.0" cy="105.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="496.0" y="108.4">1</tspan></text>
+<circle cx="416.0" cy="188.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="416.0" y="191.4">1</tspan></text>
+<rect x="480.0" y="133.0" width="380.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="514.0" y="153.3">Abre o assistente de IA (mesmo chat do desktop,</tspan><tspan x="514.0" y="170.2">sobre o mapa).</tspan></text>
+<circle cx="496.0" cy="148.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="496.0" y="151.4">2</tspan></text>
+<circle cx="230.0" cy="250.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="230.0" y="253.4">2</tspan></text>
+<rect x="480.0" y="193.0" width="380.0" height="65.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="514.0" y="213.3">Painel &quot;Como você quer ajudar?&quot; vira gaveta na parte</tspan><tspan x="514.0" y="230.2">de baixo (até 45% da tela); a lista rola dentro</tspan><tspan x="514.0" y="247.2">dela.</tspan></text>
+<circle cx="496.0" cy="208.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="496.0" y="211.4">3</tspan></text>
+<circle cx="410.0" cy="540.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="410.0" y="543.4">3</tspan></text>
+<rect x="480.0" y="270.0" width="380.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="514.0" y="290.4">O mapa fica atrás, em tela cheia. Tocar num local</tspan><tspan x="514.0" y="307.2">abre o cartão no topo.</tspan></text>
+<circle cx="496.0" cy="285.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="496.0" y="288.4">4</tspan></text>
+<circle cx="260.0" cy="380.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="260.0" y="383.4">4</tspan></text>
+</svg>

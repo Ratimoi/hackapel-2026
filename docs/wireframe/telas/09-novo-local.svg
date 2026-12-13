@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="900" viewBox="0 0 1660 900" font-family="'Segoe UI', Arial, sans-serif">
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker></defs>
+<rect width="1660" height="900" fill="#ffffff"/>
+<text font-size="22" fill="#222222" font-weight="700"><tspan x="20.0" y="36.9">9 · Novo local (com foto)</tspan></text>
+<text font-size="13" fill="#666"><tspan x="20.0" y="56.4">Pelo &quot;+&quot; do topo · informante, coordenação ou Defesa Civil</tspan></text>
+<rect x="20.0" y="70.0" width="1280.0" height="800.0" rx="6.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<rect x="20.0" y="70.0" width="1280.0" height="32.0" rx="6.0" fill="#d6d6d6" stroke="#222222" stroke-width="2"/>
+<circle cx="36.0" cy="86.0" r="5" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<circle cx="52.0" cy="86.0" r="5" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<circle cx="68.0" cy="86.0" r="5" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<rect x="100.0" y="77.0" width="420.0" height="18.0" rx="9.0" fill="#ffffff" stroke="#999" stroke-width="1.5"/>
+<text font-size="11" fill="#666"><tspan x="112.0" y="89.5">/informante/novo</tspan></text>
+<rect x="20.0" y="102.0" width="1280.0" height="768.0" rx="0.0" fill="#f2f2f2" stroke="#f2f2f2" stroke-width="1.5"/>
+<rect x="40.0" y="118.0" width="22.0" height="22.0" rx="6.0" fill="#d6d6d6" stroke="#555555" stroke-width="1.5"/>
+<text font-size="16" fill="#222222" font-weight="700"><tspan x="70.0" y="135.2">AjudaAI</tspan></text>
+<rect x="331.4" y="112.0" width="657.1" height="36.0" rx="18.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="386.9" y="134.9">Doar itens</tspan></text>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="485.9" y="134.9">Doar tempo</tspan></text>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="574.0" y="134.9">Receber</tspan></text>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="673.0" y="134.9">Transparência</tspan></text>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="801.2" y="134.9">Minhas reservas</tspan></text>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="925.8" y="134.9">Defesa Civil</tspan></text>
+<rect x="1130.0" y="112.0" width="150.0" height="36.0" rx="18.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<circle cx="1150.0" cy="130.0" r="12" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="12" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="1150.0" y="133.4">i</tspan></text>
+<circle cx="1180.0" cy="130.0" r="12" fill="#4a4a4a" stroke="#555555" stroke-width="1.5"/>
+<text font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1180.0" y="134.3">+</tspan></text>
+<circle cx="1210.0" cy="130.0" r="12" fill="#d6d6d6" stroke="#555555" stroke-width="1.5"/>
+<text font-size="12" fill="#222222"><tspan x="1240.0" y="134.4">Sair</tspan></text>
+<text font-size="26" fill="#222222" font-weight="700"><tspan x="360.0" y="192.7">Novo local</tspan></text>
+<rect x="360.0" y="210.0" width="460.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="360.0" y="244.0" width="600.0" height="450.0" rx="24.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<rect x="380.0" y="264.0" width="170.0" height="24.0" rx="12.0" fill="#4a4a4a" stroke="#555555" stroke-width="1.5"/>
+<rect x="558.0" y="264.0" width="170.0" height="24.0" rx="12.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<rect x="736.0" y="264.0" width="170.0" height="24.0" rx="12.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<rect x="380.0" y="304.0" width="560.0" height="40.0" rx="10.0" fill="#f2f2f2" stroke="#999" stroke-width="1.5"/>
+<text font-size="12" fill="#777"><tspan x="392.0" y="328.0">Nome</tspan></text>
+<rect x="380.0" y="354.0" width="420.0" height="40.0" rx="10.0" fill="#f2f2f2" stroke="#999" stroke-width="1.5"/>
+<text font-size="12" fill="#777"><tspan x="392.0" y="378.0">Endereço</tspan></text>
+<rect x="810.0" y="354.0" width="130.0" height="40.0" rx="10.0" fill="#f2f2f2" stroke="#999" stroke-width="1.5"/>
+<text font-size="12" fill="#777"><tspan x="822.0" y="378.0">Bairro</tspan></text>
+<rect x="380.0" y="406.0" width="240.0" height="36.0" rx="18.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="12" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="500.0" y="428.0">Usar minha localização</tspan></text>
+<rect x="380.0" y="458.0" width="560.0" height="44.0" rx="10.0" fill="#f2f2f2" stroke="#999" stroke-width="1.5"/>
+<text font-size="12" fill="#777"><tspan x="392.0" y="484.0">Foto do local (obrigatória)</tspan></text>
+<rect x="380.0" y="512.0" width="560.0" height="40.0" rx="12.0" fill="#f2f2f2" stroke="#999" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="12" fill="#222222" font-weight="700"><tspan x="394.0" y="533.4">Fotografe o lugar e o que falta. Evite rostos e placas.</tspan></text>
+<rect x="380.0" y="568.0" width="16.0" height="16.0" rx="3.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="13" fill="#222222"><tspan x="404.0" y="580.4">Confirmo: sem rostos nem placas de carro</tspan></text>
+<rect x="380.0" y="600.0" width="440.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="380.0" y="626.0" width="560.0" height="48.0" rx="24.0" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="660.0" y="654.6">Criar local</tspan></text>
+<rect x="1330.0" y="70.0" width="300.0" height="65.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="90.3">Tipo: ponto de coleta · alojamento · área</tspan><tspan x="1364.0" y="107.2">em recuperação (define a bolinha C · A ·</tspan><tspan x="1364.0" y="124.2">R).</tspan></text>
+<circle cx="1346.0" cy="85.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="88.4">1</tspan></text>
+<circle cx="904.0" cy="276.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="904.0" y="279.4">1</tspan></text>
+<rect x="1330.0" y="147.0" width="300.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="167.3">Bairro obrigatório em alojamento: o</tspan><tspan x="1364.0" y="184.2">público vê só o bairro.</tspan></text>
+<circle cx="1346.0" cy="162.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="165.4">2</tspan></text>
+<circle cx="940.0" cy="374.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="940.0" y="377.4">2</tspan></text>
+<rect x="1330.0" y="207.0" width="300.0" height="65.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="227.3">Aviso + confirmação obrigatória. A foto é</tspan><tspan x="1364.0" y="244.2">regravada no navegador: perde GPS, data e</tspan><tspan x="1364.0" y="261.1">modelo.</tspan></text>
+<circle cx="1346.0" cy="222.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="225.4">3</tspan></text>
+<circle cx="940.0" cy="532.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="940.0" y="535.4">3</tspan></text>
+<rect x="1330.0" y="284.0" width="300.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="304.4">Quem cria vira coordenador. O local entra</tspan><tspan x="1364.0" y="321.2">no mapa ao abrir o primeiro pedido.</tspan></text>
+<circle cx="1346.0" cy="299.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="302.4">4</tspan></text>
+<circle cx="940.0" cy="650.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="940.0" y="653.4">4</tspan></text>
+</svg>

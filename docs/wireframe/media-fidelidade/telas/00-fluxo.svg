@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="900" viewBox="0 0 1660 900" font-family="'Segoe UI', Arial, sans-serif">
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker></defs>
+<rect width="1660" height="900" fill="#ffffff"/>
+<text font-size="22" fill="#222222" font-weight="700"><tspan x="20.0" y="36.9">Fluxo — do mapa até a entrega confirmada</tspan></text>
+<text font-size="13" fill="#666"><tspan x="20.0" y="56.4">Setas = o que a pessoa toca. Números = telas deste wireframe.</tspan></text>
+<rect x="40.0" y="120.0" width="330.0" height="150.0" rx="10.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<circle cx="64.0" cy="144.0" r="14" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="64.0" y="147.3">1</tspan></text>
+<text font-size="15" fill="#222222" font-weight="700"><tspan x="88.0" y="148.2">Início: mapa</tspan></text>
+<text font-size="12.5" fill="#444"><tspan x="56.0" y="181.9">Escolhe um local no mapa ou em &quot;Precisam</tspan><tspan x="56.0" y="198.1">agora&quot;.</tspan></text>
+<rect x="450.0" y="120.0" width="330.0" height="150.0" rx="10.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<circle cx="474.0" cy="144.0" r="14" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="474.0" y="147.3">2</tspan></text>
+<text font-size="15" fill="#222222" font-weight="700"><tspan x="498.0" y="148.2">Detalhe do local</tspan></text>
+<text font-size="12.5" fill="#444"><tspan x="466.0" y="181.9">Vê o que falta, o selo de confiança e a</tspan><tspan x="466.0" y="198.1">barra de cada pedido.</tspan></text>
+<rect x="860.0" y="120.0" width="330.0" height="150.0" rx="10.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<circle cx="884.0" cy="144.0" r="14" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="884.0" y="147.3">3</tspan></text>
+<text font-size="15" fill="#222222" font-weight="700"><tspan x="908.0" y="148.2">Reservar</tspan></text>
+<text font-size="12.5" fill="#444"><tspan x="876.0" y="181.9">Escolhe a quantidade (até o saldo).</tspan></text>
+<rect x="1270.0" y="120.0" width="330.0" height="150.0" rx="10.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<circle cx="1294.0" cy="144.0" r="14" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1294.0" y="147.3">4</tspan></text>
+<text font-size="15" fill="#222222" font-weight="700"><tspan x="1318.0" y="148.2">QR + código de 6 dígitos</tspan></text>
+<text font-size="12.5" fill="#444"><tspan x="1286.0" y="181.9">Leva a doação ao local e mostra o QR.</tspan></text>
+<rect x="40.0" y="420.0" width="330.0" height="150.0" rx="16.0" fill="#ffffff" stroke="#222222" stroke-width="2" stroke-dasharray="6 4"/>
+<text font-size="15" fill="#222222" font-weight="700"><tspan x="56.0" y="448.2">Assistente de IA</tspan></text>
+<text font-size="12.5" fill="#444"><tspan x="56.0" y="481.9">&quot;Quero ajudar com meu tempo&quot; → responde</tspan><tspan x="56.0" y="498.1">em passos: &quot;Toque em Doar tempo&quot;.</tspan></text>
+<rect x="450.0" y="420.0" width="330.0" height="150.0" rx="10.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<circle cx="474.0" cy="444.0" r="14" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="474.0" y="447.4">5</tspan></text>
+<text font-size="15" fill="#222222" font-weight="700"><tspan x="498.0" y="448.2">Doar tempo</tspan></text>
+<text font-size="12.5" fill="#444"><tspan x="466.0" y="481.9">Escolhe uma tarefa com vagas e reserva.</tspan><tspan x="466.0" y="498.1">(planejada)</tspan></text>
+<rect x="860.0" y="420.0" width="330.0" height="150.0" rx="10.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text font-size="15" fill="#222222" font-weight="700"><tspan x="876.0" y="448.2">QR de check-in da vaga</tspan></text>
+<text font-size="12.5" fill="#444"><tspan x="876.0" y="481.9">Mostra no local, como na doação.</tspan></text>
+<rect x="1270.0" y="420.0" width="330.0" height="150.0" rx="10.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<circle cx="1294.0" cy="444.0" r="14" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1294.0" y="447.4">6</tspan></text>
+<text font-size="15" fill="#222222" font-weight="700"><tspan x="1318.0" y="448.2">Receber (coordenador)</tspan></text>
+<text font-size="12.5" fill="#444"><tspan x="1286.0" y="481.9">Escaneia o QR ou digita o código e</tspan><tspan x="1286.0" y="498.1">confirma.</tspan></text>
+<rect x="1270.0" y="690.0" width="330.0" height="150.0" rx="40.0" fill="#d6d6d6" stroke="#222222" stroke-width="2"/>
+<text font-size="15" fill="#222222" font-weight="700"><tspan x="1286.0" y="718.2">Meta avança</tspan></text>
+<text font-size="12.5" fill="#444"><tspan x="1286.0" y="751.9">Bateu a meta, venceu ou foi pausado: o</tspan><tspan x="1286.0" y="768.1">item some do mapa e da lista.</tspan></text>
+<rect x="40.0" y="690.0" width="330.0" height="150.0" rx="10.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<circle cx="64.0" cy="714.0" r="14" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="64.0" y="717.4">7</tspan></text>
+<text font-size="15" fill="#222222" font-weight="700"><tspan x="88.0" y="718.2">Defesa Civil</tspan></text>
+<text font-size="12.5" fill="#444"><tspan x="56.0" y="751.9">Panorama por zona e sinais da IA; pausa</tspan><tspan x="56.0" y="768.1">ou remove qualquer item.</tspan></text>
+<polyline points="370.0,195.0 450.0,195.0" fill="none" stroke="#222222" stroke-width="2" marker-end="url(#ponta)"/>
+<text font-size="11.5" fill="#333" text-anchor="middle"><tspan x="410.0" y="171.9">toca no local</tspan></text>
+<text font-size="11" fill="#555" text-anchor="middle"><tspan x="410.0" y="213.4">&quot;Ver o que</tspan><tspan x="410.0" y="227.8">falta e reservar&quot;</tspan></text>
+<polyline points="780.0,195.0 860.0,195.0" fill="none" stroke="#222222" stroke-width="2" marker-end="url(#ponta)"/>
+<text font-size="11.5" fill="#333" text-anchor="middle"><tspan x="820.0" y="185.9">&quot;Reservar&quot;</tspan></text>
+<polyline points="1190.0,195.0 1270.0,195.0" fill="none" stroke="#222222" stroke-width="2" marker-end="url(#ponta)"/>
+<text font-size="11.5" fill="#333" text-anchor="middle"><tspan x="1230.0" y="165.9">&quot;Reservar N</tspan><tspan x="1230.0" y="180.9">e gerar QR&quot;</tspan></text>
+<polyline points="1435.0,270.0 1435.0,420.0" fill="none" stroke="#222222" stroke-width="2" marker-end="url(#ponta)"/>
+<text font-size="11.5" fill="#333" text-anchor="middle"><tspan x="1435.0" y="335.9"></tspan></text>
+<text font-size="11.5" fill="#333"><tspan x="1447.0" y="330.9">no local, o coordenador</tspan><tspan x="1447.0" y="345.9">escaneia o QR</tspan></text>
+<polyline points="205.0,270.0 205.0,420.0" fill="none" stroke="#222222" stroke-width="2" marker-end="url(#ponta)"/>
+<text font-size="11.5" fill="#333" text-anchor="middle"><tspan x="205.0" y="335.9"></tspan></text>
+<text font-size="11.5" fill="#333"><tspan x="217.0" y="330.9">botão &quot;Perguntar</tspan><tspan x="217.0" y="345.9">ao assistente&quot;</tspan></text>
+<polyline points="370.0,495.0 450.0,495.0" fill="none" stroke="#222222" stroke-width="2" marker-end="url(#ponta)"/>
+<text font-size="11.5" fill="#333" text-anchor="middle"><tspan x="410.0" y="485.9">&quot;Doar tempo&quot;</tspan></text>
+<polyline points="780.0,495.0 860.0,495.0" fill="none" stroke="#222222" stroke-width="2" marker-end="url(#ponta)"/>
+<text font-size="11.5" fill="#333" text-anchor="middle"><tspan x="820.0" y="485.9">&quot;Reservar vaga&quot;</tspan></text>
+<polyline points="1190.0,495.0 1270.0,495.0" fill="none" stroke="#222222" stroke-width="2" marker-end="url(#ponta)"/>
+<text font-size="11.5" fill="#333" text-anchor="middle"><tspan x="1230.0" y="465.9">check-in</tspan><tspan x="1230.0" y="480.9">por QR</tspan></text>
+<polyline points="1435.0,570.0 1435.0,690.0" fill="none" stroke="#222222" stroke-width="2" marker-end="url(#ponta)"/>
+<text font-size="11.5" fill="#333" text-anchor="middle"><tspan x="1435.0" y="620.9"></tspan></text>
+<text font-size="11.5" fill="#333"><tspan x="1447.0" y="612.9">&quot;Confirmar entrega&quot;</tspan></text>
+<polyline points="370.0,765.0 1270.0,765.0" fill="none" stroke="#222222" stroke-width="2" marker-end="url(#ponta)"/>
+<text font-size="11.5" fill="#333" text-anchor="middle"><tspan x="820.0" y="755.9">&quot;Pausar&quot; / &quot;Remover&quot;</tspan></text>
+<polyline points="1600.0,765.0 1646.0,765.0 1646.0,96.0 205.0,96.0 205.0,120.0" fill="none" stroke="#666" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#ponta)"/>
+<text font-size="11.5" fill="#555" text-anchor="middle"><tspan x="830.0" y="90.9">o mapa e a lista se atualizam (item atendido some)</tspan></text>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="900" viewBox="0 0 1660 900" font-family="'Segoe UI', Arial, sans-serif">
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker></defs>
+<rect width="1660" height="900" fill="#ffffff"/>
+<text font-size="22" fill="#222222" font-weight="700"><tspan x="20.0" y="36.9">11 · Transparência</tspan></text>
+<text font-size="13" fill="#666"><tspan x="20.0" y="56.4">Público · o que foi pedido e entregue em cada local, sem dados pessoais</tspan></text>
+<rect x="20.0" y="70.0" width="1280.0" height="800.0" rx="6.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<rect x="20.0" y="70.0" width="1280.0" height="32.0" rx="6.0" fill="#d6d6d6" stroke="#222222" stroke-width="2"/>
+<circle cx="36.0" cy="86.0" r="5" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<circle cx="52.0" cy="86.0" r="5" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<circle cx="68.0" cy="86.0" r="5" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<rect x="100.0" y="77.0" width="420.0" height="18.0" rx="9.0" fill="#ffffff" stroke="#999" stroke-width="1.5"/>
+<text font-size="11" fill="#666"><tspan x="112.0" y="89.5">/transparencia</tspan></text>
+<rect x="20.0" y="102.0" width="1280.0" height="768.0" rx="0.0" fill="#f2f2f2" stroke="#f2f2f2" stroke-width="1.5"/>
+<rect x="40.0" y="118.0" width="22.0" height="22.0" rx="6.0" fill="#d6d6d6" stroke="#555555" stroke-width="1.5"/>
+<text font-size="16" fill="#222222" font-weight="700"><tspan x="70.0" y="135.2">AjudaAI</tspan></text>
+<rect x="456.0" y="112.0" width="408.0" height="36.0" rx="18.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="511.5" y="134.9">Doar itens</tspan></text>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="610.5" y="134.9">Doar tempo</tspan></text>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="698.5" y="134.9">Receber</tspan></text>
+<rect x="737.1" y="116.0" width="120.9" height="28.0" rx="14.0" fill="#d6d6d6" stroke="#222222" stroke-width="1.5"/>
+<text font-size="12.5" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="797.6" y="134.9">Transparência</tspan></text>
+<rect x="1160.0" y="112.0" width="120.0" height="36.0" rx="18.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<circle cx="1180.0" cy="130.0" r="12" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="12" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="1180.0" y="133.4">i</tspan></text>
+<rect x="1200.0" y="116.0" width="72.0" height="28.0" rx="14.0" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1236.0" y="134.0">Entrar</tspan></text>
+<text font-size="26" fill="#222222" font-weight="700"><tspan x="330.0" y="196.7">Transparência</tspan></text>
+<rect x="330.0" y="214.0" width="520.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="330.0" y="244.0" width="212.0" height="80.0" rx="16.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="24" fill="#222222" font-weight="700"><tspan x="346.0" y="278.8">000</tspan></text>
+<rect x="346.0" y="294.0" width="150.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="554.0" y="244.0" width="212.0" height="80.0" rx="16.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="24" fill="#222222" font-weight="700"><tspan x="570.0" y="278.8">000</tspan></text>
+<rect x="570.0" y="294.0" width="150.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="778.0" y="244.0" width="212.0" height="80.0" rx="16.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="24" fill="#222222" font-weight="700"><tspan x="794.0" y="278.8">000</tspan></text>
+<rect x="794.0" y="294.0" width="150.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="330.0" y="344.0" width="660.0" height="128.0" rx="18.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<rect x="346.0" y="360.0" width="260.0" height="14.0" rx="7.0" fill="#a9a9a9" stroke="#a9a9a9" stroke-width="1"/>
+<rect x="790.0" y="358.0" width="184.0" height="20.0" rx="10.0" fill="#f2f2f2" stroke="#555555" stroke-width="1.5"/>
+<rect x="346.0" y="386.0" width="140.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="346.0" y="414.0" width="628.0" height="9.0" rx="4.0" fill="#ffffff" stroke="#999" stroke-width="1.5"/>
+<rect x="346.0" y="414.0" width="251.2" height="9.0" rx="4.0" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<rect x="597.2" y="414.0" width="0.0" height="9.0" rx="0.0" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="1.5"/>
+<rect x="346.0" y="436.0" width="200.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="330.0" y="484.0" width="660.0" height="128.0" rx="18.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<rect x="346.0" y="500.0" width="260.0" height="14.0" rx="7.0" fill="#a9a9a9" stroke="#a9a9a9" stroke-width="1"/>
+<rect x="790.0" y="498.0" width="184.0" height="20.0" rx="10.0" fill="#f2f2f2" stroke="#555555" stroke-width="1.5"/>
+<rect x="346.0" y="526.0" width="140.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="346.0" y="554.0" width="628.0" height="9.0" rx="4.0" fill="#ffffff" stroke="#999" stroke-width="1.5"/>
+<rect x="346.0" y="554.0" width="251.2" height="9.0" rx="4.0" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<rect x="597.2" y="554.0" width="0.0" height="9.0" rx="0.0" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="1.5"/>
+<rect x="346.0" y="576.0" width="200.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="330.0" y="624.0" width="660.0" height="128.0" rx="18.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<rect x="346.0" y="640.0" width="260.0" height="14.0" rx="7.0" fill="#a9a9a9" stroke="#a9a9a9" stroke-width="1"/>
+<rect x="790.0" y="638.0" width="184.0" height="20.0" rx="10.0" fill="#f2f2f2" stroke="#555555" stroke-width="1.5"/>
+<rect x="346.0" y="666.0" width="140.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="346.0" y="694.0" width="628.0" height="9.0" rx="4.0" fill="#ffffff" stroke="#999" stroke-width="1.5"/>
+<rect x="346.0" y="694.0" width="251.2" height="9.0" rx="4.0" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<rect x="597.2" y="694.0" width="0.0" height="9.0" rx="0.0" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="1.5"/>
+<rect x="346.0" y="716.0" width="200.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="1330.0" y="70.0" width="300.0" height="31.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="90.3">Totais: pedidos, entregues, locais.</tspan></text>
+<circle cx="1346.0" cy="85.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="88.4">1</tspan></text>
+<circle cx="982.0" cy="284.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="982.0" y="287.4">1</tspan></text>
+<rect x="1330.0" y="113.0" width="300.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="133.3">Pílula de origem em todo dado: simulado,</tspan><tspan x="1364.0" y="150.2">aguardando ou verificado (com fonte).</tspan></text>
+<circle cx="1346.0" cy="128.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="131.4">2</tspan></text>
+<circle cx="974.0" cy="368.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="974.0" y="371.4">2</tspan></text>
+<rect x="1330.0" y="173.0" width="300.0" height="31.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="193.3">Entregue em relação à meta, por local.</tspan></text>
+<circle cx="1346.0" cy="188.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="191.4">3</tspan></text>
+<circle cx="974.0" cy="424.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="974.0" y="427.4">3</tspan></text>
+</svg>
