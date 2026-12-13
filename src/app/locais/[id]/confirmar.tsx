@@ -2,9 +2,9 @@
 
 import { useActionState, useState } from "react";
 import { confirmarComunidade } from "../actions";
-import { Aviso, Campo, botaoCls, botaoSecCls, inputCls } from "@/components/ui";
+import { Aviso, botaoCls, botaoSecCls } from "@/components/ui";
 import type { FormState } from "@/lib/form";
-import { createClient } from "@/lib/supabase/client";
+import { CampoFoto, enviarFoto } from "@/components/foto";
 
 type Posicao = { lat: number; lng: number; precisao: number };
 
@@ -26,35 +26,10 @@ export function ConfirmarComunidade({
   const [state, action, pending] = useActionState(
     async (prev: FormState, formData: FormData): Promise<FormState> => {
       if (!posicao) return { error: "Use sua localização antes de confirmar." };
-      // Mesmo caminho do cadastro de local: a foto sobe direto do navegador
-      // (o corpo da server action tem limite de 1 MB). Vai para o bucket
-      // privado, na pasta de quem confirma, como a RPC exige.
-      const arquivo = formData.get("foto") as File;
-      if (!arquivo || arquivo.size === 0)
-        return { error: "A foto da confirmação é obrigatória." };
-      if (arquivo.size > 5 * 1024 * 1024)
-        return { error: "A foto passa de 5 MB." };
-
-      const supabase = createClient();
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-      if (!user) return { error: "Entre na sua conta." };
-
-      const ext =
-        arquivo.type === "image/png"
-          ? "png"
-          : arquivo.type === "image/webp"
-            ? "webp"
-            : "jpg";
-      const caminho = `${user.id}/${crypto.randomUUID()}.${ext}`;
-      const { error } = await supabase.storage
-        .from("fotos-privadas")
-        .upload(caminho, arquivo, { contentType: arquivo.type });
-      if (error) return { error: "Não foi possível enviar a foto." };
-
-      formData.delete("foto");
-      formData.set("foto_path", caminho);
+      // Foto da confirmação vai para o bucket privado (DEC-12), na pasta de
+      // quem confirma, como a RPC exige.
+      const envio = await enviarFoto(formData, "fotos-privadas");
+      if ("error" in envio) return { error: envio.error };
       formData.set("lat", String(posicao.lat));
       formData.set("lng", String(posicao.lng));
       return confirmarComunidade(prev, formData);
@@ -133,19 +108,7 @@ export function ConfirmarComunidade({
         </p>
       )}
 
-      <Campo rotulo="Foto do local, tirada agora (obrigatória)">
-        <input
-          name="foto"
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          capture="environment"
-          required
-          className={inputCls}
-        />
-      </Campo>
-      <p className="-mt-1 text-xs text-mudo">
-        Fotografe o lugar e o que falta. Evite rostos e placas de carro.
-      </p>
+      <CampoFoto rotulo="Foto do local, tirada agora (obrigatória)" />
 
       <Aviso erro={state.error} />
       <button disabled={pending || !posicao} className={botaoCls}>

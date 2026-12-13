@@ -6,6 +6,7 @@ import {
   criarNecessidade,
   editarLocal,
   editarNecessidade,
+  removerFoto,
 } from "../actions";
 import { Aviso, Campo, botaoCls, inputCls } from "@/components/ui";
 import type { FormState } from "@/lib/form";
@@ -198,6 +199,39 @@ export function FormEditarNecessidade({
         <Aviso erro={state.error} mensagem={state.message} />
         <button disabled={pending} className={botaoCls}>
           {pending ? "Salvando…" : "Salvar pedido"}
+        </button>
+      </form>
+    </details>
+  );
+}
+
+/** DEC-12: a Defesa Civil remove a foto do local, com motivo (vai para a auditoria). */
+export function FormRemoverFoto({ local }: { local: string }) {
+  const [state, action, pending] = useActionState(removerFoto, inicial);
+  return (
+    <details>
+      <summary className={resumoCls}>Remover foto</summary>
+      <form action={action} className="mt-2 flex flex-col gap-3">
+        <input type="hidden" name="local" value={local} />
+        <Campo rotulo="Motivo (fica registrado)">
+          <input
+            name="motivo"
+            required
+            minLength={10}
+            maxLength={200}
+            placeholder="Ex.: foto mostra o rosto de uma criança"
+            className={inputCls}
+          />
+        </Campo>
+        <p className="text-xs text-mudo">
+          A foto sai do local na hora e o arquivo é apagado.
+        </p>
+        <Aviso erro={state.error} mensagem={state.message} />
+        <button
+          disabled={pending}
+          className={`${botaoCls} bg-vermelho-escuro hover:bg-vermelho-escuro`}
+        >
+          {pending ? "Removendo…" : "Remover foto"}
         </button>
       </form>
     </details>
