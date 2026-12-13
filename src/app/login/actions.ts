@@ -20,7 +20,16 @@ export async function login(
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) return { error: "E-mail ou senha inválidos." };
+  if (error) {
+    if (error.code === "email_not_confirmed")
+      return {
+        error:
+          "Seu e-mail ainda não foi confirmado. Abra o link que enviamos para a sua caixa de entrada (veja também o spam).",
+        email,
+        naoConfirmado: true,
+      };
+    return { error: "E-mail ou senha inválidos." };
+  }
 
   redirect("/conta");
 }
@@ -47,13 +56,52 @@ export async function signup(
       data: nome ? { nome } : undefined,
     },
   });
-  if (error) return { error: "Não foi possível criar a conta." };
+  if (error) {
+    if (error.code === "over_email_send_rate_limit")
+      return {
+        error:
+          "Muitos e-mails enviados em pouco tempo. Aguarde alguns minutos e tente de novo.",
+      };
+    if (error.code === "email_address_not_authorized")
+      return {
+        error:
+          "Não foi possível enviar o e-mail de confirmação para este endereço agora. Tente outro e-mail ou fale com a organização.",
+      };
+    return { error: "Não foi possível criar a conta." };
+  }
 
   // Com confirmação de e-mail ativa, não há sessão até o usuário clicar no link.
-  if (!data.session)
-    return { message: "Enviamos um link de confirmação para o seu e-mail." };
+  if (!data.session) return { email, naoConfirmado: true };
 
   redirect("/conta");
+}
+
+export async function reenviarConfirmacao(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const email = String(formData.get("email") ?? "").trim();
+  if (!email) return { error: "Informe o e-mail." };
+
+  const origin = (await headers()).get("origin");
+  const supabase = await createClient();
+  const { error } = await supabase.auth.resend({
+    type: "signup",
+    email,
+    options: { emailRedirectTo: `${origin}/auth/callback` },
+  });
+  if (error) {
+    if (error.code === "over_email_send_rate_limit")
+      return {
+        email,
+        error: "Aguarde cerca de 1 minuto antes de pedir outro e-mail.",
+      };
+    return { email, error: "Não foi possível reenviar o e-mail agora." };
+  }
+  return {
+    email,
+    message: "Enviamos o e-mail de novo. Confira também o spam.",
+  };
 }
 
 export async function logout() {
