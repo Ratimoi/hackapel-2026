@@ -57,3 +57,32 @@ export async function definirOrigem(
   revalidatePath("/transparencia");
   return { message: "Origem atualizada." };
 }
+
+/** Define o papel de uma pessoa (só Defesa Civil; auditado no banco). */
+export async function definirPapel(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("definir_papel", {
+    p_user: String(formData.get("user")),
+    p_papel: String(formData.get("papel")),
+  });
+  if (error) return { error: mensagemErro(error) };
+  revalidatePath("/defesa/usuarios");
+  return { message: "Papel atualizado." };
+}
+
+/** Libera de novo a criação de locais e pedidos para quem foi bloqueado. */
+export async function desbloquearCriacao(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("desbloquear_criacao", {
+    p_user: String(formData.get("user")),
+  });
+  if (error) return { error: mensagemErro(error) };
+  revalidatePath("/defesa/usuarios");
+  return { message: "Criação liberada." };
+}
