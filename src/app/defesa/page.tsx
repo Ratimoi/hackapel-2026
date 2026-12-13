@@ -103,105 +103,119 @@ async function Painel() {
       .limit(10),
   ]);
 
+  const ultimas = (
+    <section className="flex flex-col gap-2">
+      <h2 className="text-lg font-bold text-tinta">
+        Últimas ações registradas
+      </h2>
+      <ul className={`${cartaoCls} flex flex-col gap-1 p-4 text-sm text-texto`}>
+        {(auditoria ?? []).map((a) => (
+          <li key={a.id}>
+            {dataHora(a.em)} · {a.acao} ({a.entidade})
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+
+  // No celular tudo fica numa coluna; a partir de lg, verificação e histórico
+  // vão para a lateral e os locais ocupam o resto em até duas colunas.
   return (
-    <>
-      <Pendentes />
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:items-start">
+      <aside className="flex flex-col gap-6 lg:sticky lg:top-[calc(var(--nav-h)+12px)]">
+        <Pendentes />
+        <div className="hidden lg:block">{ultimas}</div>
+      </aside>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-bold text-tinta">Todos os locais</h2>
+        <h2 className="text-lg font-bold text-tinta">
+          Todos os locais{" "}
+          <span className="text-sm font-medium text-mudo">
+            ({locais?.length ?? 0})
+          </span>
+        </h2>
         {!locais?.length && <Vazio titulo="Nenhum local cadastrado." />}
-        {(locais ?? []).map((l) => (
-          <article key={l.id} className={`${cartaoCls} p-4`}>
-            <p className="text-base font-semibold text-tinta">{l.nome}</p>
-            <p className="text-sm text-mudo">
-              {TIPO_LOCAL[l.tipo]} · por {l.autor_nome ?? "—"}
-            </p>
-            <div className="my-2 flex flex-wrap gap-1.5">
-              <Pilula tom={l.status === "ativo" ? "verde" : "vermelho"}>
-                {l.status}
-              </Pilula>
-              <Pilula>{SELO[l.selo]}</Pilula>
-              <Pilula tom={tomOrigem(l)}>{rotuloOrigem(l)}</Pilula>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {l.status === "ativo" ? (
-                <Acao action={alterarStatusLocal} id={l.id} status="pausado">
-                  Pausar local
-                </Acao>
-              ) : (
-                <Acao action={alterarStatusLocal} id={l.id} status="ativo">
-                  Reativar local
-                </Acao>
-              )}
-              {l.status !== "removido" && (
-                <Acao action={alterarStatusLocal} id={l.id} status="removido">
-                  Remover local
-                </Acao>
-              )}
-            </div>
-            <FormOrigem
-              entidade="local"
-              id={l.id}
-              origem={l.origem}
-              fonte={l.fonte}
-            />
-            <ul className="mt-3 flex flex-col gap-2">
-              {l.necessidades.map((n) => (
-                <li key={n.id} className="rounded-2xl bg-papel p-3 text-sm">
-                  <p className="font-medium text-tinta">
-                    {n.item} — {n.entregue}/{n.meta} · {n.status}
-                    {n.categoria === "medicamento" &&
-                      " · medicamento (privado)"}
-                  </p>
-                  <div className="mt-1.5">
-                    <Pilula tom={tomOrigem(n)}>{rotuloOrigem(n)}</Pilula>
-                  </div>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    <Acao
-                      action={alterarStatusNecessidade}
-                      id={n.id}
-                      status={n.status === "ativa" ? "pausada" : "ativa"}
-                    >
-                      {n.status === "ativa" ? "Pausar" : "Retomar"}
-                    </Acao>
-                    {n.status !== "removida" && (
+        <div className="grid gap-3 xl:grid-cols-2 xl:items-start">
+          {(locais ?? []).map((l) => (
+            <article key={l.id} className={`${cartaoCls} p-4`}>
+              <p className="text-base font-semibold text-tinta">{l.nome}</p>
+              <p className="text-sm text-mudo">
+                {TIPO_LOCAL[l.tipo]} · por {l.autor_nome ?? "—"}
+              </p>
+              <div className="my-2 flex flex-wrap gap-1.5">
+                <Pilula tom={l.status === "ativo" ? "verde" : "vermelho"}>
+                  {l.status}
+                </Pilula>
+                <Pilula>{SELO[l.selo]}</Pilula>
+                <Pilula tom={tomOrigem(l)}>{rotuloOrigem(l)}</Pilula>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {l.status === "ativo" ? (
+                  <Acao action={alterarStatusLocal} id={l.id} status="pausado">
+                    Pausar local
+                  </Acao>
+                ) : (
+                  <Acao action={alterarStatusLocal} id={l.id} status="ativo">
+                    Reativar local
+                  </Acao>
+                )}
+                {l.status !== "removido" && (
+                  <Acao action={alterarStatusLocal} id={l.id} status="removido">
+                    Remover local
+                  </Acao>
+                )}
+              </div>
+              <FormOrigem
+                entidade="local"
+                id={l.id}
+                origem={l.origem}
+                fonte={l.fonte}
+              />
+              <ul className="mt-3 flex flex-col gap-2">
+                {l.necessidades.map((n) => (
+                  <li key={n.id} className="rounded-2xl bg-papel p-3 text-sm">
+                    <p className="font-medium text-tinta">
+                      {n.item} — {n.entregue}/{n.meta} · {n.status}
+                      {n.categoria === "medicamento" &&
+                        " · medicamento (privado)"}
+                    </p>
+                    <div className="mt-1.5">
+                      <Pilula tom={tomOrigem(n)}>{rotuloOrigem(n)}</Pilula>
+                    </div>
+                    <div className="mt-2 flex flex-wrap gap-2">
                       <Acao
                         action={alterarStatusNecessidade}
                         id={n.id}
-                        status="removida"
+                        status={n.status === "ativa" ? "pausada" : "ativa"}
                       >
-                        Remover
+                        {n.status === "ativa" ? "Pausar" : "Retomar"}
                       </Acao>
-                    )}
-                  </div>
-                  <FormOrigem
-                    entidade="necessidade"
-                    id={n.id}
-                    origem={n.origem}
-                    fonte={n.fonte}
-                  />
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))}
+                      {n.status !== "removida" && (
+                        <Acao
+                          action={alterarStatusNecessidade}
+                          id={n.id}
+                          status="removida"
+                        >
+                          Remover
+                        </Acao>
+                      )}
+                    </div>
+                    <FormOrigem
+                      entidade="necessidade"
+                      id={n.id}
+                      origem={n.origem}
+                      fonte={n.fonte}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
       </section>
 
-      <section className="flex flex-col gap-2">
-        <h2 className="text-lg font-bold text-tinta">
-          Últimas ações registradas
-        </h2>
-        <ul
-          className={`${cartaoCls} flex flex-col gap-1 p-4 text-sm text-texto`}
-        >
-          {(auditoria ?? []).map((a) => (
-            <li key={a.id}>
-              {dataHora(a.em)} · {a.acao} ({a.entidade})
-            </li>
-          ))}
-        </ul>
-      </section>
-    </>
+      <div className="lg:hidden">{ultimas}</div>
+    </div>
   );
 }
 
@@ -210,6 +224,7 @@ export default function DefesaPage() {
     <Pagina
       titulo="Defesa Civil"
       subtitulo="Pause, edite ou remova qualquer local ou pedido. Tudo fica registrado."
+      largura="max-w-6xl"
     >
       <div className="flex flex-wrap gap-2">
         <Link href="/defesa/lora" className={botaoSecCls}>
