@@ -613,6 +613,25 @@ export type Database = {
           r_verificacao: string
         }[]
       }
+      local_completo: {
+        Args: { p_local: string }
+        Returns: {
+          r_endereco: string
+          r_lat: number
+          r_lng: number
+        }[]
+      }
+      ponto_coleta_mais_proximo: {
+        Args: { p_lat: number; p_lng: number }
+        Returns: {
+          r_distancia_km: number
+          r_endereco: string
+          r_lat: number
+          r_lng: number
+          r_local: string
+          r_nome: string
+        }[]
+      }
       necessidades_ativas: {
         Args: { p_lat?: number; p_lng?: number }
         Returns: {
