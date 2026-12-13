@@ -102,7 +102,7 @@ begin
   execute 'reset role';
   perform set_config('request.jwt.claims', json_build_object('sub', dc, 'role', 'authenticated')::text, true);
   execute 'set local role authenticated';
-  select count(*) into n from public.necessidades where categoria = 'medicamento';
+  select count(*) into n from public.necessidades where categoria = 'medicamento' and id = nmed;
   if n <> 1 then raise exception 'FALHA: RF-08 Defesa Civil deveria ver o medicamento'; end if;
 
   ---------------------------------------------------------------- RF-04

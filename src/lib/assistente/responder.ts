@@ -77,8 +77,8 @@ export async function responder(
   let necessidades: NecessidadeResumo[] | null = null;
   try {
     necessidades = await deps.necessidades();
-  } catch (erro) {
-    console.warn("[assistente] sem necessidades:", (erro as Error).message);
+  } catch {
+    console.warn("[assistente] consulta de necessidades indisponível");
   }
 
   try {
@@ -94,8 +94,8 @@ export async function responder(
 
     const resposta = await deps.gerar(instrucao, mensagens);
     return { resposta, fonte: "ia" };
-  } catch (erro) {
-    console.warn("[assistente] usando FAQ:", (erro as Error).message);
+  } catch {
+    console.warn("[assistente] usando FAQ");
     return { resposta: responderFaq(pedido.pergunta), fonte: "faq" };
   }
 }
