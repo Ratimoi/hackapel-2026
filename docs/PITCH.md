@@ -68,7 +68,7 @@ O chat do assistente (RF-17) abre a demonstração: Camila pergunta "como posso 
 
 ## Dados de demonstração (com Victor)
 
-Tudo marcado como **simulado** (RF-09, DEC-09), resetado antes do pitch:
+Tudo marcado como **simulado** (RF-09, DEC-09), resetado antes do pitch. Lista completa de locais, pedidos e tarefas em [TESTES_E_DEMO.md](TESTES_E_DEMO.md):
 
 - Contas fictícias: Neusa (informante e coordenadora), Camila (doadora), Márcio (Defesa Civil).
 - Um local pronto com um pedido **perto da meta** e um pedido **urgente** (vence em até 24 h, DEC-08).

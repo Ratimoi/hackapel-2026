@@ -11,6 +11,7 @@ import {
   cartaoCls,
 } from "@/components/ui";
 import { dataHora } from "@/lib/formato";
+import { rotuloOrigem } from "@/lib/rotulos";
 import { getPerfil } from "@/lib/perfil";
 import { createClient } from "@/lib/supabase/server";
 
@@ -70,8 +71,8 @@ async function Conteudo() {
                 <h2 className="font-semibold text-tinta">{t.titulo}</h2>
                 <p className="text-sm text-mudo">{t.local?.nome ?? "—"}</p>
               </div>
-              {t.origem === "simulado" && (
-                <Pilula tom="laranja">Simulado</Pilula>
+              {t.origem !== "real" && (
+                <Pilula tom="laranja">{rotuloOrigem(t)}</Pilula>
               )}
             </div>
             <p className="text-sm text-texto">
