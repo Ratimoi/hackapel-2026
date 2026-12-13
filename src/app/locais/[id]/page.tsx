@@ -38,6 +38,16 @@ async function Detalhe({ id }: { id: string }) {
     coordena = !!data;
   }
 
+  // DEC-14: área em recuperação e alojamento chegam com endereço público reduzido.
+  // Defesa Civil, coordenador do local e quem criou veem o completo pela RPC
+  // (ela recusa os demais; o autor não dá para saber aqui, então tenta logado).
+  let completo: { r_endereco: string; r_lat: number; r_lng: number } | null =
+    null;
+  if (user && local.tipo !== "ponto_coleta") {
+    const { data } = await supabase.rpc("local_completo", { p_local: id });
+    completo = data?.[0] ?? null;
+  }
+
   const foto = local.foto_path
     ? supabase.storage.from("locais-fotos").getPublicUrl(local.foto_path).data
         .publicUrl
@@ -49,10 +59,15 @@ async function Detalhe({ id }: { id: string }) {
       Number(b.urgente) - Number(a.urgente) ||
       +new Date(a.validade) - +new Date(b.validade),
   );
-  const rota =
-    local.lat !== null && local.lng !== null
-      ? `https://www.google.com/maps/dir/?api=1&destination=${local.lat},${local.lng}`
-      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(local.endereco ?? local.nome)}`;
+  const destino =
+    completo?.r_lat != null && completo?.r_lng != null
+      ? { lat: completo.r_lat, lng: completo.r_lng }
+      : local.lat !== null && local.lng !== null
+        ? { lat: local.lat, lng: local.lng }
+        : null;
+  const rota = destino
+    ? `https://www.google.com/maps/dir/?api=1&destination=${destino.lat},${destino.lng}`
+    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(completo?.r_endereco ?? local.endereco ?? local.nome)}`;
   // Meta atingida sai da lista de pedidos e vira o aviso "já temos o suficiente".
   const atingidas = necessidades.filter((n) => n.entregue >= n.meta);
   const abertas = necessidades.filter((n) => n.entregue < n.meta);
@@ -102,6 +117,15 @@ async function Detalhe({ id }: { id: string }) {
             {TIPO_LOCAL[local.tipo] ?? local.tipo} ·{" "}
             {local.endereco ?? "Localização no mapa"}
           </li>
+          {completo?.r_endereco && (
+            <li className="rounded-xl bg-amarelo-claro px-2.5 py-1.5 text-tinta">
+              Endereço completo: {completo.r_endereco}
+              <span className="block text-xs text-mudo">
+                Só a Defesa Civil, quem coordena e quem criou este local veem.
+                Não compartilhe.
+              </span>
+            </li>
+          )}
           <li>Informado por {local.autor_nome ?? "—"}</li>
           <li className="text-mudo">{rotuloOrigem(local)}</li>
         </ul>
