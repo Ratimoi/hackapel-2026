@@ -174,7 +174,7 @@ Os passos 5 a 7 entram se o P1 estiver estável. O passo 8 entra junto com o pas
   - **Moderação sem fila:** a foto aparece na hora; a **Defesa Civil remove qualquer foto** (apaga o arquivo, o local fica sem foto e a ação vai para a auditoria). Foto com rosto identificável ou dado pessoal é motivo para remover; informante reincidente pode ser bloqueado.
   - **Remoção do local** apaga também a foto do bucket.
   - **Fora do escopo do protótipo:** denúncia de foto pelo público e desfoque automático de rostos.
-  - Q4 continua aberta para a Defesa Civil confirmar.
+  - Q4 segue a hipótese da DEC-15 até a Defesa Civil confirmar.
 
 - **DEC-13 ONGs e paróquias** (2026-12-12, responde Q2): podem ser **pontos de coleta**, com um responsável cadastrado como informante (nome, CPF e foto), seguindo as mesmas regras e selos de qualquer local.
 
@@ -194,16 +194,21 @@ Os passos 5 a 7 entram se o P1 estiver estável. O passo 8 entra junto com o pas
   - **Assistente:** nunca pede, repete nem guarda endereço de afetado; responde com a orientação acima.
   - **Imposto no banco** (coluna/RLS e RPC), não só na tela, como o RF-08 faz com medicamento.
 
+- **DEC-15 Hipóteses da Defesa Civil para o protótipo** (2026-12-12, Q4, Q5 e Q6). A Defesa Civil ainda não respondeu; o time adota estas hipóteses para a demonstração, com **dados simulados**. Nenhuma delas é apresentada como posição da Defesa Civil. Quando a resposta chegar, cada item vira uma DEC própria e substitui o daqui.
+  - **Publicação sem aprovação prévia (Q4):** local e pedido de informante verificado entram no ar na hora, com selo "Informado"; a Defesa Civil pausa ou remove depois, com registro na auditoria. É o que o banco já faz (RF-01, RF-11, DEC-12).
+  - **Validade padrão de um pedido (Q6):** 24 h, renovável por quem coordena. Já usada no banco, no LoRa e na regra de urgência da DEC-08.
+  - **Rádios LoRa (Q5):** o protótipo usa só o simulador em `/defesa/lora`, operado pela Defesa Civil, sempre com o rótulo "Simulado". Rádio real fica em P2 (RF-14).
+
 ### Perguntas em aberto
 
-| #   | Pergunta                                                                                                                                                                 | Bloqueia                    |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------- |
-| Q1  | Formato dos dados repassados pela COINPEL. **Parcial:** é uma API; faltam campos, autenticação e acesso.                                                                 | Integração (P2)             |
-| Q2  | ONGs e paróquias podem ser pontos de coleta? **Respondida:** sim (DEC-13).                                                                                               | Tipos de local              |
-| Q3  | API de IA externa conta como software livre? **Respondida para o protótipo:** a organização liberou a API do Gemini no chatbot (DEC-10).                                 | Provedor de IA (RF-15/17)   |
-| Q4  | Defesa Civil aceita publicação sem aprovação prévia, com selo "informado"? **Mensagem pronta para a Defesa Civil (2026-12-12)**, junto com a política de fotos (DEC-12). | RF-01/RF-11                 |
-| Q5  | A Defesa Civil terá rádios LoRa? Quem os usaria? **Mensagem pronta para a Defesa Civil (2026-12-12).**                                                                   | Escopo real do LoRa (RF-14) |
-| Q6  | Prazo padrão de validade de uma necessidade (hipótese: 24 h, já usada no banco e no LoRa). **Mensagem pronta para a Defesa Civil (2026-12-12).**                         | RF-02, RF-06                |
+| #   | Pergunta                                                                                                                                                              | Bloqueia                    |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| Q1  | Formato dos dados repassados pela COINPEL. **Parcial:** é uma API; faltam campos, autenticação e acesso.                                                              | Integração (P2)             |
+| Q2  | ONGs e paróquias podem ser pontos de coleta? **Respondida:** sim (DEC-13).                                                                                            | Tipos de local              |
+| Q3  | API de IA externa conta como software livre? **Respondida para o protótipo:** a organização liberou a API do Gemini no chatbot (DEC-10).                              | Provedor de IA (RF-15/17)   |
+| Q4  | Defesa Civil aceita publicação sem aprovação prévia, com selo "informado"? **Hipótese adotada para o protótipo (DEC-15):** sim; aguarda confirmação da Defesa Civil.  | RF-01/RF-11                 |
+| Q5  | A Defesa Civil terá rádios LoRa? Quem os usaria? **Hipótese adotada para o protótipo (DEC-15):** só simulador; aguarda confirmação.                                   | Escopo real do LoRa (RF-14) |
+| Q6  | Prazo padrão de validade de uma necessidade (hipótese: 24 h, já usada no banco e no LoRa). **Hipótese adotada para o protótipo (DEC-15):** 24 h; aguarda confirmação. | RF-02, RF-06                |
 
 ### Pendências conhecidas (núcleo P0)
 
