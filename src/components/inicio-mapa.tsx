@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { rotuloOrigem, TIPO_LOCAL } from "@/lib/rotulos";
@@ -14,6 +15,7 @@ export type LocalTela = {
   nome: string;
   tipo: string;
   endereco: string | null;
+  fotoUrl: string | null;
   lat: number | null;
   lng: number | null;
   selo: string;
@@ -35,6 +37,23 @@ type Filtro = "todos" | "urgente" | "confirmados";
 
 function principal(l: LocalTela) {
   return l.necessidades.find((n) => n.entregue < n.meta) ?? l.necessidades[0];
+}
+
+function FotoDoPonto({ local }: { local: LocalTela }) {
+  const [falhou, setFalhou] = useState(false);
+  if (!local.fotoUrl || falhou) return <Icone tipo={local.tipo} tamanho="lg" />;
+
+  return (
+    <Image
+      src={local.fotoUrl}
+      alt={`Foto de ${local.nome}`}
+      width={88}
+      height={88}
+      unoptimized
+      onError={() => setFalhou(true)}
+      className="h-[88px] w-[88px] flex-none rounded-xl object-cover"
+    />
+  );
 }
 
 export function InicioMapa({
@@ -212,9 +231,17 @@ export function InicioMapa({
       {selecionado && (
         <div className="entrada-suave vidro absolute inset-x-3 top-[calc(var(--nav-h)+16px)] z-[1000] flex flex-col gap-3 rounded-3xl p-3.5 md:inset-x-auto md:top-auto md:bottom-5 md:left-[372px] md:w-[300px]">
           <div className="flex items-center gap-3">
-            <Icone tipo={selecionado.tipo} tamanho="lg" />
+            <FotoDoPonto
+              key={selecionado.fotoUrl ?? selecionado.id}
+              local={selecionado}
+            />
             <div className="flex min-w-0 flex-col gap-1.5">
               <b className="text-[15px]">{selecionado.nome}</b>
+              {selecionado.endereco && (
+                <span className="text-xs text-mudo">
+                  {selecionado.endereco}
+                </span>
+              )}
               <span className="flex flex-wrap items-center gap-1.5">
                 <Selo selo={selecionado.selo} />
                 <span className="text-xs text-mudo">
