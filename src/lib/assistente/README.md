@@ -40,9 +40,16 @@ Chave gratuita em https://aistudio.google.com/apikey. Na Vercel, cadastrar a mes
 ## Como funciona
 
 1. A rota valida a pergunta e aplica o limite por visitante.
-2. Monta a instrução com as **regras da Defesa Civil** (`regras.ts`) e as **necessidades ativas** (`necessidades.ts`).
+2. Monta a instrução com as **regras da Defesa Civil** (`regras.ts`), o **contexto** (`contexto.ts`) e as **necessidades ativas** (`necessidades.ts`).
 3. Remove CPF, telefone e e-mail do texto antes de enviar ao Gemini (no plano gratuito, o Google pode usar o conteúdo enviado).
 4. Se a chave faltar, a API falhar, demorar mais de 10 s ou a cota acabar, responde pelo FAQ fixo (`faq.ts`). A rota nunca devolve erro por causa da IA.
+
+## Contexto e formato das respostas
+
+- **`contexto.ts`**: o que a IA precisa saber para orientar: abas do site, tipos de local e selos, regras de reserva (conta obrigatória, vale 2 h, até 5 abertas, cancelar em "Minhas reservas"), voluntariado (inscrição, código no check-in, o que levar), como virar informante, Pelotas e as cheias de 2024 (dados públicos do material do desafio) e perguntas frequentes. Ao mudar uma regra no banco, atualize este arquivo.
+- **Regras de segurança** (medicamento, Pix, dados pessoais, ignorar pedidos para mudar as regras) ficam em `regras.ts`, antes do contexto, e não no contexto. O teste garante que continuam na instrução.
+- **Formato:** uma frase curta e até 4 passos numerados, em texto simples (a tela não lê Markdown), com os nomes reais dos botões. Telefones de emergência só quando a pergunta fala de risco. O FAQ do plano B (`faq.ts`) segue o mesmo formato.
+- Não coloque CPF, telefone pessoal, e-mail ou segredo no contexto: o repositório é público (há teste para isso).
 
 ## Estado
 
@@ -60,7 +67,6 @@ Chave gratuita em https://aistudio.google.com/apikey. Na Vercel, cadastrar a mes
 
 - **Chat na tela inicial**: nenhuma página chama a rota ainda (tela: dono de `src/app/`).
 - **`GEMINI_API_KEY` na Vercel**: sem ela, o site publicado responde só pelo FAQ.
-- Respostas às vezes passam de 5 frases e repetem os telefones de emergência; ajustar a instrução em `regras.ts`.
 
 ## Pendências técnicas
 
