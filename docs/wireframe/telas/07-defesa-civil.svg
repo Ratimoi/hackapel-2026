@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="900" viewBox="0 0 1660 900" font-family="'Segoe UI', Arial, sans-serif">
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker></defs>
+<rect width="1660" height="900" fill="#ffffff"/>
+<text font-size="22" fill="#222222" font-weight="700"><tspan x="20.0" y="36.9">7 · Defesa Civil</tspan></text>
+<text font-size="13" fill="#666"><tspan x="20.0" y="56.4">Só para a Defesa Civil · no computador, lateral + locais em duas colunas</tspan></text>
+<rect x="20.0" y="70.0" width="1280.0" height="800.0" rx="6.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<rect x="20.0" y="70.0" width="1280.0" height="32.0" rx="6.0" fill="#d6d6d6" stroke="#222222" stroke-width="2"/>
+<circle cx="36.0" cy="86.0" r="5" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<circle cx="52.0" cy="86.0" r="5" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<circle cx="68.0" cy="86.0" r="5" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<rect x="100.0" y="77.0" width="420.0" height="18.0" rx="9.0" fill="#ffffff" stroke="#999" stroke-width="1.5"/>
+<text font-size="11" fill="#666"><tspan x="112.0" y="89.5">/defesa</tspan></text>
+<rect x="20.0" y="102.0" width="1280.0" height="768.0" rx="0.0" fill="#f2f2f2" stroke="#f2f2f2" stroke-width="1.5"/>
+<rect x="40.0" y="118.0" width="22.0" height="22.0" rx="6.0" fill="#d6d6d6" stroke="#555555" stroke-width="1.5"/>
+<text font-size="16" fill="#222222" font-weight="700"><tspan x="70.0" y="135.2">AjudaAI</tspan></text>
+<rect x="331.4" y="112.0" width="657.1" height="36.0" rx="18.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="386.9" y="134.9">Doar itens</tspan></text>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="485.9" y="134.9">Doar tempo</tspan></text>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="574.0" y="134.9">Receber</tspan></text>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="673.0" y="134.9">Transparência</tspan></text>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="801.2" y="134.9">Minhas reservas</tspan></text>
+<rect x="869.0" y="116.0" width="113.6" height="28.0" rx="14.0" fill="#d6d6d6" stroke="#222222" stroke-width="1.5"/>
+<text font-size="12.5" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="925.8" y="134.9">Defesa Civil</tspan></text>
+<rect x="1130.0" y="112.0" width="150.0" height="36.0" rx="18.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<circle cx="1150.0" cy="130.0" r="12" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="12" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="1150.0" y="133.4">i</tspan></text>
+<circle cx="1180.0" cy="130.0" r="12" fill="#4a4a4a" stroke="#555555" stroke-width="1.5"/>
+<text font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1180.0" y="134.3">+</tspan></text>
+<circle cx="1210.0" cy="130.0" r="12" fill="#d6d6d6" stroke="#555555" stroke-width="1.5"/>
+<text font-size="12" fill="#222222"><tspan x="1240.0" y="134.4">Sair</tspan></text>
+<text font-size="24" fill="#222222" font-weight="700"><tspan x="60.0" y="190.8">Defesa Civil</tspan></text>
+<rect x="260.0" y="168.0" width="160.0" height="30.0" rx="15.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="11.5" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="340.0" y="186.8">Simulador LoRa</tspan></text>
+<rect x="430.0" y="168.0" width="160.0" height="30.0" rx="15.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="11.5" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="510.0" y="186.8">Entradas avulsas</tspan></text>
+<rect x="600.0" y="168.0" width="160.0" height="30.0" rx="15.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="11.5" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="680.0" y="186.8">Usuários e papéis</tspan></text>
+<rect x="60.0" y="212.0" width="1200.0" height="150.0" rx="14.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text font-size="15" fill="#222222" font-weight="700"><tspan x="76.0" y="238.2">Panorama das zonas afetadas</tspan></text>
+<rect x="76.0" y="252.0" width="1168.0" height="20.0" rx="0.0" fill="#d6d6d6" stroke="#d6d6d6" stroke-width="1.5"/>
+<rect x="84.0" y="282.0" width="150.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="274.0" y="282.0" width="80.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="464.0" y="282.0" width="80.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="654.0" y="282.0" width="80.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="844.0" y="282.0" width="80.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="1034.0" y="282.0" width="80.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="84.0" y="304.0" width="150.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="274.0" y="304.0" width="80.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="464.0" y="304.0" width="80.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="654.0" y="304.0" width="80.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="844.0" y="304.0" width="80.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="1034.0" y="304.0" width="80.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="84.0" y="326.0" width="150.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="274.0" y="326.0" width="80.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="464.0" y="326.0" width="80.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="654.0" y="326.0" width="80.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="844.0" y="326.0" width="80.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="1034.0" y="326.0" width="80.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<text font-size="13" fill="#555555" font-weight="700"><tspan x="76.0" y="348.4">▸ Ver detalhes</tspan></text>
+<rect x="60.0" y="378.0" width="330.0" height="200.0" rx="18.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="14" fill="#222222" font-weight="700"><tspan x="76.0" y="405.3">Informantes aguardando</tspan></text>
+<rect x="76.0" y="422.0" width="200.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<text font-size="12" fill="#555" font-family="Consolas, 'Courier New', monospace"><tspan x="76.0" y="449.4">(53) 99999-0000</tspan></text>
+<rect x="76.0" y="464.0" width="120.0" height="30.0" rx="15.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="11" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="136.0" y="482.6">Ver CPF</tspan></text>
+<rect x="76.0" y="504.0" width="140.0" height="34.0" rx="17.0" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="146.0" y="525.0">Verificar</tspan></text>
+<rect x="226.0" y="504.0" width="140.0" height="34.0" rx="17.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="12" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="296.0" y="525.0">Recusar</tspan></text>
+<rect x="60.0" y="592.0" width="330.0" height="150.0" rx="18.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="14" fill="#222222" font-weight="700"><tspan x="76.0" y="619.3">Últimas ações</tspan></text>
+<text font-size="11.5" fill="#444"><tspan x="76.0" y="646.9">Pedido pausado: Cobertores · Ginásio</tspan></text>
+<text font-size="11.5" fill="#444"><tspan x="76.0" y="676.9">Origem classificada: Escola X</tspan></text>
+<text font-size="11.5" fill="#444"><tspan x="76.0" y="706.9">Papel de usuário alterado</tspan></text>
+<text font-size="14" fill="#222222" font-weight="700"><tspan x="410.0" y="389.3">Todos os locais (18)</tspan></text>
+<rect x="410.0" y="402.0" width="417.0" height="340.0" rx="18.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<rect x="424.0" y="416.0" width="220.0" height="14.0" rx="7.0" fill="#a9a9a9" stroke="#a9a9a9" stroke-width="1"/>
+<rect x="424.0" y="440.0" width="60.0" height="18.0" rx="9.0" fill="#d6d6d6" stroke="#555555" stroke-width="1.5"/>
+<rect x="490.0" y="440.0" width="80.0" height="18.0" rx="9.0" fill="#f2f2f2" stroke="#555555" stroke-width="1.5"/>
+<rect x="576.0" y="440.0" width="120.0" height="18.0" rx="9.0" fill="#f2f2f2" stroke="#555555" stroke-width="1.5"/>
+<rect x="424.0" y="468.0" width="120.0" height="30.0" rx="15.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="11" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="484.0" y="486.6">Pausar local</tspan></text>
+<rect x="552.0" y="468.0" width="130.0" height="30.0" rx="15.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="11" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="617.0" y="486.6">Remover local</tspan></text>
+<text font-size="13" fill="#555555" font-weight="700"><tspan x="424.0" y="522.4">▸ Classificar origem</tspan></text>
+<rect x="424.0" y="538.0" width="389.0" height="190.0" rx="12.0" fill="#f2f2f2" stroke="#bbb" stroke-width="1.5"/>
+<rect x="438.0" y="552.0" width="240.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="438.0" y="572.0" width="120.0" height="16.0" rx="8.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<rect x="438.0" y="598.0" width="361.0" height="84.0" rx="12.0" fill="#ffffff" stroke="#999" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="12" fill="#222222" font-weight="700"><tspan x="450.0" y="619.4">Pausar &quot;Cobertores&quot;?</tspan></text>
+<rect x="450.0" y="634.0" width="90.0" height="30.0" rx="15.0" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="495.0" y="652.6">Pausar</tspan></text>
+<text font-size="12" fill="#555555" font-weight="700"><tspan x="556.0" y="653.4">Voltar</tspan></text>
+<rect x="843.0" y="402.0" width="417.0" height="340.0" rx="18.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<rect x="857.0" y="416.0" width="220.0" height="14.0" rx="7.0" fill="#a9a9a9" stroke="#a9a9a9" stroke-width="1"/>
+<rect x="857.0" y="440.0" width="60.0" height="18.0" rx="9.0" fill="#d6d6d6" stroke="#555555" stroke-width="1.5"/>
+<rect x="923.0" y="440.0" width="80.0" height="18.0" rx="9.0" fill="#f2f2f2" stroke="#555555" stroke-width="1.5"/>
+<rect x="1009.0" y="440.0" width="120.0" height="18.0" rx="9.0" fill="#f2f2f2" stroke="#555555" stroke-width="1.5"/>
+<rect x="857.0" y="468.0" width="120.0" height="30.0" rx="15.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="11" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="917.0" y="486.6">Pausar local</tspan></text>
+<rect x="985.0" y="468.0" width="130.0" height="30.0" rx="15.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="11" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="1050.0" y="486.6">Remover local</tspan></text>
+<text font-size="13" fill="#555555" font-weight="700"><tspan x="857.0" y="522.4">▸ Classificar origem</tspan></text>
+<rect x="857.0" y="538.0" width="389.0" height="190.0" rx="12.0" fill="#f2f2f2" stroke="#bbb" stroke-width="1.5"/>
+<rect x="871.0" y="552.0" width="240.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="871.0" y="572.0" width="120.0" height="16.0" rx="8.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<rect x="871.0" y="598.0" width="90.0" height="30.0" rx="15.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="11" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="916.0" y="616.6">Pausar</tspan></text>
+<rect x="969.0" y="598.0" width="90.0" height="30.0" rx="15.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="11" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="1014.0" y="616.6">Remover</tspan></text>
+<text font-size="13" fill="#555555" font-weight="700"><tspan x="871.0" y="654.4">▸ Classificar origem</tspan></text>
+<rect x="1330.0" y="70.0" width="300.0" height="31.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="90.3">Novo: Usuários e papéis (tela 10).</tspan></text>
+<circle cx="1346.0" cy="85.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="88.4">1</tspan></text>
+<circle cx="750.0" cy="183.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="750.0" y="186.4">1</tspan></text>
+<rect x="1330.0" y="113.0" width="300.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="133.3">Panorama: só a tabela à vista; resumo da</tspan><tspan x="1364.0" y="150.2">IA em &quot;Ver detalhes&quot;.</tspan></text>
+<circle cx="1346.0" cy="128.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="131.4">2</tspan></text>
+<circle cx="200.0" cy="342.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="200.0" y="345.4">2</tspan></text>
+<rect x="1330.0" y="173.0" width="300.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="193.3">Classificar origem: real (com fonte),</tspan><tspan x="1364.0" y="210.2">aguardando ou simulado.</tspan></text>
+<circle cx="1346.0" cy="188.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="191.4">3</tspan></text>
+<circle cx="570.0" cy="518.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="570.0" y="521.4">3</tspan></text>
+<rect x="1330.0" y="233.0" width="300.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="253.3">Pausar e remover pedem confirmação; cada</tspan><tspan x="1364.0" y="270.2">botão diz o item (leitor de tela).</tspan></text>
+<circle cx="1346.0" cy="248.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="251.4">4</tspan></text>
+<circle cx="670.0" cy="608.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="670.0" y="611.4">4</tspan></text>
+</svg>

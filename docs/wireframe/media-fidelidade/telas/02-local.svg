@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="900" viewBox="0 0 1660 900" font-family="'Segoe UI', Arial, sans-serif">
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker></defs>
+<rect width="1660" height="900" fill="#ffffff"/>
+<text font-size="22" fill="#222222" font-weight="700"><tspan x="20.0" y="36.9">2 · Detalhe do local</tspan></text>
+<text font-size="13" fill="#666"><tspan x="20.0" y="56.4">Rota /locais/[id]  ·  visão de quem coordena o local (o doador não vê a parte de coordenação)</tspan></text>
+<rect x="20.0" y="70.0" width="1280.0" height="800.0" rx="6.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<rect x="20.0" y="70.0" width="1280.0" height="32.0" rx="6.0" fill="#d6d6d6" stroke="#222222" stroke-width="2"/>
+<circle cx="36.0" cy="86.0" r="5" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<circle cx="52.0" cy="86.0" r="5" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<circle cx="68.0" cy="86.0" r="5" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<rect x="100.0" y="77.0" width="420.0" height="18.0" rx="9.0" fill="#ffffff" stroke="#999" stroke-width="1.5"/>
+<text font-size="11" fill="#666"><tspan x="112.0" y="89.5">pelotas-resiliente.app/locais/…</tspan></text>
+<rect x="20.0" y="102.0" width="1280.0" height="768.0" rx="0.0" fill="#f2f2f2" stroke="#f2f2f2" stroke-width="1.5"/>
+<rect x="40.0" y="118.0" width="22.0" height="22.0" rx="6.0" fill="#d6d6d6" stroke="#555555" stroke-width="1.5"/>
+<text font-size="16" fill="#222222" font-weight="700"><tspan x="70.0" y="135.2">Pelotas Resiliente</tspan></text>
+<rect x="388.2" y="112.0" width="543.5" height="36.0" rx="18.0" fill="#f2f2f2" stroke="#555555" stroke-width="1.5"/>
+<rect x="394.2" y="116.0" width="99.0" height="28.0" rx="14.0" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text font-size="12.5" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="443.8" y="134.9">Doar itens</tspan></text>
+<text font-size="12.5" fill="#999" text-anchor="middle"><tspan x="542.8" y="134.9">Doar tempo</tspan></text>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="630.8" y="134.9">Receber</tspan></text>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="729.8" y="134.9">Transparência</tspan></text>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="858.0" y="134.9">Minhas reservas</tspan></text>
+<rect x="1150.0" y="112.0" width="130.0" height="36.0" rx="18.0" fill="#f2f2f2" stroke="#555555" stroke-width="1.5"/>
+<circle cx="1170.0" cy="130.0" r="13" fill="#4a4a4a" stroke="#555555" stroke-width="1.5"/>
+<text font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1170.0" y="135.2">+</tspan></text>
+<circle cx="1204.0" cy="130.0" r="13" fill="#4a4a4a" stroke="#555555" stroke-width="1.5"/>
+<text font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1204.0" y="133.4">MI</tspan></text>
+<text font-size="12.5" fill="#222222"><tspan x="1226.0" y="134.9">Sair</tspan></text>
+<rect x="40.0" y="168.0" width="400.0" height="690.0" rx="24.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text font-size="13" fill="#555555" font-weight="700"><tspan x="56.0" y="196.3">‹ Voltar à lista</tspan></text>
+<rect x="56.0" y="212.0" width="368.0" height="190.0" rx="0.0" fill="#f2f2f2" stroke="#555555" stroke-width="1.5"/>
+<polyline points="56.0,212.0 424.0,402.0" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<polyline points="424.0,212.0 56.0,402.0" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<rect x="186.5" y="294.0" width="107.0" height="26.0" rx="0.0" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.5"/>
+<text font-size="12" fill="#555555" text-anchor="middle"><tspan x="240.0" y="310.4">Foto do local</tspan></text>
+<rect x="56.0" y="418.0" width="44.0" height="44.0" rx="8.0" fill="#d6d6d6" stroke="#555555" stroke-width="1.5"/>
+<text font-size="20" fill="#222222" font-weight="700"><tspan x="110.0" y="435.0">Salão Comunitário Navegantes</tspan></text>
+<rect x="110.0" y="446.0" width="196.6" height="21.0" rx="10.5" fill="#d6d6d6" stroke="#999" stroke-width="1.5"/>
+<text font-size="11" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="208.3" y="460.4">Confirmado pela Defesa Civil</tspan></text>
+<text font-size="13.5" fill="#444"><tspan x="56.0" y="496.8">Alojamento · Rua Benjamin Constant, 1200</tspan></text>
+<text font-size="13.5" fill="#444"><tspan x="56.0" y="518.8">Informado por Neusa F.</tspan></text>
+<text font-size="13" fill="#777"><tspan x="56.0" y="540.4">Verificado em 12/12 14:30 · Fonte: Defesa Civil</tspan></text>
+<rect x="56.0" y="564.0" width="368.0" height="44.0" rx="22.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="13" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="240.0" y="590.3">Como chegar</tspan></text>
+<rect x="456.0" y="168.0" width="824.0" height="400.0" rx="24.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text font-size="16" fill="#222222" font-weight="700"><tspan x="478.0" y="201.2">O que falta</tspan></text>
+<rect x="478.0" y="216.0" width="780.0" height="122.0" rx="18.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="13.5" fill="#222222" font-weight="700"><tspan x="494.0" y="240.8">Cobertores</tspan></text>
+<text font-size="13.5" fill="#222222" font-weight="700"><tspan x="1170.0" y="240.8">12 de 50</tspan></text>
+<rect x="494.0" y="250.0" width="748.0" height="9.0" rx="4.0" fill="#ffffff" stroke="#999" stroke-width="1.5"/>
+<rect x="494.0" y="250.0" width="179.5" height="9.0" rx="4.0" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<rect x="673.5" y="250.0" width="119.7" height="9.0" rx="0.0" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="1.5"/>
+<text font-size="11.5" fill="#666"><tspan x="494.0" y="276.9">8 reservados · faltam 30</tspan></text>
+<text font-size="11.5" fill="#444" font-weight="700"><tspan x="1070.0" y="276.9">Urgente · expira em 5 h</tspan></text>
+<rect x="494.0" y="290.0" width="366.0" height="38.0" rx="19.0" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="677.0" y="313.3">Reservar</tspan></text>
+<rect x="868.0" y="290.0" width="366.0" height="38.0" rx="19.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="12" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="1051.0" y="313.0">Já temos o suficiente (pausar)</tspan></text>
+<rect x="478.0" y="350.0" width="780.0" height="122.0" rx="18.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="13.5" fill="#222222" font-weight="700"><tspan x="494.0" y="374.8">Água potável (1,5 L)</tspan></text>
+<text font-size="13.5" fill="#222222" font-weight="700"><tspan x="1170.0" y="374.8">40 de 100</tspan></text>
+<rect x="494.0" y="384.0" width="748.0" height="9.0" rx="4.0" fill="#ffffff" stroke="#999" stroke-width="1.5"/>
+<rect x="494.0" y="384.0" width="299.2" height="9.0" rx="4.0" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<rect x="793.2" y="384.0" width="89.8" height="9.0" rx="0.0" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="1.5"/>
+<text font-size="11.5" fill="#666"><tspan x="494.0" y="410.9">12 reservados · faltam 48</tspan></text>
+<text font-size="11.5" fill="#444"><tspan x="1070.0" y="410.9">Expira em 1 dia</tspan></text>
+<rect x="494.0" y="424.0" width="366.0" height="38.0" rx="19.0" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="677.0" y="447.3">Reservar</tspan></text>
+<rect x="868.0" y="424.0" width="366.0" height="38.0" rx="19.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="12" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="1051.0" y="447.0">Já temos o suficiente (pausar)</tspan></text>
+<rect x="478.0" y="484.0" width="780.0" height="44.0" rx="18.0" fill="#ffffff" stroke="#aaa" stroke-width="1.5"/>
+<text font-size="12.5" fill="#555"><tspan x="494.0" y="509.9">Já temos o suficiente · Fraldas G (30 de 30)</tspan></text>
+<rect x="1140.0" y="495.0" width="100.9" height="21.0" rx="10.5" fill="#d6d6d6" stroke="#999" stroke-width="1.5"/>
+<text font-size="11" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="1190.5" y="509.4">Meta atingida</tspan></text>
+<rect x="456.0" y="580.0" width="824.0" height="278.0" rx="24.0" fill="#ffffff" stroke="#222222" stroke-width="2" stroke-dasharray="6 4"/>
+<text font-size="16" fill="#222222" font-weight="700"><tspan x="478.0" y="611.2">Coordenação do local</tspan></text>
+<text font-size="13" fill="#444"><tspan x="478.0" y="642.4">Código de 6 dígitos da entrega</tspan></text>
+<rect x="478.0" y="652.0" width="379.0" height="50.0" rx="10.0" fill="#f2f2f2" stroke="#999" stroke-width="1.5"/>
+<text font-size="22" fill="#222222" text-anchor="middle" font-family="Consolas, 'Courier New', monospace"><tspan x="667.5" y="684.3">4 8 2 9 1 3</tspan></text>
+<rect x="478.0" y="714.0" width="379.0" height="42.0" rx="21.0" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="667.5" y="739.3">Confirmar entrega</tspan></text>
+<text font-size="13" fill="#444"><tspan x="879.0" y="642.4">Item</tspan></text>
+<rect x="879.0" y="650.0" width="379.0" height="36.0" rx="10.0" fill="#f2f2f2" stroke="#999" stroke-width="1.5"/>
+<text font-size="12.5" fill="#777"><tspan x="891.0" y="672.1">Ex.: Água potável (garrafas 1,5 L)</tspan></text>
+<text font-size="13" fill="#444"><tspan x="879.0" y="706.4">Quantidade (meta)</tspan></text>
+<text font-size="13" fill="#444"><tspan x="1074.5" y="706.4">Vale por (horas)</tspan></text>
+<rect x="879.0" y="714.0" width="183.5" height="34.0" rx="10.0" fill="#f2f2f2" stroke="#999" stroke-width="1.5"/>
+<text font-size="12.5" fill="#777"><tspan x="891.0" y="735.1">50</tspan></text>
+<rect x="1074.5" y="714.0" width="183.5" height="34.0" rx="10.0" fill="#f2f2f2" stroke="#999" stroke-width="1.5"/>
+<text font-size="12.5" fill="#777"><tspan x="1086.5" y="735.1">24</tspan></text>
+<rect x="879.0" y="760.0" width="16.0" height="16.0" rx="3.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="13" fill="#222222"><tspan x="903.0" y="772.4">Urgente (aparece primeiro na lista)</tspan></text>
+<rect x="879.0" y="784.0" width="16.0" height="16.0" rx="3.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="13" fill="#222222"><tspan x="903.0" y="796.4">É medicamento (só a Defesa Civil verá)</tspan></text>
+<rect x="879.0" y="810.0" width="379.0" height="38.0" rx="19.0" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1068.5" y="833.1">Abrir necessidade</tspan></text>
+<rect x="1330.0" y="70.0" width="300.0" height="65.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="90.3">Selo de confiança: Informado, Confirmado</tspan><tspan x="1364.0" y="107.2">pela comunidade ou Confirmado pela Defesa</tspan><tspan x="1364.0" y="124.2">Civil.</tspan></text>
+<circle cx="1346.0" cy="85.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="88.4">1</tspan></text>
+<circle cx="325.0" cy="457.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="325.0" y="460.4">1</tspan></text>
+<rect x="1330.0" y="147.0" width="300.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="167.3">Origem do dado: real (com fonte e hora),</tspan><tspan x="1364.0" y="184.2">simulado ou aguardando confirmação.</tspan></text>
+<circle cx="1346.0" cy="162.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="165.4">2</tspan></text>
+<circle cx="424.0" cy="536.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="424.0" y="539.4">2</tspan></text>
+<rect x="1330.0" y="207.0" width="300.0" height="31.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="227.3">Abre a rota no Google Maps.</tspan></text>
+<circle cx="1346.0" cy="222.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="225.4">3</tspan></text>
+<circle cx="424.0" cy="586.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="424.0" y="589.4">3</tspan></text>
+<rect x="1330.0" y="250.0" width="300.0" height="65.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="270.4">Reservar: só com login; some quando tudo</tspan><tspan x="1364.0" y="287.2">já está reservado. Sem login vira &quot;Entre</tspan><tspan x="1364.0" y="304.2">para reservar&quot;.</tspan></text>
+<circle cx="1346.0" cy="265.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="268.4">4</tspan></text>
+<circle cx="574.0" cy="328.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="574.0" y="331.4">4</tspan></text>
+<rect x="1330.0" y="327.0" width="300.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="347.4">Coordenador pausa o pedido na hora (&quot;já</tspan><tspan x="1364.0" y="364.2">temos o suficiente&quot;).</tspan></text>
+<circle cx="1346.0" cy="342.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="345.4">5</tspan></text>
+<circle cx="1258.0" cy="308.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1258.0" y="311.4">5</tspan></text>
+<rect x="1330.0" y="387.0" width="300.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="407.4">Item some da lista ao atingir a meta;</tspan><tspan x="1364.0" y="424.2">fica só este aviso.</tspan></text>
+<circle cx="1346.0" cy="402.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="405.4">6</tspan></text>
+<circle cx="1258.0" cy="506.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1258.0" y="509.4">6</tspan></text>
+<rect x="1330.0" y="447.0" width="300.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="467.4">Parte de coordenação: só quem coordena o</tspan><tspan x="1364.0" y="484.2">local e a Defesa Civil veem.</tspan></text>
+<circle cx="1346.0" cy="462.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="465.4">7</tspan></text>
+<circle cx="1270.0" cy="610.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1270.0" y="613.4">7</tspan></text>
+<rect x="1330.0" y="507.0" width="300.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="527.4">Medicamentos só aparecem para a Defesa</tspan><tspan x="1364.0" y="544.2">Civil (nunca na lista pública).</tspan></text>
+<circle cx="1346.0" cy="522.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="525.4">8</tspan></text>
+<circle cx="1258.0" cy="792.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1258.0" y="795.4">8</tspan></text>
+</svg>

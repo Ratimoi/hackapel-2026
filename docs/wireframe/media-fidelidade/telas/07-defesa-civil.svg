@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="1240" viewBox="0 0 1660 1240" font-family="'Segoe UI', Arial, sans-serif">
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker></defs>
+<rect width="1660" height="1240" fill="#ffffff"/>
+<text font-size="22" fill="#222222" font-weight="700"><tspan x="20.0" y="36.9">7 · Painel da Defesa Civil — panorama por zona e sinais da IA</tspan></text>
+<text font-size="13" fill="#666"><tspan x="20.0" y="56.4">Rota /defesa  ·  só o papel Defesa Civil  ·  panorama: componente pronto (panorama-ia.tsx), entra no topo da página</tspan></text>
+<rect x="20.0" y="70.0" width="1280.0" height="1140.0" rx="6.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<rect x="20.0" y="70.0" width="1280.0" height="32.0" rx="6.0" fill="#d6d6d6" stroke="#222222" stroke-width="2"/>
+<circle cx="36.0" cy="86.0" r="5" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<circle cx="52.0" cy="86.0" r="5" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<circle cx="68.0" cy="86.0" r="5" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<rect x="100.0" y="77.0" width="420.0" height="18.0" rx="9.0" fill="#ffffff" stroke="#999" stroke-width="1.5"/>
+<text font-size="11" fill="#666"><tspan x="112.0" y="89.5">pelotas-resiliente.app/defesa</tspan></text>
+<rect x="20.0" y="102.0" width="1280.0" height="1108.0" rx="0.0" fill="#f2f2f2" stroke="#f2f2f2" stroke-width="1.5"/>
+<rect x="40.0" y="118.0" width="22.0" height="22.0" rx="6.0" fill="#d6d6d6" stroke="#555555" stroke-width="1.5"/>
+<text font-size="16" fill="#222222" font-weight="700"><tspan x="70.0" y="135.2">Pelotas Resiliente</tspan></text>
+<rect x="331.4" y="112.0" width="657.1" height="36.0" rx="18.0" fill="#f2f2f2" stroke="#555555" stroke-width="1.5"/>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="386.9" y="134.9">Doar itens</tspan></text>
+<text font-size="12.5" fill="#999" text-anchor="middle"><tspan x="485.9" y="134.9">Doar tempo</tspan></text>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="574.0" y="134.9">Receber</tspan></text>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="673.0" y="134.9">Transparência</tspan></text>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="801.2" y="134.9">Minhas reservas</tspan></text>
+<rect x="869.0" y="116.0" width="113.6" height="28.0" rx="14.0" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text font-size="12.5" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="925.8" y="134.9">Defesa Civil</tspan></text>
+<rect x="1150.0" y="112.0" width="130.0" height="36.0" rx="18.0" fill="#f2f2f2" stroke="#555555" stroke-width="1.5"/>
+<circle cx="1170.0" cy="130.0" r="13" fill="#4a4a4a" stroke="#555555" stroke-width="1.5"/>
+<text font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1170.0" y="135.2">+</tspan></text>
+<circle cx="1204.0" cy="130.0" r="13" fill="#4a4a4a" stroke="#555555" stroke-width="1.5"/>
+<text font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1204.0" y="133.4">MI</tspan></text>
+<text font-size="12.5" fill="#222222"><tspan x="1226.0" y="134.9">Sair</tspan></text>
+<text font-size="26" fill="#222222" font-weight="700"><tspan x="300.0" y="196.7">Defesa Civil</tspan></text>
+<text font-size="13.5" fill="#555"><tspan x="300.0" y="220.8">Pause, edite ou remova qualquer local ou pedido. Tudo fica registrado.</tspan></text>
+<rect x="300.0" y="242.0" width="720.0" height="330.0" rx="10.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text font-size="17" fill="#222222" font-weight="700"><tspan x="316.0" y="272.1">Panorama das zonas afetadas</tspan></text>
+<text font-size="11.5" fill="#666"><tspan x="790.0" y="270.9">Resumo por IA (apoio à decisão)</tspan></text>
+<text font-size="13" fill="#333"><tspan x="316.0" y="298.4">Navegantes é a zona mais crítica: 4 pedidos abertos, 30% atendido,</tspan><tspan x="316.0" y="315.2">2 vencem em 24 h. Centro está quase atendido.</tspan></text>
+<text font-size="11.5" fill="#555" font-weight="700"><tspan x="316.0" y="346.9">Zona</tspan></text>
+<text font-size="11.5" fill="#555" font-weight="700"><tspan x="490.0" y="346.9">Locais</tspan></text>
+<text font-size="11.5" fill="#555" font-weight="700"><tspan x="560.0" y="346.9">Pedidos abertos</tspan></text>
+<text font-size="11.5" fill="#555" font-weight="700"><tspan x="690.0" y="346.9">Atendido</tspan></text>
+<text font-size="11.5" fill="#555" font-weight="700"><tspan x="770.0" y="346.9">Vencem em 24 h</tspan></text>
+<text font-size="11.5" fill="#555" font-weight="700"><tspan x="890.0" y="346.9">Medicamentos</tspan></text>
+<polyline points="316.0,354.0 1004.0,354.0" fill="none" stroke="#ccc" stroke-width="1"/>
+<text font-size="12.5" fill="#222222"><tspan x="316.0" y="369.9">Navegantes</tspan></text>
+<text font-size="12.5" fill="#222222"><tspan x="490.0" y="369.9">2</tspan></text>
+<text font-size="12.5" fill="#222222"><tspan x="560.0" y="369.9">4</tspan></text>
+<text font-size="12.5" fill="#222222"><tspan x="690.0" y="369.9">30%</tspan></text>
+<text font-size="12.5" fill="#222222"><tspan x="770.0" y="369.9">2</tspan></text>
+<text font-size="12.5" fill="#222222"><tspan x="890.0" y="369.9">1</tspan></text>
+<polyline points="316.0,380.0 1004.0,380.0" fill="none" stroke="#ccc" stroke-width="1"/>
+<text font-size="12.5" fill="#222222"><tspan x="316.0" y="395.9">Laranjal</tspan></text>
+<text font-size="12.5" fill="#222222"><tspan x="490.0" y="395.9">1</tspan></text>
+<text font-size="12.5" fill="#222222"><tspan x="560.0" y="395.9">2</tspan></text>
+<text font-size="12.5" fill="#222222"><tspan x="690.0" y="395.9">45%</tspan></text>
+<text font-size="12.5" fill="#222222"><tspan x="770.0" y="395.9">1</tspan></text>
+<text font-size="12.5" fill="#222222"><tspan x="890.0" y="395.9">0</tspan></text>
+<polyline points="316.0,406.0 1004.0,406.0" fill="none" stroke="#ccc" stroke-width="1"/>
+<text font-size="12.5" fill="#222222"><tspan x="316.0" y="421.9">Centro (simulado)</tspan></text>
+<text font-size="12.5" fill="#222222"><tspan x="490.0" y="421.9">3</tspan></text>
+<text font-size="12.5" fill="#222222"><tspan x="560.0" y="421.9">3</tspan></text>
+<text font-size="12.5" fill="#222222"><tspan x="690.0" y="421.9">85%</tspan></text>
+<text font-size="12.5" fill="#222222"><tspan x="770.0" y="421.9">0</tspan></text>
+<text font-size="12.5" fill="#222222"><tspan x="890.0" y="421.9">1</tspan></text>
+<text font-size="13.5" fill="#222222" font-weight="700"><tspan x="316.0" y="460.8">Para revisar</tspan></text>
+<text font-size="12.5" fill="#222222"><tspan x="316.0" y="481.9">• Possível local duplicado: &quot;Salão Navegantes&quot; e &quot;Salão Comunitário</tspan><tspan x="316.0" y="498.1">   Navegantes&quot;, a 80 m um do outro.</tspan><tspan x="316.0" y="514.4">• Pedido fora do padrão em &quot;Igreja do Fragata&quot;: 2000 de Arroz 5 kg,</tspan><tspan x="316.0" y="530.6">   mais de 5x a mediana dos outros pedidos desse item.</tspan></text>
+<text font-size="17" fill="#222222" font-weight="700"><tspan x="300.0" y="604.1">Informantes aguardando verificação</tspan></text>
+<rect x="300.0" y="618.0" width="720.0" height="120.0" rx="18.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="14" fill="#222222" font-weight="700"><tspan x="316.0" y="645.3">Neusa Farias</tspan></text>
+<text font-size="12.5" fill="#666"><tspan x="316.0" y="663.9">(53) 9xxxx-xxxx · enviado em 12/12 09:10</tspan></text>
+<rect x="884.0" y="630.0" width="120.0" height="30.0" rx="15.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="12" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="944.0" y="649.0">Ver CPF</tspan></text>
+<rect x="316.0" y="686.0" width="338.0" height="38.0" rx="19.0" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12.5" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="485.0" y="709.1">Verificar e liberar</tspan></text>
+<rect x="666.0" y="686.0" width="338.0" height="38.0" rx="19.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="12.5" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="835.0" y="709.1">Recusar</tspan></text>
+<text font-size="17" fill="#222222" font-weight="700"><tspan x="300.0" y="774.1">Todos os locais</tspan></text>
+<rect x="300.0" y="788.0" width="720.0" height="262.0" rx="18.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="15" fill="#222222" font-weight="700"><tspan x="316.0" y="816.2">Salão Comunitário Navegantes</tspan></text>
+<text font-size="12.5" fill="#666"><tspan x="316.0" y="835.9">Alojamento · por Neusa F.</tspan></text>
+<rect x="316.0" y="846.0" width="48.5" height="20.5" rx="10.2" fill="#d6d6d6" stroke="#999" stroke-width="1.5"/>
+<text font-size="10.5" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="340.2" y="860.0">ativo</tspan></text>
+<rect x="370.4" y="846.0" width="188.5" height="20.5" rx="10.2" fill="#d6d6d6" stroke="#999" stroke-width="1.5"/>
+<text font-size="10.5" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="464.7" y="860.0">Confirmado pela Defesa Civil</tspan></text>
+<rect x="565.0" y="846.0" width="42.4" height="20.5" rx="10.2" fill="#d6d6d6" stroke="#999" stroke-width="1.5"/>
+<text font-size="10.5" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="586.1" y="860.0">Real</tspan></text>
+<rect x="316.0" y="874.0" width="120.0" height="30.0" rx="15.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="12" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="376.0" y="893.0">Pausar local</tspan></text>
+<rect x="444.0" y="874.0" width="130.0" height="30.0" rx="15.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="12" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="509.0" y="893.0">Remover local</tspan></text>
+<rect x="316.0" y="916.0" width="688.0" height="56.0" rx="14.0" fill="#f2f2f2" stroke="#bbb" stroke-width="1.5"/>
+<text font-size="13" fill="#222222" font-weight="700"><tspan x="330.0" y="936.4">Cobertores — 12/50 · ativa</tspan></text>
+<rect x="330.0" y="942.0" width="80.0" height="24.0" rx="12.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="11" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="370.0" y="957.6">Pausar</tspan></text>
+<rect x="418.0" y="942.0" width="86.0" height="24.0" rx="12.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="11" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="461.0" y="957.6">Remover</tspan></text>
+<rect x="316.0" y="980.0" width="688.0" height="56.0" rx="14.0" fill="#f2f2f2" stroke="#bbb" stroke-width="1.5"/>
+<text font-size="13" fill="#222222" font-weight="700"><tspan x="330.0" y="1000.4">Insulina — 0/20 · ativa · medicamento (privado)</tspan></text>
+<rect x="330.0" y="1006.0" width="80.0" height="24.0" rx="12.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="11" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="370.0" y="1021.6">Pausar</tspan></text>
+<rect x="418.0" y="1006.0" width="86.0" height="24.0" rx="12.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="11" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="461.0" y="1021.6">Remover</tspan></text>
+<text font-size="17" fill="#222222" font-weight="700"><tspan x="300.0" y="1084.2">Últimas ações registradas</tspan></text>
+<rect x="300.0" y="1098.0" width="720.0" height="74.0" rx="18.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="12.5" fill="#444"><tspan x="316.0" y="1121.9">12/12 15:02 · alterar_status (necessidade)</tspan><tspan x="316.0" y="1138.1">12/12 14:30 · definir_origem (local)</tspan></text>
+<rect x="1330.0" y="70.0" width="300.0" height="65.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="90.3">IA resume por zona e põe a mais crítica</tspan><tspan x="1364.0" y="107.2">primeiro. Sem IA: resumo por regras</tspan><tspan x="1364.0" y="124.2">(mesma tabela).</tspan></text>
+<circle cx="1346.0" cy="85.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="88.4">1</tspan></text>
+<circle cx="1010.0" cy="264.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1010.0" y="267.4">1</tspan></text>
+<rect x="1330.0" y="147.0" width="300.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="167.3">Zonas = locais próximos agrupados. Dado</tspan><tspan x="1364.0" y="184.2">simulado vem marcado.</tspan></text>
+<circle cx="1346.0" cy="162.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="165.4">2</tspan></text>
+<circle cx="1004.0" cy="392.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1004.0" y="395.4">2</tspan></text>
+<rect x="1330.0" y="207.0" width="300.0" height="65.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="227.3">Sinais da IA: local duplicado e pedido</tspan><tspan x="1364.0" y="244.2">fora do padrão, com explicação. Só</tspan><tspan x="1364.0" y="261.1">sugere; quem decide é a Defesa Civil.</tspan></text>
+<circle cx="1346.0" cy="222.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="225.4">3</tspan></text>
+<circle cx="1004.0" cy="488.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1004.0" y="491.4">3</tspan></text>
+<rect x="1330.0" y="284.0" width="300.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="304.4">CPF só aparece aqui, ao clicar. Verificar</tspan><tspan x="1364.0" y="321.2">libera o informante a criar locais.</tspan></text>
+<circle cx="1346.0" cy="299.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="302.4">4</tspan></text>
+<circle cx="1016.0" cy="645.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1016.0" y="648.4">4</tspan></text>
+<rect x="1330.0" y="344.0" width="300.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="364.4">Liberdade total: pausa, reativa ou remove</tspan><tspan x="1364.0" y="381.2">qualquer local, sem justificar.</tspan></text>
+<circle cx="1346.0" cy="359.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="362.4">5</tspan></text>
+<circle cx="574.0" cy="889.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="574.0" y="892.4">5</tspan></text>
+<rect x="1330.0" y="404.0" width="300.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="424.4">Medicamentos só aparecem para a Defesa</tspan><tspan x="1364.0" y="441.2">Civil.</tspan></text>
+<circle cx="1346.0" cy="419.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="422.4">6</tspan></text>
+<circle cx="1000.0" cy="1008.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1000.0" y="1011.4">6</tspan></text>
+<rect x="1330.0" y="464.0" width="300.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="484.4">Pausar ou remover tira o item do mapa</tspan><tspan x="1364.0" y="501.2">público na hora.</tspan></text>
+<circle cx="1346.0" cy="479.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="482.4">7</tspan></text>
+<circle cx="504.0" cy="954.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="504.0" y="957.4">7</tspan></text>
+<rect x="1330.0" y="524.0" width="300.0" height="31.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="544.4">Toda ação fica registrada (auditoria).</tspan></text>
+<circle cx="1346.0" cy="539.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="542.4">8</tspan></text>
+<circle cx="1004.0" cy="1134.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1004.0" y="1137.4">8</tspan></text>
+</svg>

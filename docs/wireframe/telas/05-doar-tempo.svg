@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="900" viewBox="0 0 1660 900" font-family="'Segoe UI', Arial, sans-serif">
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker></defs>
+<rect width="1660" height="900" fill="#ffffff"/>
+<text font-size="22" fill="#222222" font-weight="700"><tspan x="20.0" y="36.9">5 · Doar tempo</tspan></text>
+<text font-size="13" fill="#666"><tspan x="20.0" y="56.4">Tarefas de voluntariado com vagas; inscrição e check-in no local</tspan></text>
+<rect x="20.0" y="70.0" width="1280.0" height="800.0" rx="6.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<rect x="20.0" y="70.0" width="1280.0" height="32.0" rx="6.0" fill="#d6d6d6" stroke="#222222" stroke-width="2"/>
+<circle cx="36.0" cy="86.0" r="5" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<circle cx="52.0" cy="86.0" r="5" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<circle cx="68.0" cy="86.0" r="5" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<rect x="100.0" y="77.0" width="420.0" height="18.0" rx="9.0" fill="#ffffff" stroke="#999" stroke-width="1.5"/>
+<text font-size="11" fill="#666"><tspan x="112.0" y="89.5">/tarefas</tspan></text>
+<rect x="20.0" y="102.0" width="1280.0" height="768.0" rx="0.0" fill="#f2f2f2" stroke="#f2f2f2" stroke-width="1.5"/>
+<rect x="40.0" y="118.0" width="22.0" height="22.0" rx="6.0" fill="#d6d6d6" stroke="#555555" stroke-width="1.5"/>
+<text font-size="16" fill="#222222" font-weight="700"><tspan x="70.0" y="135.2">AjudaAI</tspan></text>
+<rect x="388.2" y="112.0" width="543.5" height="36.0" rx="18.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="443.8" y="134.9">Doar itens</tspan></text>
+<rect x="493.2" y="116.0" width="99.0" height="28.0" rx="14.0" fill="#d6d6d6" stroke="#222222" stroke-width="1.5"/>
+<text font-size="12.5" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="542.8" y="134.9">Doar tempo</tspan></text>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="630.8" y="134.9">Receber</tspan></text>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="729.8" y="134.9">Transparência</tspan></text>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="858.0" y="134.9">Minhas reservas</tspan></text>
+<rect x="1130.0" y="112.0" width="150.0" height="36.0" rx="18.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<circle cx="1150.0" cy="130.0" r="12" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="12" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="1150.0" y="133.4">i</tspan></text>
+<circle cx="1180.0" cy="130.0" r="12" fill="#4a4a4a" stroke="#555555" stroke-width="1.5"/>
+<text font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1180.0" y="134.3">+</tspan></text>
+<circle cx="1210.0" cy="130.0" r="12" fill="#d6d6d6" stroke="#555555" stroke-width="1.5"/>
+<text font-size="12" fill="#222222"><tspan x="1240.0" y="134.4">Sair</tspan></text>
+<text font-size="26" fill="#222222" font-weight="700"><tspan x="180.0" y="206.7">Doar tempo</tspan></text>
+<rect x="180.0" y="224.0" width="420.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="180.0" y="262.0" width="600.0" height="150.0" rx="20.0" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="182.0" y="362.0" width="596.0" height="48.0" rx="18.0" fill="#f2f2f2" stroke="#f2f2f2" stroke-width="1.5"/>
+<rect x="182.0" y="362.0" width="596.0" height="24.0" rx="0.0" fill="#f2f2f2" stroke="#f2f2f2" stroke-width="1.5"/>
+<rect x="180.0" y="262.0" width="600.0" height="150.0" rx="20.0" fill="none" stroke="#222222" stroke-width="1.5"/>
+<polyline points="180.0,362.0 780.0,362.0" fill="none" stroke="#ddd" stroke-width="1"/>
+<rect x="196.0" y="280.0" width="280.0" height="14.0" rx="7.0" fill="#a9a9a9" stroke="#a9a9a9" stroke-width="1"/>
+<rect x="610.0" y="278.0" width="150.0" height="20.0" rx="10.0" fill="#f2f2f2" stroke="#555555" stroke-width="1.5"/>
+<rect x="196.0" y="312.0" width="300.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="196.0" y="328.0" width="180.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="196.0" y="380.0" width="120.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="560.0" y="370.0" width="200.0" height="34.0" rx="17.0" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="660.0" y="390.8">Entre para se inscrever</tspan></text>
+<rect x="180.0" y="424.0" width="600.0" height="150.0" rx="20.0" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="182.0" y="524.0" width="596.0" height="48.0" rx="18.0" fill="#f2f2f2" stroke="#f2f2f2" stroke-width="1.5"/>
+<rect x="182.0" y="524.0" width="596.0" height="24.0" rx="0.0" fill="#f2f2f2" stroke="#f2f2f2" stroke-width="1.5"/>
+<rect x="180.0" y="424.0" width="600.0" height="150.0" rx="20.0" fill="none" stroke="#222222" stroke-width="1.5"/>
+<polyline points="180.0,524.0 780.0,524.0" fill="none" stroke="#ddd" stroke-width="1"/>
+<rect x="196.0" y="442.0" width="280.0" height="14.0" rx="7.0" fill="#a9a9a9" stroke="#a9a9a9" stroke-width="1"/>
+<rect x="610.0" y="440.0" width="150.0" height="20.0" rx="10.0" fill="#f2f2f2" stroke="#555555" stroke-width="1.5"/>
+<rect x="196.0" y="474.0" width="300.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="196.0" y="490.0" width="180.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="196.0" y="542.0" width="120.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="560.0" y="532.0" width="200.0" height="34.0" rx="17.0" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="660.0" y="552.8">Entre para se inscrever</tspan></text>
+<rect x="180.0" y="586.0" width="600.0" height="150.0" rx="20.0" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="182.0" y="686.0" width="596.0" height="48.0" rx="18.0" fill="#f2f2f2" stroke="#f2f2f2" stroke-width="1.5"/>
+<rect x="182.0" y="686.0" width="596.0" height="24.0" rx="0.0" fill="#f2f2f2" stroke="#f2f2f2" stroke-width="1.5"/>
+<rect x="180.0" y="586.0" width="600.0" height="150.0" rx="20.0" fill="none" stroke="#aaa" stroke-width="1.5" stroke-dasharray="6 4"/>
+<polyline points="180.0,686.0 780.0,686.0" fill="none" stroke="#ddd" stroke-width="1"/>
+<rect x="196.0" y="604.0" width="280.0" height="14.0" rx="7.0" fill="#a9a9a9" stroke="#a9a9a9" stroke-width="1"/>
+<rect x="610.0" y="602.0" width="150.0" height="20.0" rx="10.0" fill="#f2f2f2" stroke="#555555" stroke-width="1.5"/>
+<rect x="196.0" y="636.0" width="300.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="196.0" y="652.0" width="180.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="196.0" y="704.0" width="120.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<text font-size="12.5" fill="#888" font-weight="700"><tspan x="660.0" y="713.9">Lotada</tspan></text>
+<rect x="800.0" y="262.0" width="360.0" height="360.0" rx="24.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text font-size="15" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="980.0" y="294.2">Sua inscrição</tspan></text>
+<rect x="870.0" y="314.0" width="220.0" height="220.0" rx="0.0" fill="#f2f2f2" stroke="#555555" stroke-width="1.5"/>
+<polyline points="870.0,314.0 1090.0,534.0" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<polyline points="1090.0,314.0 870.0,534.0" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<rect x="965.0" y="411.0" width="30.0" height="26.0" rx="0.0" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.5"/>
+<text font-size="12" fill="#555555" text-anchor="middle"><tspan x="980.0" y="427.4">QR</tspan></text>
+<text font-size="22" fill="#222222" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-weight="700"><tspan x="980.0" y="572.9">000 000</tspan></text>
+<rect x="1330.0" y="70.0" width="300.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="90.3">Pílula de origem: Simulado, Aguardando</tspan><tspan x="1364.0" y="107.2">confirmação ou Verificado.</tspan></text>
+<circle cx="1346.0" cy="85.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="88.4">1</tspan></text>
+<circle cx="760.0" cy="288.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="760.0" y="291.4">1</tspan></text>
+<rect x="1330.0" y="130.0" width="300.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="150.3">Tarefa fecha ao lotar ou ao passar do</tspan><tspan x="1364.0" y="167.2">horário.</tspan></text>
+<circle cx="1346.0" cy="145.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="148.4">2</tspan></text>
+<circle cx="756.0" cy="710.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="756.0" y="713.4">2</tspan></text>
+<rect x="1330.0" y="190.0" width="300.0" height="31.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="210.3">Check-in por QR no local, em &quot;Receber&quot;.</tspan></text>
+<circle cx="1346.0" cy="205.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="208.4">3</tspan></text>
+<circle cx="1090.0" cy="424.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1090.0" y="427.4">3</tspan></text>
+</svg>

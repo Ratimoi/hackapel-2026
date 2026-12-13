@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="900" viewBox="0 0 1660 900" font-family="'Segoe UI', Arial, sans-serif">
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker></defs>
+<rect width="1660" height="900" fill="#ffffff"/>
+<text font-size="22" fill="#222222" font-weight="700"><tspan x="20.0" y="36.9">3 · Reservar a doação</tspan></text>
+<text font-size="13" fill="#666"><tspan x="20.0" y="56.4">Rota /locais/[id]/reservar  ·  escolhe a quantidade e gera o QR</tspan></text>
+<rect x="20.0" y="70.0" width="1280.0" height="800.0" rx="6.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<rect x="20.0" y="70.0" width="1280.0" height="32.0" rx="6.0" fill="#d6d6d6" stroke="#222222" stroke-width="2"/>
+<circle cx="36.0" cy="86.0" r="5" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<circle cx="52.0" cy="86.0" r="5" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<circle cx="68.0" cy="86.0" r="5" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<rect x="100.0" y="77.0" width="420.0" height="18.0" rx="9.0" fill="#ffffff" stroke="#999" stroke-width="1.5"/>
+<text font-size="11" fill="#666"><tspan x="112.0" y="89.5">pelotas-resiliente.app/locais/…/reservar</tspan></text>
+<rect x="20.0" y="102.0" width="1280.0" height="768.0" rx="0.0" fill="#f2f2f2" stroke="#f2f2f2" stroke-width="1.5"/>
+<rect x="40.0" y="118.0" width="22.0" height="22.0" rx="6.0" fill="#d6d6d6" stroke="#555555" stroke-width="1.5"/>
+<text font-size="16" fill="#222222" font-weight="700"><tspan x="70.0" y="135.2">Pelotas Resiliente</tspan></text>
+<rect x="388.2" y="112.0" width="543.5" height="36.0" rx="18.0" fill="#f2f2f2" stroke="#555555" stroke-width="1.5"/>
+<rect x="394.2" y="116.0" width="99.0" height="28.0" rx="14.0" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<text font-size="12.5" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="443.8" y="134.9">Doar itens</tspan></text>
+<text font-size="12.5" fill="#999" text-anchor="middle"><tspan x="542.8" y="134.9">Doar tempo</tspan></text>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="630.8" y="134.9">Receber</tspan></text>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="729.8" y="134.9">Transparência</tspan></text>
+<text font-size="12.5" fill="#222222" text-anchor="middle"><tspan x="858.0" y="134.9">Minhas reservas</tspan></text>
+<rect x="1184.0" y="112.0" width="96.0" height="36.0" rx="18.0" fill="#f2f2f2" stroke="#555555" stroke-width="1.5"/>
+<circle cx="1204.0" cy="130.0" r="13" fill="#4a4a4a" stroke="#555555" stroke-width="1.5"/>
+<text font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1204.0" y="133.4">MI</tspan></text>
+<text font-size="12.5" fill="#222222"><tspan x="1226.0" y="134.9">Sair</tspan></text>
+<text font-size="13" fill="#555555" font-weight="700"><tspan x="180.0" y="264.4">‹ Voltar ao local</tspan></text>
+<rect x="180.0" y="282.0" width="520.0" height="380.0" rx="24.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<rect x="202.0" y="304.0" width="44.0" height="44.0" rx="8.0" fill="#d6d6d6" stroke="#555555" stroke-width="1.5"/>
+<text font-size="22" fill="#222222" font-weight="700"><tspan x="258.0" y="322.9">Cobertores</tspan></text>
+<text font-size="12" fill="#666"><tspan x="258.0" y="341.4">Salão Comunitário Navegantes</tspan></text>
+<rect x="258.0" y="348.0" width="188.5" height="20.5" rx="10.2" fill="#d6d6d6" stroke="#999" stroke-width="1.5"/>
+<text font-size="10.5" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="352.3" y="362.0">Confirmado pela Defesa Civil</tspan></text>
+<rect x="202.0" y="392.0" width="476.0" height="96.0" rx="18.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="13" fill="#222222" font-weight="700"><tspan x="218.0" y="418.4">Andamento do pedido</tspan></text>
+<text font-size="13" fill="#222222" font-weight="700"><tspan x="600.0" y="418.4">12 de 50</tspan></text>
+<rect x="218.0" y="430.0" width="444.0" height="9.0" rx="4.0" fill="#ffffff" stroke="#999" stroke-width="1.5"/>
+<rect x="218.0" y="430.0" width="106.6" height="9.0" rx="4.0" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<rect x="324.6" y="430.0" width="71.0" height="9.0" rx="0.0" fill="#a8a8a8" stroke="#a8a8a8" stroke-width="1.5"/>
+<text font-size="11.5" fill="#666"><tspan x="218.0" y="458.9">Barra escura: entregue · clara: reservado</tspan></text>
+<text font-size="11.5" fill="#666"><tspan x="600.0" y="458.9">faltam 30</tspan></text>
+<rect x="202.0" y="506.0" width="476.0" height="60.0" rx="16.0" fill="#f2f2f2" stroke="#999" stroke-width="1.5"/>
+<text font-size="12.5" fill="#333"><tspan x="216.0" y="527.9">Este pedido expira em 5 h (sáb 12/12 20:00).</tspan><tspan x="216.0" y="544.1">Entregue dentro desse prazo.</tspan></text>
+<rect x="716.0" y="282.0" width="430.0" height="470.0" rx="24.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text font-size="18" fill="#222222" font-weight="700"><tspan x="738.0" y="319.1">Quanto você vai levar?</tspan></text>
+<rect x="738.0" y="340.0" width="386.0" height="64.0" rx="18.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<circle cx="768.0" cy="372.0" r="22" fill="#f2f2f2" stroke="#555555" stroke-width="1.5"/>
+<text font-size="22" fill="#222222" text-anchor="middle"><tspan x="768.0" y="378.9">−</tspan></text>
+<text font-size="28" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="931.0" y="378.6">6</tspan></text>
+<circle cx="1094.0" cy="372.0" r="22" fill="#f2f2f2" stroke="#555555" stroke-width="1.5"/>
+<text font-size="22" fill="#222222" text-anchor="middle"><tspan x="1094.0" y="378.9">+</tspan></text>
+<text font-size="12" fill="#666"><tspan x="738.0" y="425.4">Você pode reservar até 30 agora.</tspan></text>
+<rect x="738.0" y="442.0" width="386.0" height="100.0" rx="18.0" fill="#ffffff" stroke="#aaa" stroke-width="1.5"/>
+<text font-size="13" fill="#666"><tspan x="754.0" y="466.4">Você leva</tspan></text>
+<text font-size="13" fill="#222222" font-weight="700"><tspan x="1100.5" y="466.4">6</tspan></text>
+<text font-size="13" fill="#666"><tspan x="754.0" y="494.4">Saldo depois da sua reserva</tspan></text>
+<text font-size="13" fill="#222222" font-weight="700"><tspan x="1093.0" y="494.4">24</tspan></text>
+<text font-size="13" fill="#666"><tspan x="754.0" y="522.4">Entregar até</tspan></text>
+<text font-size="13" fill="#222222" font-weight="700"><tspan x="995.5" y="522.4">sáb 12/12 20:00</tspan></text>
+<rect x="738.0" y="562.0" width="386.0" height="50.0" rx="25.0" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="14.5" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="931.0" y="591.8">Reservar 6 e gerar QR</tspan></text>
+<text font-size="12" fill="#666" text-anchor="middle"><tspan x="931.0" y="637.4">Se não puder levar, cancele para liberar</tspan><tspan x="931.0" y="653.0">a vaga a outra pessoa.</tspan></text>
+<rect x="1330.0" y="70.0" width="300.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="90.3">Mostra quanto já foi entregue e reservado</tspan><tspan x="1364.0" y="107.2">do pedido.</tspan></text>
+<circle cx="1346.0" cy="85.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="88.4">1</tspan></text>
+<circle cx="678.0" cy="434.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="678.0" y="437.4">1</tspan></text>
+<rect x="1330.0" y="130.0" width="300.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="150.3">Pedido tem validade: some sozinho ao</tspan><tspan x="1364.0" y="167.2">vencer.</tspan></text>
+<circle cx="1346.0" cy="145.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="148.4">2</tspan></text>
+<circle cx="678.0" cy="536.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="678.0" y="539.4">2</tspan></text>
+<rect x="1330.0" y="190.0" width="300.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="210.3">− / +: não deixa passar do saldo que</tspan><tspan x="1364.0" y="227.2">falta.</tspan></text>
+<circle cx="1346.0" cy="205.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="208.4">3</tspan></text>
+<circle cx="1116.0" cy="372.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1116.0" y="375.4">3</tspan></text>
+<rect x="1330.0" y="250.0" width="300.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="270.4">Cria a reserva (vale 2 h, até 5 por</tspan><tspan x="1364.0" y="287.2">pessoa) e abre a tela do QR.</tspan></text>
+<circle cx="1346.0" cy="265.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="268.4">4</tspan></text>
+<circle cx="1124.0" cy="587.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1124.0" y="590.4">4</tspan></text>
+<rect x="1330.0" y="310.0" width="300.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="1364.0" y="330.4">Se o pedido venceu, pausou ou lotou:</tspan><tspan x="1364.0" y="347.2">&quot;Este pedido não está disponível&quot;.</tspan></text>
+<circle cx="1346.0" cy="325.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="1346.0" y="328.4">5</tspan></text>
+<circle cx="310.0" cy="260.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="310.0" y="263.4">5</tspan></text>
+</svg>

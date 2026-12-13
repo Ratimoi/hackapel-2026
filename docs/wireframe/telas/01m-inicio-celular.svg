@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="940" viewBox="0 0 900 940" font-family="'Segoe UI', Arial, sans-serif">
+<defs><marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222222"/></marker></defs>
+<rect width="900" height="940" fill="#ffffff"/>
+<text font-size="22" fill="#222222" font-weight="700"><tspan x="20.0" y="36.9">1m · Início no celular</tspan></text>
+<text font-size="13" fill="#666"><tspan x="20.0" y="56.4">Painel vira gaveta embaixo; mapa atrás; menu em duas linhas</tspan></text>
+<rect x="28.0" y="68.0" width="414.0" height="844.0" rx="40.0" fill="#d6d6d6" stroke="#222222" stroke-width="2"/>
+<rect x="40.0" y="80.0" width="390.0" height="820.0" rx="28.0" fill="#ffffff" stroke="#222222" stroke-width="1.5"/>
+<rect x="40.0" y="110.0" width="390.0" height="760.0" rx="0.0" fill="#f2f2f2" stroke="#555555" stroke-width="1.5"/>
+<polyline points="40.0,110.0 430.0,870.0" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<polyline points="430.0,110.0 40.0,870.0" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<rect x="164.0" y="477.0" width="142.0" height="26.0" rx="0.0" fill="#ffffff" stroke="#9a9a9a" stroke-width="1.5"/>
+<text font-size="12" fill="#555555" text-anchor="middle"><tspan x="235.0" y="493.4">MAPA com os locais</tspan></text>
+<rect x="54.0" y="120.0" width="20.0" height="20.0" rx="5.0" fill="#d6d6d6" stroke="#555555" stroke-width="1.5"/>
+<text font-size="14" fill="#222222" font-weight="700"><tspan x="82.0" y="133.3">AjudaAI</tspan></text>
+<rect x="300.0" y="114.0" width="116.0" height="32.0" rx="16.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<rect x="346.0" y="117.0" width="66.0" height="26.0" rx="13.0" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="379.0" y="133.6">Entrar</tspan></text>
+<rect x="54.0" y="160.0" width="362.0" height="40.0" rx="20.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<rect x="70.0" y="176.0" width="330.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="50.0" y="500.0" width="370.0" height="380.0" rx="24.0" fill="#ffffff" stroke="#222222" stroke-width="2"/>
+<text font-size="17" fill="#222222" font-weight="700"><tspan x="66.0" y="532.1">Como você quer ajudar?</tspan></text>
+<rect x="66.0" y="548.0" width="338.0" height="38.0" rx="19.0" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="13" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="235.0" y="571.3">Doar itens</tspan></text>
+<rect x="66.0" y="594.0" width="338.0" height="38.0" rx="19.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="13" fill="#222222" text-anchor="middle" font-weight="700"><tspan x="235.0" y="617.3">Como posso ajudar?</tspan></text>
+<text font-size="13" fill="#555" text-anchor="middle" font-weight="700"><tspan x="235.0" y="654.4">Preciso de ajuda</tspan></text>
+<rect x="66.0" y="670.0" width="338.0" height="38.0" rx="10.0" fill="#f2f2f2" stroke="#999" stroke-width="1.5"/>
+<text font-size="13" fill="#777"><tspan x="78.0" y="693.3">Buscar</tspan></text>
+<rect x="66.0" y="720.0" width="92.0" height="24.0" rx="12.0" fill="#4a4a4a" stroke="#555555" stroke-width="1.5"/>
+<rect x="166.0" y="720.0" width="92.0" height="24.0" rx="12.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<rect x="266.0" y="720.0" width="92.0" height="24.0" rx="12.0" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text font-size="14" fill="#222222" font-weight="700"><tspan x="66.0" y="771.3">Precisam agora</tspan></text>
+<rect x="68.0" y="788.0" width="30.0" height="30.0" rx="8.0" fill="#d6d6d6" stroke="#555555" stroke-width="1.5"/>
+<rect x="110.0" y="792.0" width="274.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="110.0" y="806.0" width="191.8" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="68.0" y="834.0" width="30.0" height="30.0" rx="8.0" fill="#d6d6d6" stroke="#555555" stroke-width="1.5"/>
+<rect x="110.0" y="838.0" width="274.0" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="110.0" y="852.0" width="191.8" height="8.0" rx="4.0" fill="#cfcfcf" stroke="#cfcfcf" stroke-width="1"/>
+<rect x="480.0" y="90.0" width="380.0" height="31.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="514.0" y="110.3">Painel &quot;Como você quer ajudar?&quot; vira gaveta embaixo.</tspan></text>
+<circle cx="496.0" cy="105.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="496.0" y="108.4">1</tspan></text>
+<circle cx="416.0" cy="520.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="416.0" y="523.4">1</tspan></text>
+<rect x="480.0" y="133.0" width="380.0" height="48.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="514.0" y="153.3">Menu em linha própria, com rolagem lateral;</tspan><tspan x="514.0" y="170.2">cabeçalho logado cabe em duas linhas a 375 px.</tspan></text>
+<circle cx="496.0" cy="148.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="496.0" y="151.4">2</tspan></text>
+<circle cx="410.0" cy="180.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="410.0" y="183.4">2</tspan></text>
+<rect x="480.0" y="193.0" width="380.0" height="31.0" rx="6.0" fill="#fafafa" stroke="#888" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text font-size="13" fill="#222222"><tspan x="514.0" y="213.3">Preciso de ajuda logo abaixo dos botões principais.</tspan></text>
+<circle cx="496.0" cy="208.0" r="11" fill="#4a4a4a" stroke="#4a4a4a" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="496.0" y="211.4">3</tspan></text>
+<circle cx="295.0" cy="648.0" r="11" fill="#4a4a4a" stroke="#ffffff" stroke-width="1.5"/>
+<text font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700"><tspan x="295.0" y="651.4">3</tspan></text>
+</svg>
