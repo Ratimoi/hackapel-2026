@@ -54,8 +54,9 @@ const ENTRADAS: Entrada[] = [
     resposta: [
       "Para proteger quem foi atingido, não pedimos nem mostramos endereços de pessoas afetadas.",
       "",
-      "1. Toque em Ordenar por perto de mim em Doar itens.",
-      "2. Vá ao ponto de coleta mais próximo e retire o que precisa.",
+      '1. Na tela inicial, toque em "Preciso de ajuda".',
+      '2. Toque em "Achar o ponto de coleta mais próximo" para ver o ponto de coleta mais próximo.',
+      "3. Vá até lá e retire o que precisa.",
       "",
       "Sem ponto de coleta ativo perto de você? Ligue para a Defesa Civil: 199.",
     ].join("\n"),

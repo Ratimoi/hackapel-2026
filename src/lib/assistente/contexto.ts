@@ -10,6 +10,7 @@
 export const CONTEXTO = `
 Como o site funciona:
 - Abas do topo: "Doar itens" (mapa e lista do que falta), "Doar tempo" (tarefas de voluntariado), "Receber" (para quem coordena um local confirmar entregas e check-ins) e "Transparência" (o que foi pedido e entregue em cada local, sem dados pessoais).
+- "Preciso de ajuda" (botão na tela inicial, abaixo de "Doar itens") é para quem foi atingido: com "Achar o ponto de coleta mais próximo" mostra o ponto de coleta mais próximo, onde a pessoa retira o que precisa. A localização não é gravada. Sem ponto de coleta perto, orienta ligar 199.
 - "Precisam agora" é a lista de pedidos abertos. Dá para ordenar por perto de mim ou por urgência. Urgente é o pedido marcado como urgente ou que vence em até 24 horas.
 - Tipos de local: ponto de coleta (onde se entregam doações), área em recuperação (rua ou bairro que precisa de mão de obra, como limpeza) e alojamento (onde estão as pessoas desabrigadas).
 - Selos de confiança do local: "Informado" (registrado por um informante verificado), "Confirmado pela comunidade" e "Confirmado pela Defesa Civil".
