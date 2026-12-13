@@ -173,7 +173,7 @@ describe("medicamentos nunca chegam à IA (RF-08)", () => {
         meta: 5,
         entregue: 0,
         origem: "real",
-        local: { nome: "Posto", endereco: null },
+        local: { tipo: "ponto_coleta", nome: "Posto", endereco: null },
       },
       {
         item: "Kit",
@@ -181,7 +181,7 @@ describe("medicamentos nunca chegam à IA (RF-08)", () => {
         meta: 5,
         entregue: 0,
         origem: "real",
-        local: { nome: "Posto", endereco: null },
+        local: { tipo: "ponto_coleta", nome: "Posto", endereco: null },
       },
     ]);
     expect(r).toEqual([]);
@@ -204,7 +204,7 @@ describe("medicamentos nunca chegam à IA (RF-08)", () => {
               meta: 10,
               entregue: 0,
               origem: "real",
-              local: { nome: "Posto", endereco: null },
+              local: { tipo: "ponto_coleta", nome: "Posto", endereco: null },
             },
           ]),
       },
@@ -230,7 +230,7 @@ describe("resumir", () => {
         meta: 5,
         entregue: 5,
         origem: "real",
-        local: { nome: "Ginásio", endereco: null },
+        local: { tipo: "ponto_coleta", nome: "Ginásio", endereco: null },
       },
     ]);
     expect(r).toEqual([
@@ -273,6 +273,46 @@ describe("contexto do assistente", () => {
     expect(CONTEXTO).not.toMatch(/\d{3}\.?\d{3}\.?\d{3}-?\d{2}/); // CPF
     expect(CONTEXTO).not.toMatch(/\(?\d{2}\)?\s?9?\d{4}-?\d{4}/); // telefone
     expect(CONTEXTO).not.toMatch(/@|api[_-]?key|eyJ/i); // e-mail, chave, token
+  });
+});
+
+describe("endereços dos afetados (RF-18)", () => {
+  it.each(["area_recuperacao", "alojamento", "desconhecido"])(
+    "omite o endereço livre de %s no contexto enviado ao provedor",
+    (tipo) => {
+      const lista = resumir([
+        {
+          item: "Água",
+          meta: 10,
+          entregue: 0,
+          origem: "simulado",
+          local: {
+            tipo,
+            nome: "Local simulado",
+            endereco: "Rua Fictícia, 123, Centro",
+          },
+        },
+      ]);
+      expect(lista).toHaveLength(1);
+      expect(JSON.stringify(lista)).not.toContain("Rua Fictícia");
+    },
+  );
+  it("omite detalhes pessoais de erros nos logs e na resposta de fallback", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      const falhar = async () => {
+        throw new Error("Rua Fictícia, 123");
+      };
+      const resposta = await responder(
+        { pergunta: "Como doar?" },
+        { gerar: falhar, necessidades: falhar },
+      );
+      expect(JSON.stringify([warn.mock.calls, resposta])).not.toContain(
+        "Rua Fictícia",
+      );
+    } finally {
+      warn.mockRestore();
+    }
   });
 });
 

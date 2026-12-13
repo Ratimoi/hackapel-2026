@@ -85,3 +85,15 @@ Rodar a 375 px (celular) e repetir a lista pública só com teclado. Cada falha 
 | 13  | Márcio            | Envia `NOVO` no simulador LoRa (`/defesa/lora`)                           | Local novo aparece como simulado; a tela diz que não há rádio real                                               | RF-14          |
 | 14  | Qualquer          | Abre `/locais/<id inexistente>` e corta a internet no meio de uma reserva | Página em português com "Voltar ao mapa"; sem conexão, mensagem clara e nada duplicado ao voltar                 | Não funcionais |
 | 15  | Fábio (atacante)  | Chama a API do Supabase com a chave pública, sem login                    | Zero medicamentos, zero CPFs e telefones, zero endereços completos de alojamento e números de casa               | RF-08, RF-18   |
+
+### Reserva a 375 px com Playwright
+
+Na raiz do repositório, com as dependências da aplicação instaladas, execute:
+
+```sh
+npm ci --prefix tests/e2e
+tests/e2e/node_modules/.bin/playwright install chromium
+node tests/e2e/reserva.mjs
+```
+
+O ensaio usa as portas locais 41321 e 41322, login e transporte HTTP simulados e as migrações reais em PGlite. Camila reserva quatro de dez unidades. O teste confere a imagem do QR, compara o código exibido com o gravado e retorna ao detalhe para conferir o saldo de seis. As capturas ficam no diretório temporário indicado na saída.
