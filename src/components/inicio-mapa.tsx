@@ -124,6 +124,14 @@ export function InicioMapa({
           Como posso ajudar?
         </button>
 
+        {/* DEC-14: quem foi atingido é levado ao ponto de coleta mais próximo. */}
+        <Link
+          href="/locais/preciso-de-ajuda"
+          className="-my-1.5 flex min-h-11 shrink-0 items-center justify-center text-[13px] font-semibold text-vermelho-escuro underline-offset-2 hover:underline"
+        >
+          Preciso de ajuda
+        </Link>
+
         <PertoDeMim ativo={porPerto} />
 
         <input

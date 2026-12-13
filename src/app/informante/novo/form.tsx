@@ -37,6 +37,17 @@ export function FormLocal() {
 
       formData.delete("foto");
       formData.set("foto_path", caminho);
+      // DEC-14: o banco tira o bairro do texto do endereço ("..., Bairro X")
+      // para mostrar no lugar do endereço de alojamento e área em recuperação.
+      const bairro = String(formData.get("bairro") ?? "").trim();
+      formData.delete("bairro");
+      if (bairro) {
+        const endereco = String(formData.get("endereco") ?? "").trim();
+        formData.set(
+          "endereco",
+          endereco ? `${endereco}, Bairro ${bairro}` : `Bairro ${bairro}`,
+        );
+      }
       return criarLocal(prev, formData);
     },
     {},
@@ -46,6 +57,8 @@ export function FormLocal() {
     lng: "",
   });
   const [geoMsg, setGeoMsg] = useState("");
+  const [tipo, setTipo] = useState("ponto_coleta");
+  const enderecoProtegido = tipo !== "ponto_coleta";
   const [, startTransition] = useTransition();
 
   function usarLocalizacao() {
@@ -71,7 +84,8 @@ export function FormLocal() {
           name="tipo"
           required
           className={inputCls}
-          defaultValue="ponto_coleta"
+          value={tipo}
+          onChange={(e) => setTipo(e.target.value)}
         >
           <option value="ponto_coleta">Ponto de coleta</option>
           <option value="area_recuperacao">Área em recuperação</option>
@@ -88,8 +102,27 @@ export function FormLocal() {
         />
       </Campo>
       <Campo rotulo="Endereço">
-        <input name="endereco" maxLength={240} className={inputCls} />
+        <input name="endereco" maxLength={200} className={inputCls} />
       </Campo>
+      {enderecoProtegido && (
+        <>
+          <Campo rotulo="Bairro">
+            <input
+              name="bairro"
+              required={tipo === "alojamento"}
+              minLength={2}
+              maxLength={30}
+              placeholder="Ex.: Fragata"
+              className={inputCls}
+            />
+          </Campo>
+          <p className="-mt-1 text-xs text-mudo">
+            {tipo === "alojamento"
+              ? "Para proteger quem está abrigado, o público vê só o bairro. O endereço completo fica com a Defesa Civil e quem coordena o local."
+              : "Para proteger os moradores, o público vê só a rua e o bairro, sem o número."}
+          </p>
+        </>
+      )}
       <input type="hidden" name="lat" value={coords.lat} />
       <input type="hidden" name="lng" value={coords.lng} />
       <button type="button" onClick={usarLocalizacao} className={botaoSecCls}>
