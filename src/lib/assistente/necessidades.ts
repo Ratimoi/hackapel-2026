@@ -8,7 +8,7 @@ type Linha = {
   meta: number;
   entregue: number;
   origem: string;
-  local: { nome: string; endereco: string | null; tipo: string } | null;
+  local: { nome: string; tipo?: string | null; endereco: string | null } | null;
 };
 
 /** Converte linhas do banco no resumo enviado à IA; ignora o que já foi atendido. */
@@ -23,7 +23,10 @@ export function resumir(linhas: Linha[]): NecessidadeResumo[] {
         falta: l.meta - l.entregue,
         unidade: "unidades",
         local: l.local!.nome,
-        bairro:
+        tipo: l.local!.tipo ?? undefined,
+        // DEC-14: só ponto de coleta tem endereço público. Endereço de área em
+        // recuperação ou de alojamento é de quem foi afetado e nunca vai à IA.
+        endereco:
           l.local!.tipo === "ponto_coleta"
             ? (l.local!.endereco ?? undefined)
             : undefined,
@@ -45,7 +48,7 @@ export async function buscarNecessidadesAtivas(): Promise<NecessidadeResumo[]> {
   const { data, error } = await supabase
     .from("necessidades")
     .select(
-      "item, categoria, meta, entregue, origem, local:locais!inner(nome, endereco, tipo)",
+      "item, categoria, meta, entregue, origem, local:locais!inner(nome, tipo, endereco)",
     )
     .neq("categoria", "medicamento")
     .eq("status", "ativa")

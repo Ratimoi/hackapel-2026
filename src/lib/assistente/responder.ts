@@ -48,9 +48,19 @@ export function validarPedido(corpo: unknown): PedidoAssistente {
   return { pergunta: pergunta.trim(), historico: mensagens };
 }
 
-/** Remove CPF, telefone e e-mail antes de enviar texto a um serviço externo. */
+/**
+ * Logradouro seguido de número ("Rua Gomes Carneiro, 1200", "av. Bento n° 45").
+ * Rua sem número (só a rua e o bairro) é pública pela DEC-14 e fica. Verbos e
+ * preposições comuns encerram o nome da rua, para "rua X tem 20 vagas" não sumir.
+ */
+const ENDERECO_COM_NUMERO =
+  /\b(?:rua|r\.|avenida|av\.?|travessa|tv\.|estrada|alameda|al\.|pra[çc]a|beco|rodovia|servid[ãa]o)\s+(?:(?!\s(?:tem|tinha|precisa|precisam|falta|faltam|com|h[áa]|para|pra|levo|levar|quer|querem)\s)[^\n,;]){2,60}?,?\s*(?:n(?:[º°o.]|úmero|umero)?\s*)?\d{1,5}\b/giu;
+
+/** Remove CPF, telefone, e-mail, CEP e endereço com número antes de enviar texto a um serviço externo. */
 export function ocultarDadosPessoais(texto: string): string {
   return texto
+    .replace(ENDERECO_COM_NUMERO, "[endereço removido]")
+    .replace(/(?<!\d)\d{5}-\d{3}(?!\d)/g, "[CEP removido]")
     .replace(/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g, "[CPF removido]")
     .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, "[e-mail removido]")
     .replace(
