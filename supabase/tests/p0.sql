@@ -1323,7 +1323,7 @@ $$;
 -- RF-13: reenvio da mesma operação (chave de idempotência) não duplica reserva nem entrega.
 do $$
 declare
-  inf constant uuid := '00000000-0000-0000-0000-0000000000a1';
+  inf constant uuid := '00000000-0000-0000-0000-0000000000d1';
   cid constant uuid := '00000000-0000-0000-0000-0000000000c1';
   k1 constant uuid := '11111111-1111-1111-1111-111111111111';
   k2 constant uuid := '22222222-2222-2222-2222-222222222222';
