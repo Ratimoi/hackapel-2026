@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { pareceMedicamento } from "@/lib/ia/medicamento";
-import type { NecessidadeResumo } from "./tipos";
+import type { NecessidadeResumo, TarefaResumo } from "./tipos";
 
 type Linha = {
   item: string;
@@ -12,6 +12,32 @@ type Linha = {
   validade?: string | null;
   local: { nome: string; tipo?: string | null; endereco: string | null } | null;
 };
+
+const LOGRADOURO =
+  /^(r\.|rua|av\.?|avenida|travessa|tv\.|estrada|rodovia|br|pra[çc]a|p[çc]a|beco|alameda|largo|vila|loteamento|condom[íi]nio)(\s|$)/i;
+
+/**
+ * Só o bairro do endereço público (mesma regra de `private.bairro_de` no banco).
+ * Para alojamento e área em recuperação nada além do bairro vai à IA (DEC-14).
+ */
+export function bairroDe(
+  endereco: string | null | undefined,
+): string | undefined {
+  let achado: string | undefined;
+  for (const bruto of (endereco ?? "").split(/[,;–—-]/)) {
+    const seg = bruto.trim();
+    if (!seg || /\d/.test(seg)) continue;
+    if (
+      ["pelotas", "rs", "rio grande do sul", "brasil", "s/n"].includes(
+        seg.toLowerCase(),
+      )
+    )
+      continue;
+    if (LOGRADOURO.test(seg)) continue;
+    achado = seg.replace(/^(bairro|b\.)\s+/i, "");
+  }
+  return achado;
+}
 
 /** Converte linhas do banco no resumo enviado à IA; ignora o que já foi atendido. */
 export function resumir(
@@ -35,6 +61,7 @@ export function resumir(
           l.local!.tipo === "ponto_coleta"
             ? (l.local!.endereco ?? undefined)
             : undefined,
+        bairro: bairroDe(l.local!.endereco),
         simulado: l.origem === "simulado",
         urgente: l.urgente ?? false,
         venceEmHoras: l.validade
@@ -82,4 +109,54 @@ export async function buscarNecessidadesAtivas(
     .abortSignal(AbortSignal.timeout(TEMPO_MAXIMO_MS));
   if (error) throw new Error(`Falha ao ler necessidades: ${error.message}`);
   return resumir(data ?? []);
+}
+
+type LinhaTarefa = {
+  titulo: string;
+  vagas: number;
+  inscritas: number;
+  inicio: string;
+  fim: string;
+  origem: string;
+  local: { nome: string; endereco: string | null } | null;
+};
+
+const HORA = new Intl.DateTimeFormat("pt-BR", {
+  timeZone: "America/Sao_Paulo",
+  day: "2-digit",
+  month: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+});
+
+/** Tarefas com vaga, no formato enviado à IA. */
+export function resumirTarefas(linhas: LinhaTarefa[]): TarefaResumo[] {
+  return linhas
+    .filter((t) => t.local && t.vagas - t.inscritas > 0)
+    .map((t) => ({
+      titulo: t.titulo,
+      vagasLivres: t.vagas - t.inscritas,
+      local: t.local!.nome,
+      bairro: bairroDe(t.local!.endereco),
+      quando: `${HORA.format(new Date(t.inicio))} até ${HORA.format(new Date(t.fim))}`,
+      simulado: t.origem === "simulado",
+    }));
+}
+
+/** Tarefas de voluntariado abertas (as mesmas que o público vê em "Doar tempo"). */
+export async function buscarTarefasAbertas(): Promise<TarefaResumo[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("tarefas")
+    .select(
+      "titulo, vagas, inscritas, inicio, fim, origem, local:locais!inner(nome, endereco)",
+    )
+    .eq("status", "ativa")
+    .gt("fim", new Date().toISOString())
+    .eq("locais.status", "ativo")
+    .order("inicio", { ascending: true })
+    .limit(20)
+    .abortSignal(AbortSignal.timeout(TEMPO_MAXIMO_MS));
+  if (error) throw new Error(`Falha ao ler tarefas: ${error.message}`);
+  return resumirTarefas(data ?? []);
 }

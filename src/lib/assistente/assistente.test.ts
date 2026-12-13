@@ -3,7 +3,7 @@ import { CONTEXTO } from "./contexto";
 import { responderFaq } from "./faq";
 import { montarInstrucao, prioridades } from "./regras";
 import { criarLimitador } from "./limite";
-import { resumir } from "./necessidades";
+import { bairroDe, resumir, resumirTarefas } from "./necessidades";
 import {
   LIMITE_HISTORICO,
   ocultarDadosPessoais,
@@ -480,5 +480,113 @@ describe("privacidade dos afetados (DEC-14, RF-18)", () => {
     expect(responderFaq("como posso ajudar como voluntário")).toMatch(
       /Doar tempo/,
     );
+  });
+});
+
+describe("respostas por bairro", () => {
+  it("extrai só o bairro do endereço público", () => {
+    expect(bairroDe("Rua Félix da Cunha, s/n, Centro")).toBe("Centro");
+    expect(bairroDe("Estrada do Laranjal, bairro Laranjal")).toBe("Laranjal");
+    expect(bairroDe("Laranjal")).toBe("Laranjal");
+    expect(bairroDe("Rua Secreta, 77, Fragata")).toBe("Fragata");
+    expect(bairroDe("Rua Andrade Neves, 1500")).toBeUndefined();
+    expect(bairroDe(null)).toBeUndefined();
+  });
+
+  const necessidades = resumir([
+    {
+      item: "Água",
+      meta: 100,
+      entregue: 20,
+      origem: "simulado",
+      local: {
+        nome: "Escola do Laranjal",
+        tipo: "alojamento",
+        endereco: "Rua Secreta, 77, Laranjal",
+      },
+    },
+    {
+      item: "Cobertor",
+      meta: 10,
+      entregue: 0,
+      origem: "real",
+      local: {
+        nome: "Associação do Areal",
+        tipo: "ponto_coleta",
+        endereco: "Avenida do Areal, s/n, Areal",
+      },
+    },
+  ]);
+  const tarefas = resumirTarefas([
+    {
+      titulo: "Mutirão de limpeza",
+      vagas: 10,
+      inscritas: 4,
+      inicio: "2026-12-14T12:00:00Z",
+      fim: "2026-12-14T15:00:00Z",
+      origem: "simulado",
+      local: {
+        nome: "Estrada do Laranjal",
+        endereco: "Estrada do Laranjal, bairro Laranjal",
+      },
+    },
+    {
+      titulo: "Lotada",
+      vagas: 2,
+      inscritas: 2,
+      inicio: "2026-12-14T12:00:00Z",
+      fim: "2026-12-14T15:00:00Z",
+      origem: "real",
+      local: { nome: "X", endereco: null },
+    },
+  ]);
+  const instrucao = montarInstrucao(necessidades, false, tarefas);
+
+  it("agrupa o que falta por bairro, sem o endereço do alojamento", () => {
+    expect(instrucao).toMatch(
+      /Laranjal:\n {2}- Escola do Laranjal \(alojamento\): Água: faltam 80/,
+    );
+    expect(instrucao).toMatch(
+      /Areal:\n {2}- Associação do Areal \(ponto de coleta\): Cobertor: faltam 10/,
+    );
+    expect(instrucao).not.toMatch(/Rua Secreta|77/);
+  });
+
+  it("lista só tarefas com vaga, no horário de Brasília", () => {
+    expect(instrucao).toMatch(
+      /- Mutirão de limpeza em Estrada do Laranjal \(Laranjal\): 6 vaga\(s\), 14\/12,? 09:00 até 14\/12,? 12:00 \[dado simulado\]/,
+    );
+    expect(instrucao).not.toMatch(/Lotada/);
+  });
+
+  it("sem a lista de tarefas, manda não inventar", () => {
+    expect(montarInstrucao([], false, null)).toMatch(
+      /Lista de tarefas indisponível agora/,
+    );
+  });
+
+  it("responde mesmo se só a consulta de tarefas falhar", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      let recebida = "";
+      const r = await responder(
+        { pergunta: "O Laranjal precisa de algo?" },
+        {
+          necessidades: async () => necessidades,
+          tarefas: async () => {
+            throw new Error("fora");
+          },
+          gerar: async (instr) => {
+            recebida = instr;
+            return "ok";
+          },
+        },
+      );
+      expect(r.fonte).toBe("ia");
+      expect(recebida).toMatch(/Escola do Laranjal/);
+      expect(recebida).toMatch(/Lista de tarefas indisponível/);
+    } finally {
+      warn.mockRestore();
+    }
   });
 });
