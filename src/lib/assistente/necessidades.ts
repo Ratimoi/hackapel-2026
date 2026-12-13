@@ -36,6 +36,12 @@ export function resumir(linhas: Linha[]): NecessidadeResumo[] {
 }
 
 /**
+ * Tempo máximo da consulta: com o banco fora, a resposta vem do FAQ dentro dos
+ * 10 s do RF-17 em vez de esperar o Supabase desistir.
+ */
+const TEMPO_MAXIMO_MS = 3_000;
+
+/**
  * Necessidades ativas que a IA usa para responder.
  *
  * Usa o cliente com a sessão do visitante (nunca a service_role), então a RLS já
@@ -55,7 +61,8 @@ export async function buscarNecessidadesAtivas(): Promise<NecessidadeResumo[]> {
     .gt("validade", new Date().toISOString())
     .eq("locais.status", "ativo")
     .order("validade", { ascending: true })
-    .limit(20);
+    .limit(20)
+    .abortSignal(AbortSignal.timeout(TEMPO_MAXIMO_MS));
   if (error) throw new Error(`Falha ao ler necessidades: ${error.message}`);
   return resumir(data ?? []);
 }
