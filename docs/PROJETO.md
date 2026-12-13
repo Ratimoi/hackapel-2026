@@ -135,8 +135,9 @@ Execute cada critério antes de marcar o requisito como concluído.
 5. Voluntário reserva vaga e faz check-in.
 6. Mensagem LoRa (real ou simulada) cria um local novo.
 7. Defesa Civil vê tudo no mapa e pausa um item; o painel público atualiza.
+8. Quem foi atingido pergunta ao assistente onde conseguir comida: recebe a orientação da DEC-14 e o ponto de coleta mais próximo, sem informar nem ver endereço de afetado (RF-18).
 
-Os passos 5 a 7 entram se o P1 estiver estável.
+Os passos 5 a 7 entram se o P1 estiver estável. O passo 8 entra junto com o passo 1, no mesmo chat.
 
 ## 3. Decisões vigentes
 
@@ -254,7 +255,7 @@ Tudo é TypeScript (`strict`); sem `.js`/`.jsx`, exceto configs. Por domínio: `
 | RF-06 | Coberto     | Teste de necessidade expirada incluído                                                                                                                                                                                                                                                                                   |
 | RF-07 | Coberto     | —                                                                                                                                                                                                                                                                                                                        |
 | RF-08 | Coberto     | —                                                                                                                                                                                                                                                                                                                        |
-| RF-09 | **Parcial** | Detalhe do local usa os textos da DEC-09; mapa, Defesa Civil e transparência ainda mostram os rótulos antigos de `ORIGEM` (Felipe)                                                                                                                                                                                       |
+| RF-09 | Coberto     | Rótulos da DEC-09 em mapa, detalhe, Defesa Civil, transparência e tarefas (`rotuloOrigem`, #88)                                                                                                                                                                                                                          |
 | RF-17 | Coberto     | Chat na tela inicial (#61), testado num navegador a 375 px; `GEMINI_API_KEY` já está na Vercel (resposta com `fonte: ia`)                                                                                                                                                                                                |
 | RF-18 | **Parcial** | Banco feito: `endereco`, `lat` e `lng` guardam só o valor público por tipo; o real fica em colunas sem GRANT e sai por `local_completo` (Defesa Civil, coordenador e criador); `ponto_coleta_mais_proximo(lat, lng)` serve a orientação. Falta: telas e orientação (Felipe), assistente (Miguel), seed e testes (Victor) |
 
