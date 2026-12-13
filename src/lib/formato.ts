@@ -18,6 +18,16 @@ export function dataHora(valor: string | Date) {
   });
 }
 
+/** "14:32": hora e minuto no fuso de Pelotas, para o carimbo de atualização. */
+export function horaMinuto(valor: string | Date | number) {
+  return new Date(valor).toLocaleTimeString("pt-BR", {
+    timeZone: FUSO,
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  });
+}
+
 /** "12/12" */
 export function dia(valor: string | Date) {
   return new Date(valor).toLocaleDateString("pt-BR", {

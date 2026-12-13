@@ -24,7 +24,7 @@ const situacao: Record<string, { rotulo: string; cls: string }> = {
     rotulo: "Aguardando entrega",
     cls: "bg-azul-claro text-azul-escuro",
   },
-  entregue: { rotulo: "Confirmada", cls: "bg-verde-claro text-[#0a6b46]" },
+  entregue: { rotulo: "Confirmada", cls: "bg-verde-claro text-verde-escuro" },
   cancelada: { rotulo: "Cancelada por você", cls: "bg-[#ecedef] text-texto" },
 };
 

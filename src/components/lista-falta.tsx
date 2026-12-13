@@ -34,9 +34,12 @@ const km = (v: number) => `${v.toFixed(1).replace(".", ",")} km`;
 export function ListaFalta({
   pedidos,
   porPerto,
+  atualizadoEm,
 }: {
   pedidos: PedidoTela[];
   porPerto: boolean;
+  /** hora em que o servidor leu os dados (Pelotas), para saber se a lista está velha */
+  atualizadoEm: string;
 }) {
   const [busca, setBusca] = useState("");
   const [ordem, setOrdem] = useState<Ordem>("urgencia");
@@ -66,7 +69,7 @@ export function ListaFalta({
           onChange={(e) => setBusca(e.target.value)}
           placeholder="Buscar item ou local"
           aria-label="Buscar item ou local"
-          className="min-h-12 rounded-[14px] border-0 bg-[rgba(120,120,128,.13)] px-3.5 text-sm text-tinta placeholder:text-[#6b7178] focus:ring-4 focus:ring-azul/15 focus:outline-none"
+          className="min-h-12 rounded-[14px] border-0 bg-[rgba(120,120,128,.13)] px-3.5 text-sm text-tinta placeholder:text-mudo focus:ring-4 focus:ring-azul/15 focus:outline-none"
         />
 
         <div className="flex flex-col gap-2">
@@ -101,7 +104,7 @@ export function ListaFalta({
           />
         </label>
 
-        <p className="mt-auto rounded-[18px] bg-azul-claro px-3.5 py-3 text-xs leading-snug text-[#0b3f85]">
+        <p className="mt-auto rounded-[18px] bg-azul-claro px-3.5 py-3 text-xs leading-snug text-azul-escuro">
           Itens que já atingiram a meta saem da lista sozinhos.
         </p>
       </aside>
@@ -115,7 +118,7 @@ export function ListaFalta({
             <p className="mt-0.5 text-xs text-mudo">
               {lista.length}{" "}
               {lista.length === 1 ? "pedido ativo" : "pedidos ativos"}
-              {" em Pelotas, RS"}
+              {" em Pelotas, RS"} · dados das {atualizadoEm}
             </p>
           </div>
           <Link

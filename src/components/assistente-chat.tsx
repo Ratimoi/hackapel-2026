@@ -167,7 +167,7 @@ export function AssistenteChat({ onFechar }: { onFechar: () => void }) {
           maxLength={500}
           placeholder="Escreva sua pergunta"
           aria-label="Sua pergunta"
-          className="min-h-12 min-w-0 flex-1 rounded-[14px] border-0 bg-[rgba(120,120,128,.13)] px-3.5 text-sm text-tinta placeholder:text-[#6b7178] focus:ring-4 focus:ring-azul/15 focus:outline-none"
+          className="min-h-12 min-w-0 flex-1 rounded-[14px] border-0 bg-[rgba(120,120,128,.13)] px-3.5 text-sm text-tinta placeholder:text-mudo focus:ring-4 focus:ring-azul/15 focus:outline-none"
         />
         <button
           disabled={enviando || texto.trim() === ""}

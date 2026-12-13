@@ -1,7 +1,7 @@
 import { type Coordenada } from "@/lib/ordenar";
 import { createClient } from "@/lib/supabase/server";
 import { ListaFalta, type PedidoTela } from "./lista-falta";
-import { rotuloExpira } from "@/lib/formato";
+import { horaMinuto, rotuloExpira } from "@/lib/formato";
 import { calcularPrioridade } from "@/lib/prioridade";
 
 // Fora do componente: a hora atual muda a cada requisição (a página é dinâmica).
@@ -67,13 +67,17 @@ export async function TelaFalta({
       {temSimulado && (
         <p
           role="note"
-          className="mx-5 mb-3 rounded-[14px] bg-[#fff4d6] px-4 py-2.5 text-[13px] font-semibold text-[#6b4e00]"
+          className="mx-5 mb-3 rounded-[14px] bg-amarelo-claro px-4 py-2.5 text-[13px] font-semibold text-amarelo-escuro"
         >
           Ambiente de demonstração · dados fictícios. Nada aqui é uma
           necessidade real.
         </p>
       )}
-      <ListaFalta pedidos={pedidos} porPerto={origem !== null} />
+      <ListaFalta
+        pedidos={pedidos}
+        porPerto={origem !== null}
+        atualizadoEm={horaMinuto(agora)}
+      />
     </>
   );
 }

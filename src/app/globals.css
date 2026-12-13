@@ -7,25 +7,30 @@
   --duracao-controle: 160ms;
   --duracao-entrada: 220ms;
   --curva-movimento: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --azul: #0f6fdb;
+  /* Paleta principal (docs/PALETA.md): água, maré, esperança, alerta, urgência e areia. */
+  --azul: #0f6fdb; /* Água: ação, links, marca */
   --azul-claro: #dcebff;
-  --azul-escuro: #0b4fa8;
-  --verde: #0e8a5a;
+  --azul-escuro: #0b3f85; /* Maré: texto de marca e fundos escuros */
+  --verde: #0e8a5a; /* Esperança: atendido, meta atingida, confirmado */
   --verde-claro: #d9f2e6;
+  --verde-escuro: #0a6b46;
   --laranja: #b45f06;
   --laranja-claro: #fce9d2;
+  --laranja-escuro: #8a4a05;
   --roxo: #6d3fc6;
   --roxo-claro: #e9e0fa;
-  --vermelho: #d92d20;
+  --vermelho: #d92d20; /* Urgência */
   --vermelho-claro: #fde3e0;
   --vermelho-escuro: #b42318;
-  --amarelo: #f5b700;
+  --amarelo: #f5b700; /* Alerta e aviso */
   --amarelo-claro: #fff3c7;
+  --amarelo-escuro: #5c4400;
   --tinta: #15171a;
   --texto: #3c4148;
   --mudo: #5c6269;
   --suave: #8a8f96;
-  --fundo: #ecedef;
+  --areia: #efebe3; /* Areia: fundo quente, a lembrança do pós-enchente */
+  --fundo: var(--areia);
   --papel: #f6f7f8;
   --linha: rgba(20, 30, 50, 0.1);
   --sombra: 0 12px 40px rgba(30, 45, 70, 0.14);
@@ -43,8 +48,10 @@
   --color-azul-escuro: var(--azul-escuro);
   --color-verde: var(--verde);
   --color-verde-claro: var(--verde-claro);
+  --color-verde-escuro: var(--verde-escuro);
   --color-laranja: var(--laranja);
   --color-laranja-claro: var(--laranja-claro);
+  --color-laranja-escuro: var(--laranja-escuro);
   --color-roxo: var(--roxo);
   --color-roxo-claro: var(--roxo-claro);
   --color-vermelho: var(--vermelho);
@@ -52,10 +59,12 @@
   --color-vermelho-escuro: var(--vermelho-escuro);
   --color-amarelo: var(--amarelo);
   --color-amarelo-claro: var(--amarelo-claro);
+  --color-amarelo-escuro: var(--amarelo-escuro);
   --color-tinta: var(--tinta);
   --color-texto: var(--texto);
   --color-mudo: var(--mudo);
   --color-suave: var(--suave);
+  --color-areia: var(--areia);
   --color-fundo: var(--fundo);
   --color-papel: var(--papel);
   --color-linha: var(--linha);

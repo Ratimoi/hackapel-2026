@@ -7,7 +7,7 @@ import type { ComponentProps } from "react";
 const Mapa = dynamic(() => import("./mapa"), {
   ssr: false,
   loading: () => (
-    <div className="h-full min-h-72 w-full animate-pulse bg-[#efebe3]" />
+    <div className="h-full min-h-72 w-full animate-pulse bg-areia" />
   ),
 });
 

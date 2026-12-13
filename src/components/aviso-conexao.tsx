@@ -29,7 +29,7 @@ export function AvisoConexao({
   return (
     <div
       role="status"
-      className="rounded-2xl bg-laranja-claro px-4 py-3 text-sm text-[#8a4a05]"
+      className="rounded-2xl bg-laranja-claro px-4 py-3 text-sm text-laranja-escuro"
     >
       <p className="font-semibold">Você está sem internet</p>
       <p className="mt-0.5">{texto}</p>
