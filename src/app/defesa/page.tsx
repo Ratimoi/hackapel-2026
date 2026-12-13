@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { verificarInformante } from "./actions";
 import { FormOrigem } from "./origem";
@@ -86,7 +85,19 @@ async function Pendentes() {
 
 async function Painel() {
   const { papel } = await getPerfil();
-  if (papel !== "defesa_civil") redirect("/");
+  if (papel !== "defesa_civil")
+    return (
+      <div className={`${cartaoCls} flex flex-col gap-3 p-5 lg:col-span-2`}>
+        <p className="font-semibold text-tinta">Área só para a Defesa Civil</p>
+        <p className="text-sm text-texto">
+          Sua conta não tem acesso a este painel. Para ajudar, veja o que falta
+          nos locais.
+        </p>
+        <Link href="/" className={botaoCls}>
+          Ver o mapa
+        </Link>
+      </div>
+    );
 
   const supabase = await createClient();
   const [{ data: locais }, { data: auditoria }] = await Promise.all([

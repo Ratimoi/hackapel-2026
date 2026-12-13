@@ -79,7 +79,12 @@ export function FormReservarItem({
         </div>
         <div className="flex justify-between">
           <dt className="text-mudo">Entregar até</dt>
-          <dd className="font-bold">{entregarAte}</dd>
+          <dd className="text-right font-bold">
+            {entregarAte}
+            <span className="block text-[11px] font-normal text-mudo">
+              a reserva vale 2 h
+            </span>
+          </dd>
         </div>
       </dl>
 
