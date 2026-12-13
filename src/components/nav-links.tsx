@@ -47,8 +47,8 @@ export function NavLinks({ itens }: { itens: ItemNav[] }) {
             aria-current={ativo ? "page" : undefined}
             className={
               ativo
-                ? `${base} bg-white font-semibold text-tinta shadow-[0_2px_8px_rgba(30,45,70,.12)]`
-                : `${base} hover:bg-white/60`
+                ? `acao-elevada ${base} bg-white font-semibold text-tinta shadow-[0_2px_8px_rgba(30,45,70,.12)]`
+                : `acao-elevada ${base} hover:bg-white/60`
             }
           >
             {rotulo}

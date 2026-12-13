@@ -104,23 +104,15 @@ export function InicioMapa({
         className="absolute inset-0 z-0"
       />
 
-      <aside className="vidro absolute inset-x-3 bottom-3 z-[1000] flex max-h-[45%] flex-col gap-3.5 overflow-hidden rounded-[28px] p-[18px] md:inset-x-auto md:top-[92px] md:bottom-5 md:left-5 md:max-h-none md:w-[340px]">
+      <aside className="entrada-suave vidro absolute inset-x-3 bottom-3 z-[1000] flex max-h-[45%] flex-col gap-3.5 overflow-hidden rounded-[28px] p-[18px] md:inset-x-auto md:top-[92px] md:bottom-5 md:left-5 md:max-h-none md:w-[340px]">
         <div>
           <h2 className="text-lg font-bold">Como você quer ajudar?</h2>
-          <div className="mt-2.5 flex gap-2">
-            <Link
-              href="/locais/o-que-falta"
-              className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-azul px-4 text-[13px] font-semibold text-white"
-            >
-              Doar itens
-            </Link>
-            <Link
-              href="/tarefas"
-              className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-white px-4 text-[13px] font-semibold text-azul shadow-[0_1px_4px_rgba(30,45,70,.14)]"
-            >
-              Doar tempo
-            </Link>
-          </div>
+          <Link
+            href="/locais/o-que-falta"
+            className="mt-2.5 flex min-h-11 items-center justify-center rounded-full bg-azul px-4 text-[13px] font-semibold text-white"
+          >
+            Doar itens
+          </Link>
         </div>
 
         <button
@@ -143,7 +135,7 @@ export function InicioMapa({
           className="min-h-12 rounded-[14px] border-0 bg-[rgba(120,120,128,.13)] px-3.5 text-sm text-tinta placeholder:text-[#6b7178] focus:ring-4 focus:ring-azul/15 focus:outline-none"
         />
 
-        <div className="flex gap-2 overflow-x-auto">
+        <div className="-m-1.5 flex shrink-0 gap-2 overflow-x-auto p-1.5">
           {chips.map((c) => (
             <button
               key={c.id}
@@ -210,7 +202,7 @@ export function InicioMapa({
       </aside>
 
       {selecionado && (
-        <div className="vidro absolute inset-x-3 top-[calc(var(--nav-h)+16px)] z-[1000] flex flex-col gap-3 rounded-3xl p-3.5 md:inset-x-auto md:top-auto md:bottom-5 md:left-[372px] md:w-[300px]">
+        <div className="entrada-suave vidro absolute inset-x-3 top-[calc(var(--nav-h)+16px)] z-[1000] flex flex-col gap-3 rounded-3xl p-3.5 md:inset-x-auto md:top-auto md:bottom-5 md:left-[372px] md:w-[300px]">
           <div className="flex items-center gap-3">
             <Icone tipo={selecionado.tipo} tamanho="lg" />
             <div className="flex min-w-0 flex-col gap-1.5">
