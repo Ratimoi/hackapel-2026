@@ -102,7 +102,7 @@ Rodar a 375 px (celular) e repetir a lista pública só com teclado. Cada falha 
 | 14  | Qualquer          | Abre `/locais/<id inexistente>` e corta a internet no meio de uma reserva                         | Página em português com "Voltar ao mapa"; sem conexão, mensagem clara e nada duplicado ao voltar                 | Não funcionais |
 | 15  | Fábio (atacante)  | Chama a API do Supabase com a chave pública, sem login                                            | Zero medicamentos, zero CPFs e telefones, zero endereços completos de alojamento e números de casa               | RF-08, RF-18   |
 | 16  | Neusa             | Abre um alojamento e uma área em recuperação que ela coordena; depois sai da conta e abre de novo | Logada como coordenadora vê o endereço completo; sem login vê só o bairro (alojamento) e a rua sem número (área) | RF-18          |
-| 17  | Qualquer          | Depois dos cenários 2, 5 e 16, procura no log do servidor (Vercel) e no console do navegador      | Nenhum endereço de afetado nem texto digitado no chat aparece em log                                             | RF-18          |
+| 17  | Qualquer          | Depois dos cenários 2, 5 e 16, procura no log do servidor (Render) e no console do navegador      | Nenhum endereço de afetado nem texto digitado no chat aparece em log                                             | RF-18          |
 
 Os cenários **2, 5, 15, 16 e 17** cobrem a privacidade dos afetados (DEC-14, RF-18).
 
