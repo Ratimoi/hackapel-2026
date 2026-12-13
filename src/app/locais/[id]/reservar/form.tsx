@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useRef, useState } from "react";
 import { reservar } from "../../actions";
+import { AvisoConexao } from "@/components/aviso-conexao";
 import type { FormState } from "@/lib/form";
 
 const inicial: FormState = {};
@@ -15,7 +16,18 @@ export function FormReservarItem({
   saldo: number;
   entregarAte: string;
 }) {
-  const [state, action, pending] = useActionState(reservar, inicial);
+  // RF-13: uma chave por reserva, criada no primeiro envio e repetida nas
+  // tentativas seguintes. Se a conexão cair e a pessoa tocar de novo, o banco
+  // devolve a mesma reserva em vez de criar outra.
+  const chave = useRef<string | null>(null);
+  const [state, action, pending] = useActionState(
+    (prev: FormState, formData: FormData) => {
+      chave.current ??= crypto.randomUUID();
+      formData.set("chave", chave.current);
+      return reservar(prev, formData);
+    },
+    inicial,
+  );
   const [qtd, setQtd] = useState(Math.min(1, saldo));
   const passo =
     "flex h-12 w-12 items-center justify-center rounded-full bg-papel text-2xl font-medium disabled:opacity-40";
@@ -70,6 +82,8 @@ export function FormReservarItem({
           <dd className="font-bold">{entregarAte}</dd>
         </div>
       </dl>
+
+      <AvisoConexao />
 
       {state.error && (
         <p role="alert" className="text-sm text-vermelho-escuro">
