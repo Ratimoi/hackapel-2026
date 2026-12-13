@@ -826,6 +826,7 @@ begin
     raise exception 'FALHA: recusa não rebaixou o papel';
   end if;
   execute 'reset role';
+  update public.profiles set nome = 'Joao Pereira' where id = u2;
   perform set_config('request.jwt.claims', json_build_object('sub', u2, 'role', 'authenticated')::text, true);
   execute 'set local role authenticated';
   perform public.cadastrar_informante('Joao Pereira', '52998224725', '53988880000', true);
@@ -835,6 +836,9 @@ begin
   execute 'reset role';
   if exists (select 1 from private.informantes where user_id = u2) then
     raise exception 'FALHA: dados não foram excluídos';
+  end if;
+  if exists (select 1 from public.profiles where id = u2 and nome is not null) then
+    raise exception 'FALHA: profiles.nome não foi apagado';
   end if;
 end;
 $$;
