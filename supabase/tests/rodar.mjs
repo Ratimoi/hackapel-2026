@@ -14,6 +14,8 @@ const etapas = [
   join("tests", "stub.sql"),
   ...migracoes,
   "seed.sql",
+  "seed.sql", // A segunda aplicação deve manter os mesmos cenários.
+  join("tests", "seed.sql"),
   join("tests", "p0.sql"),
 ];
 
