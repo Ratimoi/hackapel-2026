@@ -27,7 +27,7 @@ async function Detalhe({ id }: { id: string }) {
   const { data: local } = await supabase
     .from("locais")
     .select(
-      "id, nome, tipo, endereco, lat, lng, foto_path, selo, origem, fonte, verificado_em, autor_nome, status, necessidades(id, item, meta, reservado, entregue, validade, status, origem, urgente)",
+      "id, nome, tipo, endereco, lat, lng, foto_path, selo, origem, fonte, verificado_em, autor_nome, status, necessidades(id, item, meta, reservado, entregue, validade, status, origem, urgente, travado_pela_dc)",
     )
     .eq("id", id)
     .maybeSingle();
@@ -246,27 +246,36 @@ async function Detalhe({ id }: { id: string }) {
                     Entre para reservar
                   </Link>
                 )}
-                {coordena && n.status !== "removida" && (
-                  <form action={alterarStatusNecessidade}>
-                    <input type="hidden" name="id" value={n.id} />
-                    <input
-                      type="hidden"
-                      name="status"
-                      value={n.status === "ativa" ? "pausada" : "ativa"}
+                {coordena && n.travado_pela_dc && papel !== "defesa_civil" && (
+                  <p className="rounded-[14px] bg-[#fff4d6] px-3 py-2 text-[12.5px] font-semibold text-[#6b4e00]">
+                    Pausado pela Defesa Civil. Só ela pode retomar este pedido.
+                  </p>
+                )}
+                {coordena &&
+                  n.status !== "removida" &&
+                  (papel === "defesa_civil" || !n.travado_pela_dc) && (
+                    <form action={alterarStatusNecessidade}>
+                      <input type="hidden" name="id" value={n.id} />
+                      <input
+                        type="hidden"
+                        name="status"
+                        value={n.status === "ativa" ? "pausada" : "ativa"}
+                      />
+                      <button className={botaoSecCls}>
+                        {n.status === "ativa"
+                          ? "Já temos o suficiente (pausar)"
+                          : "Retomar"}
+                      </button>
+                    </form>
+                  )}
+                {coordena &&
+                  n.status !== "removida" &&
+                  (papel === "defesa_civil" || !n.travado_pela_dc) && (
+                    <FormEditarNecessidade
+                      necessidade={{ id: n.id, item: n.item, meta: n.meta }}
+                      minimo={n.reservado + n.entregue}
                     />
-                    <button className={botaoSecCls}>
-                      {n.status === "ativa"
-                        ? "Já temos o suficiente (pausar)"
-                        : "Retomar"}
-                    </button>
-                  </form>
-                )}
-                {coordena && n.status !== "removida" && (
-                  <FormEditarNecessidade
-                    necessidade={{ id: n.id, item: n.item, meta: n.meta }}
-                    minimo={n.reservado + n.entregue}
-                  />
-                )}
+                  )}
               </article>
             );
           })}
