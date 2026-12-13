@@ -2,9 +2,11 @@ import { describe, expect, it, vi } from "vitest";
 import { pareceMedicamento } from "./medicamento";
 import {
   agruparZonas,
+  bairroDe,
   gerarPanorama,
   montarInstrucaoPanorama,
   montarPanorama,
+  resumoCurto,
   textoPorRegras,
 } from "./panorama";
 import { comEnderecoReal } from "./endereco-real";
@@ -298,5 +300,61 @@ describe("endereço real da DEC-14 (Defesa Civil)", () => {
       montarPanorama(comEnderecoReal(publicos, reais), AGORA),
     );
     expect(instrucao).not.toMatch(/Rua A|Av\. B|-31\.77/);
+  });
+});
+
+describe("painel legível (#123)", () => {
+  it("acha o bairro como o banco", () => {
+    expect(bairroDe("Rua Almirante Barroso, bairro Porto")).toBe("Porto");
+    expect(bairroDe("Rua Exemplo, s/n, Centro")).toBe("Centro");
+    expect(bairroDe("Bairro Laranjal")).toBe("Laranjal");
+    expect(bairroDe("Navegantes")).toBe("Navegantes");
+    expect(bairroDe("Bairro não informado")).toBeNull();
+    expect(bairroDe(null)).toBeNull();
+  });
+
+  it("dá nome à zona pelos bairros, do mais frequente ao menos", () => {
+    const p = montarPanorama(
+      [
+        local("a", "Salão", centro.lat, centro.lng, [nec("Água", 10)], {
+          endereco: "Rua A, bairro Porto",
+        }),
+        local("b", "Escola", centro.lat + 0.001, centro.lng, [], {
+          endereco: "Rua B, bairro Porto",
+        }),
+        local("c", "Clube", centro.lat + 0.002, centro.lng, [], {
+          endereco: "Navegantes",
+        }),
+      ],
+      AGORA,
+    );
+    expect(p.zonas[0].nome).toBe("Porto e Navegantes");
+  });
+
+  it("sem bairro, continua com o local de referência", () => {
+    const p = montarPanorama(
+      [local("a", "Ginásio", centro.lat, centro.lng, [nec("Água", 10)])],
+      AGORA,
+    );
+    expect(p.zonas[0].nome).toBe("Região de Ginásio");
+  });
+
+  it("resumo curto tem no máximo 3 frases e os números principais", () => {
+    const p = montarPanorama(
+      [
+        local("a", "Ginásio", centro.lat, centro.lng, [
+          nec("Água", 100, 10, { validade: AMANHA }),
+        ]),
+        local("b", "Paróquia", laranjal.lat, laranjal.lng, [
+          nec("Arroz", 10, 9),
+        ]),
+      ],
+      AGORA,
+    );
+    const texto = resumoCurto(p);
+    expect(texto.match(/\./g)?.length ?? 0).toBeLessThanOrEqual(3);
+    expect(texto).toMatch(/10% atendido/);
+    expect(texto).toMatch(/1 pedido\(s\) vencem em até 24 h/);
+    expect(texto).toMatch(/Nenhum sinal/);
   });
 });

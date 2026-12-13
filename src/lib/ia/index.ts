@@ -7,6 +7,7 @@ import { gerarPanorama } from "./panorama";
 import type { LocalEntrada, Panorama, ResultadoIA } from "./tipos";
 
 export type { Panorama, ResultadoIA, Sinal, Zona } from "./tipos";
+export { resumoCurto, textoPorRegras } from "./panorama";
 
 export class AcessoNegado extends Error {}
 

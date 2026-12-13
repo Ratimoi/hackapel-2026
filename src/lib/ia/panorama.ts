@@ -17,6 +17,40 @@ function coordenada(l: LocalEntrada) {
   return l.lat !== null && l.lng !== null ? { lat: l.lat, lng: l.lng } : null;
 }
 
+const NAO_BAIRRO =
+  /^(r\.|rua|av\.?|avenida|travessa|tv\.|estrada|rodovia|br|praça|pça|beco|alameda|largo|vila|loteamento|condomínio)(\s|$)/i;
+const CIDADE = new Set(["pelotas", "rs", "rio grande do sul", "brasil"]);
+
+/**
+ * Bairro de um endereço, como `private.bairro_de` no banco: o último trecho sem número
+ * que não é logradouro nem cidade ("Rua X, bairro Porto" → "Porto"). Null se não achar.
+ */
+export function bairroDe(endereco: string | null): string | null {
+  let achado: string | null = null;
+  for (const bruto of (endereco ?? "").split(/[,;–—-]/)) {
+    const seg = bruto.trim();
+    if (!seg || /[0-9]/.test(seg) || CIDADE.has(seg.toLowerCase())) continue;
+    if (NAO_BAIRRO.test(seg) || /não informado/i.test(seg)) continue;
+    achado = seg.replace(/^(bairro|b\.)\s+/i, "");
+  }
+  return achado;
+}
+
+/** Nome da zona pelos bairros dos locais, do mais frequente ao menos: "Porto e Navegantes". */
+function nomePorBairro(grupo: LocalEntrada[]): string | null {
+  const conta = new Map<string, number>();
+  for (const l of grupo) {
+    const b = bairroDe(l.endereco);
+    if (b) conta.set(b, (conta.get(b) ?? 0) + 1);
+  }
+  const bairros = [...conta.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([b]) => b);
+  if (!bairros.length) return null;
+  if (bairros.length <= 2) return bairros.join(" e ");
+  return `${bairros[0]}, ${bairros[1]} e mais ${bairros.length - 2}`;
+}
+
 /** Agrupa locais próximos (encadeamento simples). Sem coordenada: zona própria. */
 export function agruparZonas(locais: LocalEntrada[]): LocalEntrada[][] {
   const comCoord = locais.filter(coordenada);
@@ -91,7 +125,9 @@ function resumirZona(
     : null;
 
   return {
-    nome: semCoordenada ? "Locais sem coordenada" : `Região de ${referencia}`,
+    nome: semCoordenada
+      ? "Locais sem coordenada"
+      : (nomePorBairro(grupo) ?? `Região de ${referencia}`),
     centro,
     locais: grupo.length,
     alojamentos: grupo.filter((l) => l.tipo === "alojamento").length,
@@ -160,12 +196,37 @@ export function textoPorRegras(p: Panorama): string {
   return linhas.join("\n");
 }
 
+/**
+ * Resumo de até 3 frases para o topo do painel (plano B do texto da IA): a zona mais
+ * crítica, o que vence em 24 h e os sinais. O detalhe por zona fica em `textoPorRegras`.
+ */
+export function resumoCurto(p: Panorama): string {
+  if (!p.zonas.length) return "Nenhum local ativo no momento.";
+  const z = p.zonas[0];
+  const frases = [
+    `Zona mais crítica: ${z.nome}${z.simulado ? " (simulado)" : ""}, com ${z.percentualAtendido}% atendido e ${z.pedidosAbertos} pedido(s) aberto(s).`,
+  ];
+  const vencendo = p.zonas.filter((x) => x.vencendo24h > 0);
+  const total = vencendo.reduce((s, x) => s + x.vencendo24h, 0);
+  frases.push(
+    total
+      ? `${total} pedido(s) vencem em até 24 h, em ${vencendo.length} zona(s).`
+      : "Nenhum pedido vence nas próximas 24 h.",
+  );
+  frases.push(
+    p.sinais.length
+      ? `${p.sinais.length} sinal(is) para revisar.`
+      : "Nenhum sinal para revisar.",
+  );
+  return frases.join(" ");
+}
+
 /** Instrução enviada ao modelo. Não leva medicamentos nem dados pessoais. */
 export function montarInstrucaoPanorama(p: Panorama): string {
   const zonas = p.zonas.map(descreverZona).join("\n");
   const sinais = p.sinais.map((s) => `- ${s.explicacao}`).join("\n");
   return `Você apoia a Defesa Civil de Pelotas (RS) na resposta a um evento climático.
-Escreva um panorama geral da situação das zonas afetadas, em português do Brasil, em no máximo 6 frases curtas.
+Escreva um panorama geral da situação das zonas afetadas, em português do Brasil, em no máximo 3 frases curtas. Ele aparece no topo do painel, acima de uma tabela com todos os números.
 
 Dados (calculados pelo sistema; use só estes números):
 ${zonas || "Nenhum local ativo."}
@@ -175,7 +236,7 @@ ${sinais || "Nenhum."}
 
 Como escrever:
 - Comece pela zona mais crítica e diga por quê, citando os números.
-- Aponte o que parece mais urgente e os sinais que merecem conferência.
+- Diga o que vence em 24 h e se há sinais que merecem conferência. Não repita a tabela zona por zona.
 - Não invente números, locais, itens ou causas. Se algo for simulado, diga que é simulado.
 - Não dê ordens nem emita alertas oficiais: é um apoio à decisão, quem decide é a Defesa Civil.
 - Não mencione medicamentos.`;
