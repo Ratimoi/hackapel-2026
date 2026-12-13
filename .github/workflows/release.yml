@@ -26,4 +26,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag
-      # Plugue aqui o deploy (Vercel, Pages, servidor...)
+      # Plugue aqui o deploy (o Render faz deploy sozinho a cada push na main)

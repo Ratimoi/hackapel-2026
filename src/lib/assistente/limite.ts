@@ -1,8 +1,8 @@
 /**
  * Limite simples de requisições por visitante, em memória.
- * Na Vercel cada instância tem sua própria memória, então é uma proteção
+ * No Render cada instância tem sua própria memória, então é uma proteção
  * aproximada da cota gratuita, não uma garantia. Para limite global, use uma
- * regra de rate limit no firewall da Vercel.
+ * regra de rate limit no proxy à frente do servidor.
  */
 const MAX_CHAVES = 500;
 
