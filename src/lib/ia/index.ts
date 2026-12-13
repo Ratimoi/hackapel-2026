@@ -2,6 +2,7 @@
 import { gerarComGemini } from "@/lib/assistente/gemini";
 import { getPerfil } from "@/lib/perfil";
 import { createClient } from "@/lib/supabase/server";
+import { comEnderecoReal, type EnderecoReal } from "./endereco-real";
 import { gerarPanorama } from "./panorama";
 import type { LocalEntrada, Panorama, ResultadoIA } from "./tipos";
 
@@ -27,8 +28,23 @@ export async function panoramaDefesaCivil(): Promise<ResultadoIA<Panorama>> {
     .neq("status", "removido");
   if (error) throw new Error(`Falha ao ler locais: ${error.message}`);
 
+  // DEC-14: endereço e coordenada reais de alojamentos e áreas, só para as regras.
+  const locais = (data ?? []) as LocalEntrada[];
+  const reais = new Map<string, EnderecoReal | null>(
+    await Promise.all(
+      locais
+        .filter((l) => l.tipo !== "ponto_coleta")
+        .map(async (l) => {
+          const { data: linhas } = await supabase.rpc("local_completo", {
+            p_local: l.id,
+          });
+          return [l.id, linhas?.[0] ?? null] as const;
+        }),
+    ),
+  );
+
   const resultado = await gerarPanorama(
-    (data ?? []) as LocalEntrada[],
+    comEnderecoReal(locais, reais),
     (instrucao) =>
       gerarComGemini(instrucao, [
         { papel: "usuario", texto: "Escreva o panorama da situação agora." },
