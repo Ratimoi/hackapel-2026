@@ -19,7 +19,7 @@ Donos por área e fluxo: [README.md](README.md). Antes de mexer numa área que n
 
 ## Stack
 
-Next.js (App Router, `src/app`) + TypeScript + Tailwind v4 + Vitest + Prettier. Alias `@/*` aponta para `src/*` (também configurado em `vitest.config.ts`). Banco/auth previstos: Supabase. Deploy: Vercel.
+Next.js (App Router, `src/app`) + TypeScript + Tailwind v4 + Vitest + Prettier. Alias `@/*` aponta para `src/*` (também configurado em `vitest.config.ts`). Banco/auth previstos: Supabase. Deploy: Render (`render.yaml`, deploy automático a cada push na `main`).
 
 ## Fluxo do repositório
 
@@ -37,7 +37,7 @@ Next.js (App Router, `src/app`) + TypeScript + Tailwind v4 + Vitest + Prettier. 
 - Use sempre `supabase.auth.getUser()` no servidor; `getSession()` não valida o token.
 - `cacheComponents` está ligado: leitura de `cookies()`/`headers()` (inclusive via cliente Supabase do servidor) precisa ficar dentro de `<Suspense>`, senão o `next build` falha.
 - Config do Supabase como código em `supabase/config.jsonc`: `npx supabase config diff --remote=<ref>` antes de `config push`. Site URL e redirects de produção/preview/local ficam ali.
-- Variáveis: `.env.example` lista o que é necessário. Chave anon é pública (exige RLS nas tabelas); senha do banco e `service_role` nunca vão para a Vercel nem para o repositório.
+- Variáveis: `.env.example` lista o que é necessário. Chave anon é pública (exige RLS nas tabelas); senha do banco e `service_role` nunca vão para o Render nem para o repositório.
 
 ## Banco (Supabase)
 
