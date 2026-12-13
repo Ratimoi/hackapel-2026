@@ -65,6 +65,26 @@ describe("ocultarDadosPessoais", () => {
     expect(ocultarDadosPessoais(t)).toBe(t);
   });
 
+  it("remove endereço com número e CEP (DEC-14)", () => {
+    const t = ocultarDadosPessoais(
+      "Moro na Rua Gomes Carneiro, 1200, Navegantes, CEP 96010-000",
+    );
+    expect(t).not.toMatch(/1200|96010/);
+    expect(t).toContain("[endereço removido]");
+    expect(
+      ocultarDadosPessoais("fica na av. Bento Gonçalves nº 45"),
+    ).not.toMatch(/45/);
+    expect(ocultarDadosPessoais("Rua 7 de Setembro, 120")).not.toMatch(/120/);
+  });
+
+  it("mantém rua sem número e quantidades depois do nome da rua", () => {
+    for (const t of [
+      "Rua do Navegantes precisa de limpeza",
+      "rua do Navegantes tem 20 vagas?",
+    ])
+      expect(ocultarDadosPessoais(t)).toBe(t);
+  });
+
   it("não mexe em quantidades", () => {
     expect(ocultarDadosPessoais("posso levar 15 kg de arroz")).toBe(
       "posso levar 15 kg de arroz",
@@ -203,7 +223,7 @@ describe("resumir", () => {
         meta: 10,
         entregue: 4,
         origem: "simulado",
-        local: { nome: "Ginásio", endereco: "Rua A" },
+        local: { nome: "Ginásio", tipo: "ponto_coleta", endereco: "Rua A, 10" },
       },
       {
         item: "Cobertor",
@@ -219,7 +239,8 @@ describe("resumir", () => {
         falta: 6,
         unidade: "unidades",
         local: "Ginásio",
-        bairro: "Rua A",
+        tipo: "ponto_coleta",
+        endereco: "Rua A, 10",
         simulado: true,
       },
     ]);
@@ -252,5 +273,86 @@ describe("contexto do assistente", () => {
     expect(CONTEXTO).not.toMatch(/\d{3}\.?\d{3}\.?\d{3}-?\d{2}/); // CPF
     expect(CONTEXTO).not.toMatch(/\(?\d{2}\)?\s?9?\d{4}-?\d{4}/); // telefone
     expect(CONTEXTO).not.toMatch(/@|api[_-]?key|eyJ/i); // e-mail, chave, token
+  });
+});
+
+describe("privacidade dos afetados (DEC-14, RF-18)", () => {
+  const linha = (tipo: string, nome: string, endereco: string) => ({
+    item: "Água",
+    meta: 10,
+    entregue: 0,
+    origem: "simulado",
+    local: { nome, tipo, endereco },
+  });
+  const necessidades = resumir([
+    linha("ponto_coleta", "Ginásio Municipal", "Rua Andrade Neves, 1500"),
+    linha("alojamento", "Escola Bom Jesus", "Rua Secreta, 77, Fragata"),
+    linha("area_recuperacao", "Rua Uruguai", "Rua Uruguai, 432, Centro"),
+  ]);
+  const instrucao = montarInstrucao(necessidades);
+
+  it("só o endereço de ponto de coleta chega à IA", () => {
+    expect(instrucao).toContain("Rua Andrade Neves, 1500");
+    expect(instrucao).not.toMatch(/Rua Secreta|77|432/);
+  });
+
+  it("doação de alojamento é orientada ao ponto de coleta", () => {
+    expect(instrucao).toMatch(
+      /alojamento Escola Bom Jesus \(endereço não divulgado: entregar no ponto de coleta mais próximo\)/,
+    );
+  });
+
+  it("lista os pontos de coleta para quem precisa de ajuda", () => {
+    expect(instrucao).toMatch(
+      /Pontos de coleta ativos[^\n]*\n- Ginásio Municipal · Rua Andrade Neves, 1500/,
+    );
+    expect(montarInstrucao([])).toMatch(
+      /Nenhum ponto de coleta ativo na lista agora/,
+    );
+  });
+
+  it("traz a regra e o texto da orientação", () => {
+    expect(instrucao).toMatch(
+      /Nunca peça, repita nem guarde o endereço de quem foi afetado/,
+    );
+    expect(instrucao).toContain(
+      "Para proteger quem foi atingido, não pedimos nem mostramos endereços de pessoas afetadas.",
+    );
+    expect(instrucao).toContain(
+      "No momento não há ponto de coleta ativo perto de você. Ligue para a Defesa Civil: 199.",
+    );
+  });
+
+  it("o endereço que a pessoa escreve não sai para a IA", async () => {
+    const gerar = vi.fn().mockResolvedValue("ok");
+    await responder(
+      {
+        pergunta:
+          "Fui atingido, moro na Rua Gomes Carneiro 1200. Preciso de comida.",
+      },
+      { gerar, necessidades: async () => necessidades },
+    );
+    const [, mensagens] = gerar.mock.calls[0];
+    expect(JSON.stringify(mensagens)).not.toMatch(/1200/);
+  });
+
+  it.each([
+    "Preciso de ajuda, perdi tudo na enchente",
+    "Fui atingida, onde posso retirar comida?",
+    "estamos desabrigados",
+  ])("o FAQ orienta sem pedir endereço: %s", (pergunta) => {
+    const r = responderFaq(pergunta);
+    expect(r).toMatch(/^Para proteger quem foi atingido/);
+    expect(r).toMatch(/ponto de coleta mais próximo/);
+    expect(r).toMatch(/199/);
+  });
+
+  it("o FAQ de doação continua igual", () => {
+    expect(responderFaq("quero doar comida")).toMatch(
+      /Leve só o que está faltando/,
+    );
+    expect(responderFaq("como posso ajudar como voluntário")).toMatch(
+      /Doar tempo/,
+    );
   });
 });

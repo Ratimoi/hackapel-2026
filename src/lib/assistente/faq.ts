@@ -29,6 +29,38 @@ const ENTRADAS: Entrada[] = [
     ),
   },
   {
+    // DEC-14: quem foi atingido retira no ponto de coleta, sem informar onde mora.
+    // Antes de "roupa", "doar" e "onde", que também casam com esses pedidos.
+    palavras: [
+      "preciso de ajuda",
+      "precisamos de ajuda",
+      "preciso de comida",
+      "preciso de agua",
+      "preciso de roupa",
+      "preciso de abrigo",
+      "fui atingid",
+      "fomos atingid",
+      "fui afetad",
+      "fomos afetad",
+      "perdi tudo",
+      "perdemos tudo",
+      "perdi minha casa",
+      "desabrigad",
+      "desalojad",
+      "receber doac",
+      "receber ajuda",
+      "retirar",
+    ],
+    resposta: [
+      "Para proteger quem foi atingido, não pedimos nem mostramos endereços de pessoas afetadas.",
+      "",
+      "1. Toque em Ordenar por perto de mim em Doar itens.",
+      "2. Vá ao ponto de coleta mais próximo e retire o que precisa.",
+      "",
+      "Sem ponto de coleta ativo perto de você? Ligue para a Defesa Civil: 199.",
+    ].join("\n"),
+  },
+  {
     palavras: ["roupa", "agasalho", "calcado", "sapato", "cobertor"],
     resposta: passos(
       "Roupas e cobertores só quando aparecem na lista.",
@@ -60,7 +92,7 @@ const ENTRADAS: Entrada[] = [
     resposta: passos(
       "As doações vão para pontos de coleta, não para os alojamentos.",
       "Reserve o item na lista do que está faltando.",
-      "Leve até o endereço que aparece na reserva.",
+      "Leve até o ponto de coleta que aparece na reserva.",
       "Mostre o QR Code ou o código de 6 dígitos na entrega.",
     ),
   },
