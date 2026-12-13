@@ -23,7 +23,7 @@ export type DadoComOrigem = {
  * Dado "real" sem fonte ou sem data cai em "Aguardando confirmação" (proteção da tela).
  */
 export function rotuloOrigem({ origem, fonte, verificado_em }: DadoComOrigem) {
-  if (origem === "simulado") return "Simulado · dado de demonstração";
+  if (origem === "simulado") return "";
   if (origem === "real" && fonte && verificado_em)
     return `Verificado em ${dia(verificado_em)} às ${hora(verificado_em)} · Fonte: ${fonte}`;
   return "Aguardando confirmação";
@@ -31,7 +31,9 @@ export function rotuloOrigem({ origem, fonte, verificado_em }: DadoComOrigem) {
 
 /** Tom da pílula de origem: só dado real verificado fica verde. */
 export function tomOrigem(dado: DadoComOrigem) {
-  return rotuloOrigem(dado).startsWith("Verificado") ? "verde" : "laranja";
+  return dado.origem === "real" && dado.fonte && dado.verificado_em
+    ? "verde"
+    : "laranja";
 }
 
 /** Mensagem segura para mostrar ao usuário: só erros levantados pelas funções do banco. */

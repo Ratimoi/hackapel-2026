@@ -70,7 +70,7 @@ async function Reserva({ id }: { id: string }) {
 
   return (
     <div className="flex w-full max-w-[1000px] flex-col gap-4 md:flex-row">
-      <section className="vidro flex min-w-0 flex-1 flex-col gap-4 rounded-[28px] p-[22px]">
+      <section className="vidro flex min-w-0 flex-1 flex-col gap-4 rounded-[16px] p-[22px]">
         <Link
           href="/reservas"
           className="inline-flex text-[13px] font-semibold text-azul"
@@ -93,7 +93,7 @@ async function Reserva({ id }: { id: string }) {
 
         {r.status !== "cancelada" && <Passos status={r.status} />}
 
-        <div className="flex flex-col gap-2 rounded-[22px] bg-white p-3.5 shadow-[0_2px_10px_rgba(30,45,70,.07)]">
+        <div className="flex flex-col gap-2 rounded-[16px] bg-white p-3.5 shadow-[0_2px_10px_rgba(30,45,70,.07)]">
           <div className="flex items-start justify-between gap-2">
             <span className="flex flex-col">
               <b>
@@ -133,9 +133,9 @@ async function Reserva({ id }: { id: string }) {
       </section>
 
       {aberta && qr && (
-        <section className="vidro flex flex-col items-center gap-3 rounded-[28px] p-[22px] text-center md:w-[380px] md:flex-none">
+        <section className="vidro flex flex-col items-center gap-3 rounded-[16px] p-[22px] text-center md:w-[380px] md:flex-none">
           <b className="text-[15px]">Mostre a quem recebe no local</b>
-          <div className="rounded-[20px] bg-papel p-3.5">
+          <div className="rounded-[16px] bg-papel p-3.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={qr}
@@ -162,7 +162,7 @@ export default function ReservaPage(props: PageProps<"/reservas/[id]">) {
     <main className="flex flex-1 items-start justify-center px-5 pb-5 md:items-center">
       <Suspense
         fallback={
-          <div className="h-96 w-full max-w-[1000px] animate-pulse rounded-[28px] bg-white/60" />
+          <div className="h-96 w-full max-w-[1000px] animate-pulse rounded-[16px] bg-white/60" />
         }
       >
         <Resolve params={props.params} />

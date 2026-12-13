@@ -82,7 +82,7 @@ export function ConfirmarComunidade({
   return (
     <form
       action={action}
-      className="flex flex-col gap-3 rounded-[22px] bg-white p-4 shadow-[0_2px_10px_rgba(30,45,70,.07)]"
+      className="flex flex-col gap-3 rounded-[16px] bg-white p-4 shadow-[0_2px_10px_rgba(30,45,70,.07)]"
     >
       <div>
         <h2 className="text-base font-bold">Confirmar pela comunidade</h2>

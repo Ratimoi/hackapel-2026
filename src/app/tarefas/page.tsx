@@ -58,7 +58,7 @@ async function Conteudo() {
           return (
             <article
               key={t.id}
-              className="flex min-w-0 flex-col rounded-[22px] border border-linha bg-white shadow-[0_2px_10px_rgba(30,45,70,.07)] focus-within:shadow-lg hover:shadow-lg motion-safe:transition-[translate,box-shadow] motion-safe:duration-200 motion-safe:ease-out motion-safe:focus-within:-translate-y-1 motion-safe:hover:-translate-y-1"
+              className="flex min-w-0 flex-col rounded-[16px] border border-linha bg-white shadow-[0_2px_10px_rgba(30,45,70,.07)] focus-within:shadow-lg hover:shadow-lg motion-safe:transition-[translate,box-shadow] motion-safe:duration-200 motion-safe:ease-out motion-safe:focus-within:-translate-y-1 motion-safe:hover:-translate-y-1"
             >
               <div className="flex-1 space-y-4 p-5 sm:p-6">
                 <header className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
@@ -83,7 +83,7 @@ async function Conteudo() {
                   </div>
                 </dl>
               </div>
-              <footer className="flex flex-wrap items-center justify-between gap-3 rounded-b-[22px] border-t border-linha bg-papel px-5 py-4 sm:px-6">
+              <footer className="flex flex-wrap items-center justify-between gap-3 rounded-b-[16px] border-t border-linha bg-papel px-5 py-4 sm:px-6">
                 <div>
                   <p
                     className={`font-bold ${livres ? "text-azul-escuro" : "text-texto"}`}
@@ -99,7 +99,7 @@ async function Conteudo() {
                   </p>
                 </div>
                 {minha ? (
-                  <div className="flex w-full flex-wrap items-center justify-between gap-3 rounded-2xl bg-verde-claro p-3.5">
+                  <div className="flex w-full flex-wrap items-center justify-between gap-3 rounded-xl bg-verde-claro p-3.5">
                     <div>
                       <p className="text-sm font-semibold text-tinta">
                         Inscrição confirmada
@@ -154,7 +154,7 @@ export default function TarefasPage() {
     >
       <Suspense
         fallback={
-          <div className="h-48 animate-pulse rounded-[22px] bg-white" />
+          <div className="h-48 animate-pulse rounded-[16px] bg-white" />
         }
       >
         <Conteudo />

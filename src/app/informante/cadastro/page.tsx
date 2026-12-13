@@ -61,7 +61,7 @@ async function Conteudo() {
   return (
     <div className={`${cartaoCls} p-5`}>
       {cadastro?.r_verificacao === "recusado" && (
-        <p className="mb-3 rounded-2xl bg-vermelho-claro px-4 py-3 text-sm font-medium text-vermelho-escuro">
+        <p className="mb-3 rounded-xl bg-vermelho-claro px-4 py-3 text-sm font-medium text-vermelho-escuro">
           Seu cadastro anterior foi recusado. Confira os dados e envie de novo.
         </p>
       )}
@@ -78,7 +78,7 @@ export default function CadastroInformantePage() {
     >
       <Suspense
         fallback={
-          <div className="h-64 animate-pulse rounded-[22px] bg-white" />
+          <div className="h-64 animate-pulse rounded-[16px] bg-white" />
         }
       >
         <Conteudo />

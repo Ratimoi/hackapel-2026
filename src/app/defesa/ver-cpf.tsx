@@ -24,7 +24,7 @@ export function VerCpf({ user }: { user: string }) {
         Ver CPF
       </button>
       {state.cpf && (
-        <p className="rounded-2xl bg-amarelo-claro px-4 py-3 font-mono text-base font-semibold text-tinta">
+        <p className="rounded-xl bg-amarelo-claro px-4 py-3 font-mono text-base font-semibold text-tinta">
           {state.cpf}
         </p>
       )}

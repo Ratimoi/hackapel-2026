@@ -25,10 +25,6 @@ export function Simulador() {
           spellCheck={false}
         />
       </Campo>
-      <p className="text-[13px] text-mudo">
-        Troque <b>L1</b> pelo código que o <b>NOVO</b> devolver. Tudo o que
-        entra por aqui é marcado como <b>simulado</b>: não há rádio real.
-      </p>
       <Aviso erro={state.error} />
       <button className={botaoCls} disabled={pending}>
         {pending ? "Enviando…" : "Enviar mensagens simuladas"}
@@ -38,7 +34,7 @@ export function Simulador() {
           {state.linhas.map((l, i) => (
             <li
               key={i}
-              className={`rounded-2xl px-4 py-3 text-sm ${l.ok ? "bg-verde-claro text-verde" : "bg-vermelho-claro text-vermelho-escuro"}`}
+              className={`rounded-xl px-4 py-3 text-sm ${l.ok ? "bg-verde-claro text-verde" : "bg-vermelho-claro text-vermelho-escuro"}`}
             >
               <code className="block text-[12px] opacity-80">{l.mensagem}</code>
               <span className="font-medium">

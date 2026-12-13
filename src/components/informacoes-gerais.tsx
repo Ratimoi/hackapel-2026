@@ -60,7 +60,7 @@ export function InformacoesGerais() {
               </button>
             </form>
           </header>
-          <section className="rounded-[22px] bg-white p-4">
+          <section className="rounded-[16px] bg-white p-4">
             <h3 className="text-lg font-semibold">Telefones de emergência</h3>
             <ul className="mt-2 divide-y divide-linha">
               {contatos.map(({ nome, numero, simbolo }) => (
@@ -91,7 +91,7 @@ export function InformacoesGerais() {
               Outros telefones de Pelotas
             </a>
           </section>
-          <section className="space-y-2 rounded-[22px] bg-white p-4 text-sm">
+          <section className="space-y-2 rounded-[16px] bg-white p-4 text-sm">
             <h3 className="flex items-center gap-2 text-lg font-semibold">
               <svg
                 aria-hidden="true"

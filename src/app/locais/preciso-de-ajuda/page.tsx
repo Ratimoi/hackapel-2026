@@ -11,7 +11,7 @@ export default function PrecisoDeAjudaPage() {
       voltar={{ href: "/", rotulo: "Voltar ao mapa" }}
     >
       <PontoMaisProximo />
-      <p className="rounded-2xl bg-vermelho-claro px-4 py-3 text-sm font-medium text-vermelho-escuro">
+      <p className="rounded-xl bg-vermelho-claro px-4 py-3 text-sm font-medium text-vermelho-escuro">
         Em risco agora (ilhado, ferido, em perigo)? Ligue para os Bombeiros 193
         ou a Defesa Civil 199.
       </p>

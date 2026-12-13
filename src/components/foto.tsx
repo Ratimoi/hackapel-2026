@@ -89,7 +89,7 @@ export function CampoFoto({ rotulo }: { rotulo: string }) {
           className={inputCls}
         />
       </Campo>
-      <p className="rounded-2xl bg-amarelo-claro px-3.5 py-2.5 text-[13px] leading-snug text-amarelo-escuro">
+      <p className="rounded-xl bg-amarelo-claro px-3.5 py-2.5 text-[13px] leading-snug text-amarelo-escuro">
         Fotografe o lugar e o que falta. Evite rostos e placas de carro.
       </p>
       <label className="flex min-h-11 items-start gap-2.5 text-sm text-texto">

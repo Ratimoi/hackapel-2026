@@ -61,15 +61,15 @@ export function ListaFalta({
   }, [pedidos, busca, ordem, soConfirmados]);
 
   return (
-    <main className="flex flex-1 flex-col gap-4 px-5 pb-5 md:flex-row">
-      <aside className="vidro flex flex-col gap-3.5 rounded-[28px] p-[22px] md:w-[290px] md:flex-none">
+    <main className="flex flex-1 flex-col gap-4 px-5 pb-5 md:min-h-0 md:flex-row">
+      <aside className="vidro flex flex-col gap-3.5 rounded-[16px] p-[22px] md:w-[290px] md:flex-none">
         <input
           type="search"
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
           placeholder="Buscar item ou local"
           aria-label="Buscar item ou local"
-          className="min-h-12 rounded-[14px] border-0 bg-[rgba(120,120,128,.13)] px-3.5 text-sm text-tinta placeholder:text-mudo focus:ring-4 focus:ring-azul/15 focus:outline-none"
+          className="min-h-12 rounded-[10px] border-0 bg-[rgba(120,120,128,.13)] px-3.5 text-sm text-tinta placeholder:text-mudo focus:ring-4 focus:ring-azul/15 focus:outline-none"
         />
 
         <div className="flex flex-col gap-2">
@@ -104,12 +104,16 @@ export function ListaFalta({
           />
         </label>
 
-        <p className="mt-auto rounded-[18px] bg-azul-claro px-3.5 py-3 text-xs leading-snug text-azul-escuro">
+        <p className="mt-auto rounded-[10px] bg-azul-claro px-3.5 py-3 text-xs leading-snug text-azul-escuro">
           Itens que já atingiram a meta saem da lista sozinhos.
         </p>
       </aside>
 
-      <section className="vidro flex min-w-0 flex-1 flex-col gap-3 rounded-[28px] p-[22px]">
+      <section
+        aria-label="Pedidos de itens"
+        tabIndex={0}
+        className="vidro flex min-w-0 flex-1 flex-col gap-3 rounded-[16px] p-[22px] md:min-h-0 md:overflow-y-auto md:overscroll-contain"
+      >
         <div className="flex items-center justify-between gap-3">
           <div>
             <h1 className="text-2xl leading-tight font-bold">
@@ -144,7 +148,7 @@ export function ListaFalta({
                 <li key={p.id}>
                   <Link
                     href={`/locais/${p.localId}`}
-                    className="flex h-full flex-col gap-2 rounded-[22px] bg-white px-3.5 py-3 shadow-[0_2px_10px_rgba(30,45,70,.07)]"
+                    className="flex h-full flex-col gap-2 rounded-[16px] bg-white px-3.5 py-3 shadow-[0_2px_10px_rgba(30,45,70,.07)]"
                   >
                     <span className="flex items-start justify-between gap-2">
                       <span className="flex min-w-0 items-center gap-2.5">

@@ -60,24 +60,13 @@ export async function TelaFalta({
     ];
   });
 
-  const temSimulado = (ativas ?? []).some((a) => a.origem === "simulado");
-
   return (
-    <>
-      {temSimulado && (
-        <p
-          role="note"
-          className="mx-5 mb-3 rounded-[14px] bg-amarelo-claro px-4 py-2.5 text-[13px] font-semibold text-amarelo-escuro"
-        >
-          Ambiente de demonstração · dados fictícios. Nada aqui é uma
-          necessidade real.
-        </p>
-      )}
+    <div className="flex flex-1 flex-col md:h-[calc(100dvh-var(--nav-h))] md:flex-none md:overflow-clip">
       <ListaFalta
         pedidos={pedidos}
         porPerto={origem !== null}
         atualizadoEm={horaMinuto(agora)}
       />
-    </>
+    </div>
   );
 }

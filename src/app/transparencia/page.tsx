@@ -59,8 +59,6 @@ async function Painel() {
 
   const soma = (f: (l: (typeof locais)[number]) => number) =>
     locais.reduce((t, l) => t + f(l), 0);
-  const simulado = locais.some((l) => l.r_origem !== "real");
-
   return (
     <div className="grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] gap-4 md:grid-cols-[11rem_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)] lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-6">
       <aside
@@ -84,12 +82,6 @@ async function Painel() {
         tabIndex={0}
         className="grid min-h-0 min-w-0 content-start gap-4 overflow-y-auto overscroll-contain p-1"
       >
-        {simulado && (
-          <p className="rounded-2xl bg-laranja-claro px-4 py-3 text-sm font-medium text-laranja">
-            Parte destes números é de demonstração: cada local indica se o dado
-            é real, simulado ou pendente de validação.
-          </p>
-        )}
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {locais.map((l) => (
             <li
@@ -106,9 +98,11 @@ async function Painel() {
                   </Link>
                   <p className="text-sm text-mudo">{TIPO_LOCAL[l.r_tipo]}</p>
                 </div>
-                <Pilula tom={tomOrigem({ origem: l.r_origem })}>
-                  {rotuloOrigem({ origem: l.r_origem })}
-                </Pilula>
+                {l.r_origem !== "simulado" && (
+                  <Pilula tom={tomOrigem({ origem: l.r_origem })}>
+                    {rotuloOrigem({ origem: l.r_origem })}
+                  </Pilula>
+                )}
               </div>
               {l.r_meta > 0 ? (
                 <div className="mt-auto">
@@ -142,7 +136,7 @@ export default function TransparenciaPage() {
       >
         <Suspense
           fallback={
-            <div className="h-48 animate-pulse rounded-[22px] bg-white" />
+            <div className="h-48 animate-pulse rounded-[16px] bg-white" />
           }
         >
           <Painel />

@@ -92,7 +92,7 @@ async function Detalhe({ id }: { id: string }) {
 
   return (
     <>
-      <aside className="vidro flex flex-col gap-3 rounded-[28px] p-3.5 md:w-[400px] md:flex-none">
+      <aside className="vidro flex flex-col gap-3 rounded-[16px] p-3.5 md:w-[400px] md:flex-none">
         <Link
           href="/locais/o-que-falta"
           className="inline-flex items-center gap-1.5 px-1 text-[13px] font-semibold text-azul"
@@ -105,10 +105,10 @@ async function Detalhe({ id }: { id: string }) {
           <img
             src={foto}
             alt={`Foto de ${local.nome}`}
-            className="h-[190px] w-full rounded-[18px] object-cover"
+            className="h-[190px] w-full rounded-[10px] object-cover"
           />
         ) : (
-          <div className="flex h-[190px] items-end rounded-[18px] bg-gradient-to-br from-[#b9c7d6] to-[#8fa3b8] p-3 text-[11px] font-semibold text-white">
+          <div className="flex h-[190px] items-end rounded-[10px] bg-gradient-to-br from-[#b9c7d6] to-[#8fa3b8] p-3 text-[11px] font-semibold text-white">
             {fotoPrivada
               ? "A foto de alojamento é vista só pela Defesa Civil e pela coordenação"
               : "Sem foto deste local"}
@@ -167,7 +167,7 @@ async function Detalhe({ id }: { id: string }) {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col gap-3">
-        <section className="vidro flex flex-col gap-3 rounded-[28px] p-[22px]">
+        <section className="vidro flex flex-col gap-3 rounded-[16px] p-[22px]">
           <h2 className="text-base font-bold">O que falta</h2>
 
           {abertas.length === 0 && (
@@ -186,7 +186,7 @@ async function Detalhe({ id }: { id: string }) {
             return (
               <article
                 key={n.id}
-                className="flex flex-col gap-2.5 rounded-[22px] bg-white px-4 py-3.5 shadow-[0_2px_10px_rgba(30,45,70,.07)]"
+                className="flex flex-col gap-2.5 rounded-[16px] bg-white px-4 py-3.5 shadow-[0_2px_10px_rgba(30,45,70,.07)]"
               >
                 <div className="flex items-center justify-between gap-4">
                   <div className="min-w-0 flex-1">
@@ -247,7 +247,7 @@ async function Detalhe({ id }: { id: string }) {
                   </Link>
                 )}
                 {coordena && n.travado_pela_dc && papel !== "defesa_civil" && (
-                  <p className="rounded-[14px] bg-amarelo-claro px-3 py-2 text-[12.5px] font-semibold text-amarelo-escuro">
+                  <p className="rounded-[10px] bg-amarelo-claro px-3 py-2 text-[12.5px] font-semibold text-amarelo-escuro">
                     Pausado pela Defesa Civil. Só ela pode retomar este pedido.
                   </p>
                 )}
@@ -283,7 +283,7 @@ async function Detalhe({ id }: { id: string }) {
           {atingidas.map((n) => (
             <div
               key={n.id}
-              className="flex items-center justify-between gap-3 rounded-[22px] border border-linha px-4 py-2.5"
+              className="flex items-center justify-between gap-3 rounded-[16px] border border-linha px-4 py-2.5"
             >
               <span className="text-xs text-mudo">
                 <b className="text-texto">Já temos o suficiente</b> · {n.item} (
@@ -297,7 +297,7 @@ async function Detalhe({ id }: { id: string }) {
         </section>
 
         {coordena && (
-          <section className="vidro flex flex-col gap-6 rounded-[28px] p-[22px]">
+          <section className="vidro flex flex-col gap-6 rounded-[16px] p-[22px]">
             <h2 className="text-base font-bold">Coordenação do local</h2>
             {papel === "defesa_civil" && (
               <FormEditarLocal
@@ -327,7 +327,7 @@ export default function LocalPage(props: PageProps<"/locais/[id]">) {
     <main className="flex flex-1 flex-col gap-4 px-5 pb-5 md:flex-row">
       <Suspense
         fallback={
-          <div className="h-96 w-full animate-pulse rounded-[28px] bg-white/60" />
+          <div className="h-96 w-full animate-pulse rounded-[16px] bg-white/60" />
         }
       >
         <Resolve params={props.params} />

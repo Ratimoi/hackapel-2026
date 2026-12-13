@@ -240,11 +240,11 @@ async function Painel() {
         {!locais?.length && <Vazio titulo="Nenhum local cadastrado." />}
         <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,23rem),1fr))] items-start gap-4 lg:gap-5">
           {(locais ?? []).map((l) => (
-            <article
+            <details
               key={l.id}
-              className={`${cartaoCls} flex min-w-0 flex-col gap-4 p-4 wrap-anywhere sm:p-5`}
+              className={`${cartaoCls} min-w-0 p-4 wrap-anywhere sm:p-5`}
             >
-              <header className="space-y-2">
+              <summary className="cursor-pointer list-none space-y-2 marker:hidden [&::-webkit-details-marker]:hidden">
                 <h3 className="text-lg leading-tight font-bold text-tinta">
                   {inicialMaiuscula(l.nome)}
                 </h3>
@@ -256,9 +256,12 @@ async function Painel() {
                     {inicialMaiuscula(l.status)}
                   </Pilula>
                   <Pilula>{SELO[l.selo]}</Pilula>
-                  <Pilula tom={tomOrigem(l)}>{rotuloOrigem(l)}</Pilula>
+                  {l.origem !== "simulado" && (
+                    <Pilula tom={tomOrigem(l)}>{rotuloOrigem(l)}</Pilula>
+                  )}
                 </div>
-              </header>
+              </summary>
+              <div className="mt-4 flex flex-col gap-4">
               <div className="border-t border-linha pt-3">
                 <div className="flex flex-wrap gap-2">
                   {l.status === "ativo" ? (
@@ -304,7 +307,7 @@ async function Painel() {
                 {l.necessidades.map((n) => (
                   <li
                     key={n.id}
-                    className="min-w-0 rounded-2xl bg-papel p-3.5 text-sm sm:p-4"
+                    className="min-w-0 rounded-xl bg-papel p-3.5 text-sm sm:p-4"
                   >
                     <p className="font-semibold text-tinta">
                       {inicialMaiuscula(n.item)}
@@ -315,7 +318,9 @@ async function Painel() {
                         " · medicamento (privado)"}
                     </p>
                     <div className="mt-1.5">
-                      <Pilula tom={tomOrigem(n)}>{rotuloOrigem(n)}</Pilula>
+                      {n.origem !== "simulado" && (
+                        <Pilula tom={tomOrigem(n)}>{rotuloOrigem(n)}</Pilula>
+                      )}
                     </div>
                     <div className="mt-2 flex flex-wrap gap-2">
                       <Acao
@@ -352,7 +357,8 @@ async function Painel() {
                   </li>
                 ))}
               </ul>
-            </article>
+              </div>
+            </details>
           ))}
         </div>
       </section>
@@ -382,14 +388,14 @@ export default function DefesaPage() {
       </div>
       <Suspense
         fallback={
-          <div className="h-32 animate-pulse rounded-[22px] bg-white" />
+          <div className="h-32 animate-pulse rounded-[16px] bg-white" />
         }
       >
         <PanoramaIA />
       </Suspense>
       <Suspense
         fallback={
-          <div className="h-48 animate-pulse rounded-[22px] bg-white" />
+          <div className="h-48 animate-pulse rounded-[16px] bg-white" />
         }
       >
         <Painel />

@@ -40,7 +40,7 @@ export function BotaoConfirmar({
     <div
       role="group"
       aria-label={pergunta}
-      className="entrada-suave flex w-full flex-col gap-2 rounded-2xl bg-papel p-3"
+      className="entrada-suave flex w-full flex-col gap-2 rounded-xl bg-papel p-3"
     >
       <p className="text-sm font-semibold text-tinta">{pergunta}</p>
       <div className="flex flex-wrap gap-2">

@@ -54,7 +54,7 @@ export default function AvulsasPage() {
     >
       <Suspense
         fallback={
-          <div className="h-48 animate-pulse rounded-[22px] bg-white" />
+          <div className="h-48 animate-pulse rounded-[16px] bg-white" />
         }
       >
         <Conteudo />

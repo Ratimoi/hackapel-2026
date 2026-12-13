@@ -16,7 +16,7 @@ export function Segmentado<T extends string>({
   compacto?: boolean;
 }) {
   return (
-    <div className="flex gap-0.5 rounded-[14px] bg-[rgba(120,120,128,.14)] p-[3px]">
+    <div className="flex gap-0.5 rounded-[10px] bg-[rgba(120,120,128,.14)] p-[3px]">
       {opcoes.map(({ id, rotulo, desabilitada }) => (
         <button
           key={id}

@@ -39,7 +39,7 @@ export default function NovoLocalPage() {
     >
       <Suspense
         fallback={
-          <div className="h-64 animate-pulse rounded-[22px] bg-white" />
+          <div className="h-64 animate-pulse rounded-[16px] bg-white" />
         }
       >
         <Conteudo />

@@ -46,13 +46,13 @@ export function Campo({
 }
 
 export const inputCls =
-  "min-h-12 rounded-[14px] border-[1.5px] border-black/15 bg-white px-3.5 text-[14.5px] font-normal text-tinta focus:border-azul focus:outline-none focus:ring-4 focus:ring-azul/15";
+  "min-h-12 rounded-[10px] border-[1.5px] border-black/15 bg-white px-3.5 text-[14.5px] font-normal text-tinta focus:border-azul focus:outline-none focus:ring-4 focus:ring-azul/15";
 export const botaoCls =
-  "acao-elevada inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-azul px-5 text-[14.5px] font-semibold text-white hover:bg-azul-escuro disabled:opacity-50";
+  "acao-elevada inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-azul px-5 text-[14.5px] font-semibold text-white hover:bg-azul-escuro disabled:opacity-50";
 export const botaoSecCls =
-  "acao-elevada inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-5 text-[14.5px] font-semibold text-tinta shadow-[0_1px_4px_rgba(30,45,70,.14)] disabled:opacity-50";
+  "acao-elevada inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-laranja-claro px-5 text-[14.5px] font-semibold text-laranja-escuro ring-1 ring-laranja/35 ring-inset hover:bg-laranja-escuro hover:text-white disabled:opacity-50";
 export const cartaoCls =
-  "rounded-[22px] bg-white p-3.5 shadow-[0_2px_10px_rgba(30,45,70,.07)]";
+  "rounded-[16px] bg-white p-3.5 shadow-[0_2px_10px_rgba(30,45,70,.07)]";
 
 type Tom = "azul" | "verde" | "laranja" | "vermelho" | "cinza";
 const tons: Record<Tom, string> = {
@@ -129,7 +129,7 @@ export function Aviso({
       {erro && (
         <p
           role="alert"
-          className="rounded-2xl bg-vermelho-claro px-4 py-3 text-sm font-medium text-vermelho-escuro"
+          className="rounded-xl bg-vermelho-claro px-4 py-3 text-sm font-medium text-vermelho-escuro"
         >
           {erro}
         </p>
@@ -137,7 +137,7 @@ export function Aviso({
       {mensagem && (
         <p
           role="status"
-          className="rounded-2xl bg-verde-claro px-4 py-3 text-sm font-medium text-verde"
+          className="rounded-xl bg-verde-claro px-4 py-3 text-sm font-medium text-verde"
         >
           {mensagem}
         </p>
@@ -154,7 +154,7 @@ export function Vazio({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="rounded-[22px] bg-white p-6 text-center shadow-[0_2px_10px_rgba(30,45,70,.07)]">
+    <div className="rounded-[16px] bg-white p-6 text-center shadow-[0_2px_10px_rgba(30,45,70,.07)]">
       <p className="text-base font-semibold text-tinta">{titulo}</p>
       {children && <div className="mt-1 text-sm text-mudo">{children}</div>}
     </div>

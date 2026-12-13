@@ -33,7 +33,7 @@ export default function ReservasPage() {
     <main className="flex flex-1 flex-col px-5 pb-5">
       <Suspense
         fallback={
-          <div className="h-64 animate-pulse rounded-[28px] bg-white/60" />
+          <div className="h-64 animate-pulse rounded-[16px] bg-white/60" />
         }
       >
         <Reservas />

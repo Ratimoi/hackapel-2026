@@ -149,7 +149,7 @@ export function ReceberEntrega() {
           muted
           playsInline
           aria-label="Câmera para ler o QR da reserva"
-          className="aspect-square w-full rounded-[22px] bg-tinta object-cover"
+          className="aspect-square w-full rounded-[16px] bg-tinta object-cover"
         />
       )}
       <button
@@ -184,7 +184,7 @@ export function ReceberEntrega() {
       {pendentes.length > 0 && (
         <div
           role="status"
-          className="rounded-2xl bg-amarelo-claro px-4 py-3 text-sm text-tinta"
+          className="rounded-xl bg-amarelo-claro px-4 py-3 text-sm text-tinta"
         >
           <p className="font-semibold">
             {pendentes.length === 1
@@ -197,7 +197,7 @@ export function ReceberEntrega() {
         </div>
       )}
       {enviadas.length > 0 && (
-        <div role="status" className="rounded-2xl bg-white px-4 py-3 text-sm">
+        <div role="status" className="rounded-xl bg-white px-4 py-3 text-sm">
           <p className="font-semibold text-tinta">
             Enviadas depois que a conexão voltou
           </p>

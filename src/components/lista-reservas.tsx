@@ -89,7 +89,7 @@ export function ListaReservas({ reservas }: { reservas: ReservaTela[] }) {
 
   return (
     <div className="flex flex-1 flex-col gap-4">
-      <section className="vidro flex flex-col gap-3.5 rounded-[28px] p-[22px]">
+      <section className="vidro flex flex-col gap-3.5 rounded-[16px] p-[22px]">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl leading-tight font-bold">Minhas reservas</h1>
           <Segmentado
@@ -120,7 +120,7 @@ export function ListaReservas({ reservas }: { reservas: ReservaTela[] }) {
               <li key={r.id}>
                 <Link
                   href={`/reservas/${r.id}`}
-                  className="flex h-full flex-col gap-2.5 rounded-[22px] bg-white px-4 py-3.5 shadow-[0_2px_10px_rgba(30,45,70,.07)]"
+                  className="flex h-full flex-col gap-2.5 rounded-[16px] bg-white px-4 py-3.5 shadow-[0_2px_10px_rgba(30,45,70,.07)]"
                 >
                   <span className="flex items-start justify-between gap-2">
                     <span className="flex items-center gap-2.5">
@@ -151,7 +151,7 @@ export function ListaReservas({ reservas }: { reservas: ReservaTela[] }) {
       </section>
 
       {aba === "ativas" && (
-        <section className="vidro flex flex-col gap-1.5 rounded-[28px] p-[22px]">
+        <section className="vidro flex flex-col gap-1.5 rounded-[16px] p-[22px]">
           <div className="flex items-baseline justify-between">
             <h2 className="text-[15px] font-bold">Recentes</h2>
             {historico.length > 5 && (

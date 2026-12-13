@@ -65,7 +65,7 @@ export default function ContaPage() {
     <Pagina titulo="Minha conta" largura="max-w-md">
       <Suspense
         fallback={
-          <div className="h-48 animate-pulse rounded-[22px] bg-white" />
+          <div className="h-48 animate-pulse rounded-[16px] bg-white" />
         }
       >
         <Perfil />

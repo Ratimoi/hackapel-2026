@@ -38,7 +38,7 @@ export function FormReservarItem({
       <input type="hidden" name="necessidade" value={necessidade} />
       <input type="hidden" name="quantidade" value={qtd} />
 
-      <div className="flex items-center justify-between rounded-[18px] border-[1.5px] border-black/15 bg-white p-1.5">
+      <div className="flex items-center justify-between rounded-[10px] border-[1.5px] border-black/15 bg-white p-1.5">
         <button
           type="button"
           aria-label="Diminuir quantidade"
@@ -69,7 +69,7 @@ export function FormReservarItem({
         Você pode reservar até <b>{saldo}</b> agora.
       </p>
 
-      <dl className="flex flex-col gap-1.5 rounded-[22px] border border-linha px-3.5 py-3 text-sm">
+      <dl className="flex flex-col gap-1.5 rounded-[16px] border border-linha px-3.5 py-3 text-sm">
         <div className="flex justify-between">
           <dt className="text-mudo">Você leva</dt>
           <dd className="font-bold">{qtd}</dd>

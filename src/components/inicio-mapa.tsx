@@ -229,16 +229,7 @@ export function InicioMapa({
         className="absolute inset-0 z-0"
       />
 
-      {locais.some((l) => l.origem === "simulado") && (
-        <p
-          role="note"
-          className="pointer-events-none absolute inset-x-3 top-[calc(var(--nav-h)+8px)] z-[1000] rounded-[14px] bg-amarelo-claro px-4 py-2 text-center text-[12.5px] font-semibold text-amarelo-escuro shadow-[0_1px_4px_rgba(30,45,70,.14)] md:inset-x-auto md:right-5 md:max-w-[340px]"
-        >
-          Ambiente de demonstração · dados fictícios
-        </p>
-      )}
-
-      <aside className="entrada-suave vidro absolute inset-x-3 bottom-3 z-[1000] flex max-h-[45%] flex-col gap-3.5 overflow-y-auto overscroll-contain rounded-[28px] p-[18px] md:inset-x-auto md:top-[92px] md:bottom-5 md:left-5 md:max-h-none md:w-[340px] md:overflow-hidden">
+      <aside className="entrada-suave vidro absolute inset-x-3 bottom-3 z-[1000] flex max-h-[45%] flex-col gap-3.5 overflow-y-auto overscroll-contain rounded-[16px] p-[18px] md:inset-x-auto md:top-[92px] md:bottom-5 md:left-5 md:max-h-none md:w-[340px] md:overflow-hidden">
         <div>
           <h2 className="text-lg font-bold">Como você quer ajudar?</h2>
           <Link
@@ -253,7 +244,7 @@ export function InicioMapa({
           type="button"
           onClick={() => setAssistenteAberto(true)}
           aria-expanded={assistenteAberto}
-          className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-4 text-[13px] font-semibold text-azul shadow-[0_1px_4px_rgba(30,45,70,.14)]"
+          className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-laranja-claro px-4 text-[13px] font-semibold text-laranja-escuro ring-1 ring-laranja/35 ring-inset hover:bg-laranja-escuro hover:text-white"
         >
           Como posso ajudar?
         </button>
@@ -266,25 +257,37 @@ export function InicioMapa({
           Preciso de ajuda
         </Link>
 
-        <PertoDeMim ativo={porPerto} />
+        <div className="relative shrink-0">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            className="pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-mudo"
+          >
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="m16 16 4.5 4.5" />
+          </svg>
+          <input
+            type="search"
+            value={busca}
+            onChange={(e) => setBusca(e.target.value)}
+            placeholder="Buscar locais, ruas ou itens"
+            aria-label="Buscar locais, ruas ou itens"
+            className="min-h-12 w-full rounded-[10px] border-0 bg-[rgba(120,120,128,.13)] pr-3.5 pl-11 text-sm text-tinta placeholder:text-mudo focus:ring-4 focus:ring-azul/15 focus:outline-none"
+          />
+        </div>
 
-        <input
-          type="search"
-          value={busca}
-          onChange={(e) => setBusca(e.target.value)}
-          placeholder="Buscar locais, ruas ou itens"
-          aria-label="Buscar locais, ruas ou itens"
-          className="min-h-12 rounded-[14px] border-0 bg-[rgba(120,120,128,.13)] px-3.5 text-sm text-tinta placeholder:text-mudo focus:ring-4 focus:ring-azul/15 focus:outline-none"
-        />
-
-        <div className="-m-1.5 flex shrink-0 gap-2 overflow-x-auto p-1.5">
+        <div className="-m-1.5 flex shrink-0 gap-2 overflow-x-auto p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {chips.map((c) => (
             <button
               key={c.id}
               type="button"
               aria-pressed={filtro === c.id}
               onClick={() => setFiltro(c.id)}
-              className={`flex min-h-11 items-center rounded-full px-4 text-[12.5px] whitespace-nowrap shadow-[0_1px_3px_rgba(30,45,70,.08)] ${
+              className={`flex min-h-9 items-center rounded-full px-4 py-1.5 text-[12.5px] whitespace-nowrap shadow-[0_1px_3px_rgba(30,45,70,.08)] ${
                 filtro === c.id
                   ? "bg-tinta font-semibold text-white"
                   : "bg-white/80 font-medium text-texto"
@@ -294,6 +297,8 @@ export function InicioMapa({
             </button>
           ))}
         </div>
+
+        <PertoDeMim ativo={porPerto} />
 
         <div className="flex shrink-0 items-baseline justify-between">
           <h2 className="text-[15px] font-bold">Precisam agora</h2>

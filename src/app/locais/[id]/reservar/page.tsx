@@ -47,7 +47,7 @@ async function Reservar({
 
   if (!n || !n.locais || !ativa || saldo <= 0)
     return (
-      <div className="vidro flex w-full max-w-[560px] flex-col gap-3 rounded-[28px] p-[22px]">
+      <div className="vidro flex w-full max-w-[560px] flex-col gap-3 rounded-[16px] p-[22px]">
         {voltar}
         <h1 className="text-xl font-bold">Este pedido não está disponível</h1>
         <p className="text-sm text-mudo">
@@ -61,7 +61,7 @@ async function Reservar({
     <div className="flex w-full max-w-[960px] flex-col gap-3">
       {voltar}
       <div className="flex flex-col gap-4 md:flex-row">
-        <section className="vidro flex min-w-0 flex-1 flex-col gap-3.5 rounded-[28px] p-[22px]">
+        <section className="vidro flex min-w-0 flex-1 flex-col gap-3.5 rounded-[16px] p-[22px]">
           <div className="flex items-center gap-3">
             <Icone tipo={local.tipo} tamanho="lg" />
             <div className="flex min-w-0 flex-col gap-1.5">
@@ -77,7 +77,7 @@ async function Reservar({
             </div>
           </div>
 
-          <div className="rounded-[22px] bg-white p-3.5 shadow-[0_2px_10px_rgba(30,45,70,.07)]">
+          <div className="rounded-[16px] bg-white p-3.5 shadow-[0_2px_10px_rgba(30,45,70,.07)]">
             <div className="mb-1.5 flex justify-between text-[13px] font-semibold">
               <span>Andamento do pedido</span>
               <span>
@@ -104,14 +104,14 @@ async function Reservar({
             </div>
           </div>
 
-          <p className="rounded-[18px] bg-amarelo-claro px-3.5 py-3 text-[12.5px] leading-snug text-amarelo-escuro">
+          <p className="rounded-[10px] bg-amarelo-claro px-3.5 py-3 text-[12.5px] leading-snug text-amarelo-escuro">
             Este pedido expira em{" "}
             <b>{rotuloExpira(n.validade, agora).replace("Expira em ", "")}</b> (
             {dataCurta(n.validade)}). Entregue dentro desse prazo.
           </p>
         </section>
 
-        <section className="vidro flex flex-col gap-3.5 rounded-[28px] p-[22px] md:w-[430px] md:flex-none">
+        <section className="vidro flex flex-col gap-3.5 rounded-[16px] p-[22px] md:w-[430px] md:flex-none">
           <h2 className="text-lg font-bold">Quanto você vai levar?</h2>
           <FormReservarItem
             necessidade={n.id}
@@ -135,7 +135,7 @@ export default function ReservarPage(
     <main className="flex flex-1 items-start justify-center px-5 pb-5 md:items-center">
       <Suspense
         fallback={
-          <div className="h-96 w-full max-w-[960px] animate-pulse rounded-[28px] bg-white/60" />
+          <div className="h-96 w-full max-w-[960px] animate-pulse rounded-[16px] bg-white/60" />
         }
       >
         <Resolve {...props} />

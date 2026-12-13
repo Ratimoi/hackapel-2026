@@ -72,6 +72,27 @@
   --font-sans: var(--font-dm-sans), system-ui, sans-serif;
 }
 
+@layer base {
+  :where(
+    button,
+    input:not([type="checkbox"], [type="radio"], [type="range"]),
+    select,
+    textarea
+  ) {
+    border-radius: 0.625rem;
+  }
+
+  :where(
+    button,
+    a[role="button"],
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"]
+  ) {
+    border-radius: 0.625rem;
+  }
+}
+
 body {
   background: var(--fundo);
   color: var(--tinta);
@@ -98,6 +119,28 @@ body {
   backdrop-filter: blur(22px) saturate(1.5);
   border: 1px solid rgba(255, 255, 255, 0.85);
   box-shadow: var(--sombra);
+}
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--suave) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--suave);
+  }
 }
 
 /* zoom do Leaflet no estilo dos painéis de vidro */

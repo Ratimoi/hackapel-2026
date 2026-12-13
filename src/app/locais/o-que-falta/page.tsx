@@ -17,7 +17,7 @@ export default function OQueFaltaPage({
   return (
     <Suspense
       fallback={
-        <div className="mx-5 h-96 animate-pulse rounded-[28px] bg-white/60" />
+        <div className="mx-5 h-96 animate-pulse rounded-[16px] bg-white/60" />
       }
     >
       <Conteudo searchParams={searchParams} />

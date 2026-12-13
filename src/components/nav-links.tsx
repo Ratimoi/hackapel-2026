@@ -28,7 +28,7 @@ function em(atual: string, rota: string) {
 }
 
 const base =
-  "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[13.5px] font-medium text-mudo";
+  "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[13.5px]";
 
 export function NavLinks({ itens }: { itens: ItemNav[] }) {
   const atual = usePathname();
@@ -62,7 +62,7 @@ export function NavLinks({ itens }: { itens: ItemNav[] }) {
               key={rotulo}
               aria-disabled="true"
               title="Em breve"
-              className={`${base} cursor-default opacity-60`}
+              className={`${base} cursor-default font-medium text-mudo opacity-60`}
             >
               {conteudo}
             </span>
@@ -75,8 +75,8 @@ export function NavLinks({ itens }: { itens: ItemNav[] }) {
             aria-current={ativo ? "page" : undefined}
             className={
               ativo
-                ? `acao-elevada ${base} bg-white font-semibold text-tinta shadow-[0_2px_8px_rgba(30,45,70,.12)]`
-                : `acao-elevada ${base} hover:bg-white/60`
+                ? `acao-elevada ${base} bg-laranja-claro font-semibold text-laranja-escuro shadow-[0_2px_8px_rgba(30,45,70,.12)]`
+                : `acao-elevada ${base} font-medium text-mudo hover:bg-white/60`
             }
           >
             {conteudo}

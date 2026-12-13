@@ -73,7 +73,7 @@ export function AssistenteChat({ onFechar }: { onFechar: () => void }) {
   return (
     <section
       aria-label="Assistente de ajuda"
-      className="entrada-suave vidro absolute inset-x-3 top-[92px] bottom-3 z-[1100] flex flex-col gap-3 rounded-[28px] p-4 md:inset-x-auto md:top-auto md:right-20 md:bottom-5 md:h-[520px] md:w-[380px]"
+      className="entrada-suave vidro absolute inset-x-3 top-[92px] bottom-3 z-[1100] flex flex-col gap-3 rounded-[16px] p-4 md:inset-x-auto md:top-auto md:right-20 md:bottom-5 md:h-[520px] md:w-[380px]"
     >
       <header className="flex items-center justify-between gap-2">
         <h2 className="text-[17px] font-bold">Como posso ajudar?</h2>
@@ -110,7 +110,7 @@ export function AssistenteChat({ onFechar }: { onFechar: () => void }) {
             )}
             <div className="flex min-w-0 flex-col gap-1 break-words">
               <p
-                className={`rounded-[18px] px-3.5 py-2.5 text-sm leading-snug whitespace-pre-line ${
+                className={`rounded-[10px] px-3.5 py-2.5 text-sm leading-snug whitespace-pre-line ${
                   l.papel === "usuario"
                     ? "bg-azul text-white"
                     : "bg-white text-tinta shadow-[0_2px_10px_rgba(30,45,70,.07)]"
@@ -127,7 +127,7 @@ export function AssistenteChat({ onFechar }: { onFechar: () => void }) {
           </div>
         ))}
         {enviando && (
-          <p className="self-start rounded-[18px] bg-white px-3.5 py-2.5 text-sm text-mudo shadow-[0_2px_10px_rgba(30,45,70,.07)]">
+          <p className="self-start rounded-[10px] bg-white px-3.5 py-2.5 text-sm text-mudo shadow-[0_2px_10px_rgba(30,45,70,.07)]">
             Pensando…
           </p>
         )}
@@ -167,7 +167,7 @@ export function AssistenteChat({ onFechar }: { onFechar: () => void }) {
           maxLength={500}
           placeholder="Escreva sua pergunta"
           aria-label="Sua pergunta"
-          className="min-h-12 min-w-0 flex-1 rounded-[14px] border-0 bg-[rgba(120,120,128,.13)] px-3.5 text-sm text-tinta placeholder:text-mudo focus:ring-4 focus:ring-azul/15 focus:outline-none"
+          className="min-h-12 min-w-0 flex-1 rounded-[10px] border-0 bg-[rgba(120,120,128,.13)] px-3.5 text-sm text-tinta placeholder:text-mudo focus:ring-4 focus:ring-azul/15 focus:outline-none"
         />
         <button
           disabled={enviando || texto.trim() === ""}

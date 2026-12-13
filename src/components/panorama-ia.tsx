@@ -5,7 +5,7 @@ import {
   resumoCurto,
   textoPorRegras,
 } from "@/lib/ia";
-import { Pilula, cartaoCls } from "@/components/ui";
+import { cartaoCls } from "@/components/ui";
 
 /** "Região de Escola X (simulado)" → "Escola X": a pílula já diz que é simulado. */
 function nomeZona(nome: string) {
@@ -78,9 +78,6 @@ export async function PanoramaIA() {
                       <details>
                         <summary className="flex min-h-11 cursor-pointer flex-wrap items-center gap-1.5 font-medium">
                           {inicialMaiuscula(nomeZona(z.nome))}
-                          {z.simulado && (
-                            <Pilula tom="laranja">Simulado</Pilula>
-                          )}
                         </summary>
                         <p className="mt-1 text-xs text-mudo">Mais urgente:</p>
                         <ul className="mb-1 list-disc pl-4 text-xs text-texto">
@@ -95,7 +92,6 @@ export async function PanoramaIA() {
                     ) : (
                       <span className="flex min-h-11 flex-wrap items-center gap-1.5">
                         {inicialMaiuscula(nomeZona(z.nome))}
-                        {z.simulado && <Pilula tom="laranja">Simulado</Pilula>}
                       </span>
                     )}
                   </td>
