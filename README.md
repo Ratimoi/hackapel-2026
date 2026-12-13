@@ -1,6 +1,6 @@
 # hackapel-2026
 
-Hub de ajuda "Pelotas Resiliente": mostra a quem quer ajudar para onde ir e o que levar. Next.js, TypeScript, Tailwind e Supabase, com deploy na Vercel.
+Hub de ajuda "Pelotas Resiliente": mostra a quem quer ajudar para onde ir e o que levar. Next.js, TypeScript, Tailwind e Supabase, com deploy no Render (https://hackapel-2026.onrender.com).
 
 ## Rodando
 
