@@ -1,6 +1,7 @@
 import { responderFaq } from "./faq";
 import { montarInstrucao } from "./regras";
 import type {
+  TarefaResumo,
   Mensagem,
   NecessidadeResumo,
   PedidoAssistente,
@@ -76,6 +77,8 @@ export function ocultarDadosPessoais(texto: string): string {
 type Dependencias = {
   gerar: (instrucao: string, mensagens: Mensagem[]) => Promise<string>;
   necessidades: () => Promise<NecessidadeResumo[]>;
+  /** Tarefas com vaga; opcional para os testes antigos. */
+  tarefas?: () => Promise<TarefaResumo[]>;
   /** Quem pergunta é da Defesa Civil (conferido no servidor pela sessão). */
   defesa?: boolean;
 };
@@ -86,15 +89,22 @@ export async function responder(
   deps: Dependencias,
 ): Promise<RespostaAssistente> {
   // Sem a lista do banco a IA ainda responde: a instrução manda não inventar itens.
-  let necessidades: NecessidadeResumo[] | null = null;
-  try {
-    necessidades = await deps.necessidades();
-  } catch {
+  // As duas consultas correm juntas; cada uma pode falhar sem derrubar a outra.
+  const [rNec, rTar] = await Promise.allSettled([
+    deps.necessidades(),
+    deps.tarefas ? deps.tarefas() : Promise.resolve(undefined),
+  ]);
+  const necessidades: NecessidadeResumo[] | null =
+    rNec.status === "fulfilled" ? rNec.value : null;
+  if (rNec.status === "rejected")
     console.warn("[assistente] consulta de necessidades indisponível");
-  }
+  const tarefas: TarefaResumo[] | null | undefined =
+    rTar.status === "fulfilled" ? rTar.value : null;
+  if (rTar.status === "rejected")
+    console.warn("[assistente] consulta de tarefas indisponível");
 
   try {
-    const instrucao = montarInstrucao(necessidades, deps.defesa);
+    const instrucao = montarInstrucao(necessidades, deps.defesa, tarefas);
     const conversa: Mensagem[] = [
       ...(pedido.historico ?? []),
       { papel: "usuario", texto: pedido.pergunta },

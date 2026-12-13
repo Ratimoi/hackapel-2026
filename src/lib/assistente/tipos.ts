@@ -25,6 +25,8 @@ export type NecessidadeResumo = {
   tipo?: string;
   /** Só de ponto de coleta (DEC-14). */
   endereco?: string;
+  /** Bairro do local (público para todos os tipos). */
+  bairro?: string;
   simulado: boolean;
   /** Marcado como urgente por quem coordena o local. */
   urgente?: boolean;
@@ -33,4 +35,15 @@ export type NecessidadeResumo = {
   /** Quanto já foi entregue (só no modo Defesa Civil). */
   entregue?: number;
   meta?: number;
+};
+
+/** Tarefa de voluntariado aberta, para a IA citar vagas e horários. */
+export type TarefaResumo = {
+  titulo: string;
+  vagasLivres: number;
+  local: string;
+  bairro?: string;
+  /** Início e fim já formatados no horário de Brasília. */
+  quando: string;
+  simulado: boolean;
 };

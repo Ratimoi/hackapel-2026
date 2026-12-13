@@ -1,6 +1,9 @@
 import { gerarComGemini } from "@/lib/assistente/gemini";
 import { criarLimitador } from "@/lib/assistente/limite";
-import { buscarNecessidadesAtivas } from "@/lib/assistente/necessidades";
+import {
+  buscarNecessidadesAtivas,
+  buscarTarefasAbertas,
+} from "@/lib/assistente/necessidades";
 import { getPerfil } from "@/lib/perfil";
 import {
   PedidoInvalido,
@@ -47,7 +50,9 @@ export async function POST(request: Request) {
 
   const resultado = await responder(pedido, {
     gerar: gerarComGemini,
-    necessidades: () => buscarNecessidadesAtivas(defesa ? 60 : 20),
+    // Os pedidos são públicos; com a lista inteira a IA responde por bairro.
+    necessidades: () => buscarNecessidadesAtivas(60),
+    tarefas: buscarTarefasAbertas,
     defesa,
   });
   return Response.json(resultado);

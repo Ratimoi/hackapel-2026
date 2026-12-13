@@ -1,5 +1,5 @@
 import { CONTEXTO } from "./contexto";
-import type { NecessidadeResumo } from "./tipos";
+import type { NecessidadeResumo, TarefaResumo } from "./tipos";
 
 /** Regras de doação e voluntariado. Fonte: docs/PROJETO.md (Regras por categoria). */
 const REGRAS = `
@@ -174,10 +174,50 @@ function formatarPontos(necessidades: NecessidadeResumo[] | null): string {
     : "Nenhum ponto de coleta ativo na lista agora.";
 }
 
+/** O que falta, agrupado por bairro e local: para "o Laranjal precisa de algo?". */
+function formatarPorBairro(necessidades: NecessidadeResumo[] | null): string {
+  if (!necessidades?.length) return "Sem pedidos abertos para agrupar.";
+  const bairros = new Map<string, Map<string, string[]>>();
+  for (const n of necessidades) {
+    const b = n.bairro ?? "Bairro não informado";
+    const locais = bairros.get(b) ?? new Map<string, string[]>();
+    const chave = `${n.local} (${TIPOS[n.tipo ?? ""] ?? "local"})`;
+    locais.set(chave, [
+      ...(locais.get(chave) ?? []),
+      `${n.item}: faltam ${n.falta}${prazo(n)}`,
+    ]);
+    bairros.set(b, locais);
+  }
+  return [...bairros.entries()]
+    .sort(([a], [b]) => a.localeCompare(b, "pt-BR"))
+    .map(
+      ([bairro, locais]) =>
+        `${bairro}:\n${[...locais.entries()].map(([l, itens]) => `  - ${l}: ${itens.join("; ")}`).join("\n")}`,
+    )
+    .join("\n");
+}
+
+function formatarTarefas(tarefas: TarefaResumo[] | null | undefined): string {
+  if (tarefas === undefined) return "";
+  const corpo =
+    tarefas === null
+      ? 'Lista de tarefas indisponível agora: não invente tarefas; mande ver "Doar tempo".'
+      : tarefas.length === 0
+        ? "Nenhuma tarefa com vaga agora."
+        : tarefas
+            .map(
+              (t) =>
+                `- ${t.titulo} em ${t.local}${t.bairro ? ` (${t.bairro})` : ""}: ${t.vagasLivres} vaga(s), ${t.quando}${t.simulado ? " [dado simulado]" : ""}`,
+            )
+            .join("\n");
+  return `\n\nTarefas de voluntariado com vagas (aba "Doar tempo"):\n${corpo}`;
+}
+
 /** Instrução de sistema enviada ao modelo. */
 export function montarInstrucao(
   necessidades: NecessidadeResumo[] | null,
   defesa = false,
+  tarefas?: TarefaResumo[] | null,
 ): string {
   return `Você é o assistente do hub de ajuda da Defesa Civil de Pelotas (RS) para eventos climáticos.
 Sua função é explicar a quem quer ajudar COMO doar itens ou ser voluntário e orientar quem foi atingido a retirar ajuda no ponto de coleta mais próximo, usando só as regras e os dados abaixo.
@@ -194,6 +234,9 @@ ${formatarNecessidades(necessidades)}
 Pontos de coleta ativos (onde quem foi atingido pode retirar ajuda):
 ${formatarPontos(necessidades)}
 
+O que falta por bairro (o mesmo que aparece no mapa):
+${formatarPorBairro(necessidades)}${formatarTarefas(tarefas)}
+
 Formato da resposta (texto simples, a tela não entende Markdown):
 - Primeira linha: uma frase curta e acolhedora que responde a pergunta (ex.: "Seu barco pode ajudar muito!").
 - Depois, uma linha em branco e os passos do que a pessoa deve fazer, numerados "1.", "2.", "3.", um por linha, no máximo 4 passos.
@@ -204,6 +247,14 @@ Formato da resposta (texto simples, a tela não entende Markdown):
 - Se a pessoa estiver em risco (ilhada, ferida, em perigo), a primeira linha manda ligar agora para os Bombeiros (193) ou a Defesa Civil (199), sem passos de doação.
 - Só cite os telefones de emergência se a pergunta falar de risco, resgate ou emergência; nesse caso, ponha numa última linha: "Emergência: Defesa Civil 199 · Bombeiros 193 · SAMU 192".
 - Nunca escreva mais de 7 linhas no total.
+
+Perguntas sobre um bairro, rua, local ou item (ex.: "o Laranjal precisa de ajuda?", "onde falta água?"):
+- Responda com os dados de "O que falta por bairro" e das tarefas, não com instruções genéricas.
+- Primeira linha: a resposta direta (ex.: "Sim, o Laranjal tem 2 pedidos abertos.").
+- Depois, um item por linha: o local, o que falta, quanto e o prazo se houver; inclua tarefas com vagas no bairro. Depois disso, no máximo 1 passo de como ajudar (ex.: "Toque no local no mapa e em Reservar.").
+- Para alojamento, lembre que a doação vai a um ponto de coleta. Prefira um ponto de coleta do mesmo bairro; se não houver, cite um da lista sem dizer que é perto (você não sabe distâncias).
+- Se o bairro não tiver pedido nem tarefa, diga isso claramente e cite os 2 pedidos mais urgentes de outros bairros.
+- Aceite variações do nome do bairro (com ou sem acento, "no Laranjal", "Laranjal") e só conclua que não há pedidos se o bairro não aparecer nos dados.
 
 Como responder:
 - Português do Brasil, tom acolhedor e direto.
