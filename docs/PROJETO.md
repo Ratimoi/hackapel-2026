@@ -171,16 +171,18 @@ Os passos 5 a 7 entram se o P1 estiver estável.
   - **Fora do escopo do protótipo:** denúncia de foto pelo público e desfoque automático de rostos.
   - Q4 continua aberta para a Defesa Civil confirmar.
 
+- **DEC-13 ONGs e paróquias** (2026-12-12, responde Q2): podem ser **pontos de coleta**, com um responsável cadastrado como informante (nome, CPF e foto), seguindo as mesmas regras e selos de qualquer local.
+
 ### Perguntas em aberto
 
-| #   | Pergunta                                                                                                                                 | Bloqueia                    |
-| --- | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| Q1  | Formato dos dados repassados pela COINPEL (API, planilha, webhook, campos).                                                              | Integração (P2)             |
-| Q2  | ONGs e paróquias podem ser pontos de coleta?                                                                                             | Tipos de local              |
-| Q3  | API de IA externa conta como software livre? **Respondida para o protótipo:** a organização liberou a API do Gemini no chatbot (DEC-10). | Provedor de IA (RF-15/17)   |
-| Q4  | Defesa Civil aceita publicação sem aprovação prévia, com selo "informado"?                                                               | RF-01/RF-11                 |
-| Q5  | A Defesa Civil terá rádios LoRa? Quem os usaria?                                                                                         | Escopo real do LoRa (RF-14) |
-| Q6  | Prazo padrão de validade de uma necessidade (hipótese: 24 h).                                                                            | RF-02, RF-06                |
+| #   | Pergunta                                                                                                                                                                 | Bloqueia                    |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------- |
+| Q1  | Formato dos dados repassados pela COINPEL. **Parcial:** é uma API; faltam campos, autenticação e acesso.                                                                 | Integração (P2)             |
+| Q2  | ONGs e paróquias podem ser pontos de coleta? **Respondida:** sim (DEC-13).                                                                                               | Tipos de local              |
+| Q3  | API de IA externa conta como software livre? **Respondida para o protótipo:** a organização liberou a API do Gemini no chatbot (DEC-10).                                 | Provedor de IA (RF-15/17)   |
+| Q4  | Defesa Civil aceita publicação sem aprovação prévia, com selo "informado"? **Mensagem pronta para a Defesa Civil (2026-12-12)**, junto com a política de fotos (DEC-12). | RF-01/RF-11                 |
+| Q5  | A Defesa Civil terá rádios LoRa? Quem os usaria? **Mensagem pronta para a Defesa Civil (2026-12-12).**                                                                   | Escopo real do LoRa (RF-14) |
+| Q6  | Prazo padrão de validade de uma necessidade (hipótese: 24 h, já usada no banco e no LoRa). **Mensagem pronta para a Defesa Civil (2026-12-12).**                         | RF-02, RF-06                |
 
 ### Pendências conhecidas (núcleo P0)
 
