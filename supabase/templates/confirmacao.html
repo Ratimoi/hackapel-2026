@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Confirme seu e-mail</title>
+  </head>
+  <body style="margin:0;padding:0;background-color:#efebe3;">
+    <div style="display:none;max-height:0;overflow:hidden;opacity:0;">
+      Falta só um passo: toque no botão para ativar sua conta no AjudaAI.
+    </div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#efebe3;padding:24px 12px;">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background-color:#ffffff;border-radius:20px;overflow:hidden;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#15171a;">
+            <tr>
+              <td style="background-color:#0b3f85;padding:22px 28px;">
+                <span style="font-size:22px;font-weight:700;color:#ffffff;letter-spacing:0.2px;">AjudaAI</span>
+                <span style="display:block;font-size:13px;color:#dcebff;margin-top:2px;">Pelotas Resiliente</span>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:32px 28px 8px 28px;">
+                <h1 style="margin:0 0 12px 0;font-size:24px;line-height:1.25;color:#0b3f85;">Confirme seu e-mail</h1>
+                <p style="margin:0 0 8px 0;font-size:16px;line-height:1.55;">
+                  Olá! Recebemos um pedido para criar uma conta com o endereço
+                  <strong>{{ .Email }}</strong>.
+                </p>
+                <p style="margin:0 0 24px 0;font-size:16px;line-height:1.55;">
+                  Falta só um passo: toque no botão abaixo para ativar sua conta e começar a ajudar.
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <td align="center" style="padding:0 28px 8px 28px;">
+                <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email"
+                   style="display:block;background-color:#0f6fdb;color:#ffffff;text-decoration:none;font-size:18px;font-weight:700;padding:16px 24px;border-radius:14px;text-align:center;">
+                  Confirmar meu e-mail
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:20px 28px 8px 28px;">
+                <p style="margin:0 0 6px 0;font-size:14px;line-height:1.5;color:#5a6068;">
+                  O botão não funcionou? Copie e cole este endereço no navegador:
+                </p>
+                <p style="margin:0;font-size:13px;line-height:1.5;word-break:break-all;">
+                  <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email" style="color:#0f6fdb;">{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email</a>
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:20px 28px 28px 28px;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#fff3c7;border-radius:12px;">
+                  <tr>
+                    <td style="padding:12px 14px;font-size:14px;line-height:1.5;color:#5c4400;">
+                      <strong>O link vale por 1 hora.</strong> Se ele expirar, volte ao app, entre com seu e-mail e peça um novo.
+                      Não foi você? É só ignorar esta mensagem: nada será criado.
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+          <p style="max-width:520px;margin:16px 0 0 0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;line-height:1.5;color:#5a6068;text-align:center;">
+            Você recebeu este e-mail porque alguém usou este endereço para criar uma conta no AjudaAI.
+          </p>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
