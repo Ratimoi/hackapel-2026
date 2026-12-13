@@ -26,4 +26,11 @@ export type NecessidadeResumo = {
   /** Só de ponto de coleta (DEC-14). */
   endereco?: string;
   simulado: boolean;
+  /** Marcado como urgente por quem coordena o local. */
+  urgente?: boolean;
+  /** Horas até o pedido vencer (arredondado para baixo). */
+  venceEmHoras?: number;
+  /** Quanto já foi entregue (só no modo Defesa Civil). */
+  entregue?: number;
+  meta?: number;
 };

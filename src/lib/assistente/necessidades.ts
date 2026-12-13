@@ -8,11 +8,16 @@ type Linha = {
   meta: number;
   entregue: number;
   origem: string;
+  urgente?: boolean | null;
+  validade?: string | null;
   local: { nome: string; tipo?: string | null; endereco: string | null } | null;
 };
 
 /** Converte linhas do banco no resumo enviado à IA; ignora o que já foi atendido. */
-export function resumir(linhas: Linha[]): NecessidadeResumo[] {
+export function resumir(
+  linhas: Linha[],
+  agora: number = Date.now(),
+): NecessidadeResumo[] {
   return (
     linhas
       .filter((l) => l.local && l.meta - l.entregue > 0)
@@ -31,6 +36,15 @@ export function resumir(linhas: Linha[]): NecessidadeResumo[] {
             ? (l.local!.endereco ?? undefined)
             : undefined,
         simulado: l.origem === "simulado",
+        urgente: l.urgente ?? false,
+        venceEmHoras: l.validade
+          ? Math.max(
+              0,
+              Math.floor((Date.parse(l.validade) - agora) / 3_600_000),
+            )
+          : undefined,
+        entregue: l.entregue,
+        meta: l.meta,
       }))
   );
 }
@@ -49,19 +63,22 @@ const TEMPO_MAXIMO_MS = 3_000;
  * se quem pergunta for da Defesa Civil, a RLS devolveria medicamentos, e eles
  * jamais podem ir para um serviço externo de IA (RF-08).
  */
-export async function buscarNecessidadesAtivas(): Promise<NecessidadeResumo[]> {
+export async function buscarNecessidadesAtivas(
+  limite = 20,
+): Promise<NecessidadeResumo[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("necessidades")
     .select(
-      "item, categoria, meta, entregue, origem, local:locais!inner(nome, tipo, endereco)",
+      "item, categoria, meta, entregue, origem, urgente, validade, local:locais!inner(nome, tipo, endereco)",
     )
     .neq("categoria", "medicamento")
     .eq("status", "ativa")
     .gt("validade", new Date().toISOString())
     .eq("locais.status", "ativo")
+    .order("urgente", { ascending: false })
     .order("validade", { ascending: true })
-    .limit(20)
+    .limit(limite)
     .abortSignal(AbortSignal.timeout(TEMPO_MAXIMO_MS));
   if (error) throw new Error(`Falha ao ler necessidades: ${error.message}`);
   return resumir(data ?? []);

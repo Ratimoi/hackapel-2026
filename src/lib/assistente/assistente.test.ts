@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { CONTEXTO } from "./contexto";
 import { responderFaq } from "./faq";
-import { montarInstrucao } from "./regras";
+import { montarInstrucao, prioridades } from "./regras";
 import { criarLimitador } from "./limite";
 import { resumir } from "./necessidades";
 import {
@@ -242,8 +242,94 @@ describe("resumir", () => {
         tipo: "ponto_coleta",
         endereco: "Rua A, 10",
         simulado: true,
+        urgente: false,
+        venceEmHoras: undefined,
+        entregue: 4,
+        meta: 10,
       },
     ]);
+  });
+
+  it("calcula as horas até vencer e a urgência marcada", () => {
+    const agora = Date.parse("2026-12-13T10:00:00Z");
+    const [n] = resumir(
+      [
+        {
+          item: "Água",
+          meta: 10,
+          entregue: 0,
+          origem: "real",
+          urgente: true,
+          validade: "2026-12-13T15:30:00Z",
+          local: { nome: "Ginásio", tipo: "ponto_coleta", endereco: null },
+        },
+      ],
+      agora,
+    );
+    expect(n.urgente).toBe(true);
+    expect(n.venceEmHoras).toBe(5);
+  });
+});
+
+describe("modo Defesa Civil", () => {
+  const base = {
+    unidade: "unidades",
+    tipo: "ponto_coleta",
+    simulado: false,
+  } as const;
+  const lista = [
+    {
+      ...base,
+      item: "Lona",
+      falta: 5,
+      meta: 10,
+      local: "Escola B",
+      venceEmHoras: 60,
+    },
+    {
+      ...base,
+      item: "Água",
+      falta: 100,
+      meta: 120,
+      local: "Ginásio",
+      urgente: true,
+      venceEmHoras: 50,
+    },
+    {
+      ...base,
+      item: "Fraldas",
+      falta: 20,
+      meta: 40,
+      local: "Escola B",
+      venceEmHoras: 3,
+    },
+  ];
+
+  it("ordena: urgentes primeiro, do que vence antes para o que vence depois", () => {
+    expect(prioridades(lista).map((n) => n.item)).toEqual([
+      "Fraldas",
+      "Água",
+      "Lona",
+    ]);
+  });
+
+  it("só entra na instrução quando quem pergunta é da Defesa Civil", () => {
+    expect(montarInstrucao(lista)).not.toMatch(/equipe da Defesa Civil/);
+    const defesa = montarInstrucao(lista, true);
+    expect(defesa).toMatch(/equipe da Defesa Civil/);
+    expect(defesa).toMatch(
+      /2\. Água em Ginásio: faltam 100 de 120 \(URGENTE, vence em 50 h\)/,
+    );
+    expect(defesa).toMatch(/2 urgentes/);
+    expect(defesa).toMatch(
+      /Escola B \(ponto de coleta\): 2 pedido\(s\), 1 urgente\(s\)/,
+    );
+  });
+
+  it("marca urgência e prazo também para o público", () => {
+    expect(montarInstrucao(lista)).toMatch(
+      /Fraldas: faltam 20 unidades .*\(vence em 3 h\)/,
+    );
   });
 });
 

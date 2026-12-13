@@ -1,6 +1,7 @@
 import { gerarComGemini } from "@/lib/assistente/gemini";
 import { criarLimitador } from "@/lib/assistente/limite";
 import { buscarNecessidadesAtivas } from "@/lib/assistente/necessidades";
+import { getPerfil } from "@/lib/perfil";
 import {
   PedidoInvalido,
   responder,
@@ -36,9 +37,18 @@ export async function POST(request: Request) {
     return Response.json({ erro: mensagem }, { status: 400 });
   }
 
+  // O modo Defesa Civil vem do papel na sessão, nunca do corpo da requisição.
+  let defesa = false;
+  try {
+    defesa = (await getPerfil()).papel === "defesa_civil";
+  } catch {
+    // Sem sessão legível, segue como visitante.
+  }
+
   const resultado = await responder(pedido, {
     gerar: gerarComGemini,
-    necessidades: buscarNecessidadesAtivas,
+    necessidades: () => buscarNecessidadesAtivas(defesa ? 60 : 20),
+    defesa,
   });
   return Response.json(resultado);
 }
