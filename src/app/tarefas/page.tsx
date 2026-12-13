@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { cancelarInscricao, inscrever } from "./actions";
+import { connection } from "next/server";
+import { BotaoCancelarInscricao, BotaoInscrever } from "./botoes";
 import { NovaTarefa } from "./nova-tarefa";
-import { Pagina, Pilula, Vazio, botaoCls, botaoSecCls } from "@/components/ui";
+import { Pagina, Pilula, Vazio, botaoCls } from "@/components/ui";
 import { inicialMaiuscula, dataHora } from "@/lib/formato";
 import { rotuloOrigem } from "@/lib/rotulos";
 import { getPerfil } from "@/lib/perfil";
@@ -11,12 +12,19 @@ import { createClient } from "@/lib/supabase/server";
 async function Conteudo() {
   const { user, papel } = await getPerfil();
   const supabase = await createClient();
+  await connection();
 
+  // A RLS deixa a Defesa Civil e quem coordena verem também tarefas encerradas,
+  // canceladas ou de local pausado; nelas a inscrição é recusada. Aqui só entram
+  // as que ainda aceitam inscrição, as mesmas que o público vê.
   const { data: tarefas } = await supabase
     .from("tarefas")
     .select(
-      "id, titulo, vagas, inscritas, inicio, fim, origem, local:locais(nome)",
+      "id, titulo, vagas, inscritas, inicio, fim, origem, local:locais!inner(nome)",
     )
+    .eq("status", "ativa")
+    .gt("fim", new Date().toISOString())
+    .eq("locais.status", "ativo")
     .order("inicio", { ascending: true });
 
   const minhas = new Map<string, { id: string; codigo: string }>();
@@ -111,20 +119,12 @@ async function Conteudo() {
                         {minha.codigo}
                       </p>
                     </div>
-                    <form action={cancelarInscricao}>
-                      <input type="hidden" name="inscricao" value={minha.id} />
-                      <button className={botaoSecCls}>
-                        Cancelar inscrição
-                      </button>
-                    </form>
+                    <BotaoCancelarInscricao inscricao={minha.id} />
                   </div>
                 ) : (
                   livres > 0 &&
                   (user ? (
-                    <form action={inscrever}>
-                      <input type="hidden" name="tarefa" value={t.id} />
-                      <button className={botaoCls}>Quero ajudar</button>
-                    </form>
+                    <BotaoInscrever tarefa={t.id} />
                   ) : (
                     <Link href="/login" className={botaoCls}>
                       Entre para se inscrever

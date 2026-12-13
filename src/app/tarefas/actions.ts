@@ -5,20 +5,32 @@ import { mensagemErro } from "@/lib/rotulos";
 import type { FormState } from "@/lib/form";
 import { usuarioOuLogin } from "@/lib/supabase/sessao";
 
-export async function inscrever(formData: FormData) {
+// Devolvem o erro do banco ("Não há mais vagas"...) para a tela mostrar,
+// em vez de o botão parecer não fazer nada.
+export async function inscrever(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   const supabase = await usuarioOuLogin();
-  await supabase.rpc("inscrever_tarefa", {
+  const { error } = await supabase.rpc("inscrever_tarefa", {
     p_tarefa: String(formData.get("tarefa")),
   });
+  if (error) return { error: mensagemErro(error) };
   revalidatePath("/tarefas");
+  return {};
 }
 
-export async function cancelarInscricao(formData: FormData) {
+export async function cancelarInscricao(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
   const supabase = await usuarioOuLogin();
-  await supabase.rpc("cancelar_inscricao", {
+  const { error } = await supabase.rpc("cancelar_inscricao", {
     p_inscricao: String(formData.get("inscricao")),
   });
+  if (error) return { error: mensagemErro(error) };
   revalidatePath("/tarefas");
+  return {};
 }
 
 export async function criarTarefa(
