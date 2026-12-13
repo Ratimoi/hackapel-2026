@@ -52,10 +52,9 @@ export async function buscarFotoProxima(
     if (!info?.thumburl || info.mime !== "image/jpeg" || !artista || !licenca)
       continue;
     // O Commons fornece o crédito em HTML. Exibimos apenas o texto.
-    const autor = new DOMParser().parseFromString(
-      artista.replace(/<[^>]*>/g, ""),
-      "text/html",
-    ).body.textContent;
+    const autor =
+      new DOMParser().parseFromString(artista, "text/html").body.textContent ??
+      "";
     return { url: info.thumburl, pagina: info.descriptionurl, autor, licenca };
   }
   return null;
