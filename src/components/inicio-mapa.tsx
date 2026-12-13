@@ -219,7 +219,7 @@ export function InicioMapa({
   ];
 
   return (
-    <div className="relative -mt-[var(--nav-h)] h-dvh overflow-hidden bg-[#efebe3]">
+    <div className="relative -mt-[var(--nav-h)] h-dvh overflow-hidden bg-areia">
       <MapaLocais
         pontos={pontos}
         fotosProximas={fotosProximas}
@@ -231,7 +231,7 @@ export function InicioMapa({
       {locais.some((l) => l.origem === "simulado") && (
         <p
           role="note"
-          className="pointer-events-none absolute inset-x-3 top-[calc(var(--nav-h)+8px)] z-[1000] rounded-[14px] bg-[#fff4d6] px-4 py-2 text-center text-[12.5px] font-semibold text-[#6b4e00] shadow-[0_1px_4px_rgba(30,45,70,.14)] md:inset-x-auto md:right-5 md:max-w-[340px]"
+          className="pointer-events-none absolute inset-x-3 top-[calc(var(--nav-h)+8px)] z-[1000] rounded-[14px] bg-amarelo-claro px-4 py-2 text-center text-[12.5px] font-semibold text-amarelo-escuro shadow-[0_1px_4px_rgba(30,45,70,.14)] md:inset-x-auto md:right-5 md:max-w-[340px]"
         >
           Ambiente de demonstração · dados fictícios
         </p>
@@ -273,7 +273,7 @@ export function InicioMapa({
           onChange={(e) => setBusca(e.target.value)}
           placeholder="Buscar locais, ruas ou itens"
           aria-label="Buscar locais, ruas ou itens"
-          className="min-h-12 rounded-[14px] border-0 bg-[rgba(120,120,128,.13)] px-3.5 text-sm text-tinta placeholder:text-[#6b7178] focus:ring-4 focus:ring-azul/15 focus:outline-none"
+          className="min-h-12 rounded-[14px] border-0 bg-[rgba(120,120,128,.13)] px-3.5 text-sm text-tinta placeholder:text-mudo focus:ring-4 focus:ring-azul/15 focus:outline-none"
         />
 
         <div className="-m-1.5 flex shrink-0 gap-2 overflow-x-auto p-1.5">

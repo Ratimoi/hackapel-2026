@@ -28,7 +28,7 @@ function em(atual: string, rota: string) {
 }
 
 const base =
-  "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[13.5px] font-medium text-[#555b62]";
+  "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[13.5px] font-medium text-mudo";
 
 export function NavLinks({ itens }: { itens: ItemNav[] }) {
   const atual = usePathname();

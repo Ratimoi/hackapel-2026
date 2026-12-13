@@ -15,7 +15,7 @@ export default function LocaisPage({ searchParams }: PageProps<"/locais">) {
   return (
     <Suspense
       fallback={
-        <div className="-mt-[var(--nav-h)] h-dvh animate-pulse bg-[#efebe3]" />
+        <div className="-mt-[var(--nav-h)] h-dvh animate-pulse bg-areia" />
       }
     >
       <Conteudo searchParams={searchParams} />

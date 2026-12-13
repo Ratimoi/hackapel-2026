@@ -67,7 +67,7 @@ export async function TelaFalta({
       {temSimulado && (
         <p
           role="note"
-          className="mx-5 mb-3 rounded-[14px] bg-[#fff4d6] px-4 py-2.5 text-[13px] font-semibold text-[#6b4e00]"
+          className="mx-5 mb-3 rounded-[14px] bg-amarelo-claro px-4 py-2.5 text-[13px] font-semibold text-amarelo-escuro"
         >
           Ambiente de demonstração · dados fictícios. Nada aqui é uma
           necessidade real.

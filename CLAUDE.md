@@ -30,6 +30,10 @@ Next.js (App Router, `src/app`) + TypeScript + Tailwind v4 + Vitest + Prettier. 
 - Uma sessão por pasta: para trabalhar em paralelo use `git worktree add ../hackapel-<tema> -b <branch> origin/main` (e `npm ci` lá). Antes de `git reset`/`checkout`/`commit`, confira `git branch --show-current`; outra sessão pode ter trocado a branch.
 - Regras detalhadas: `README.md` (seção Fluxo).
 
+## Cores
+
+Paleta principal em `docs/PALETA.md` (tokens em `src/app/globals.css`). Use as classes do Tailwind (`bg-azul`, `text-verde-escuro`, `bg-areia`...) e não escreva hex solto nos componentes.
+
 ## Autenticação (Supabase)
 
 - Login/cadastro por e-mail e senha: `src/app/login` (server actions em `actions.ts`), `/conta` é a área logada e `/auth/callback` troca o `code` do link de confirmação por sessão.
