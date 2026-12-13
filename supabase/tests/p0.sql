@@ -1372,5 +1372,24 @@ begin
 end;
 $$;
 
+-- LoRa com endereço sem vírgulas: bairro reconhecido e coordenada do bairro (sem vazar o número).
+do $$
+declare
+  dc constant uuid := '00000000-0000-0000-0000-0000000000d1';
+  cod text; r record;
+begin
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', dc, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  perform public.criar_local('alojamento', 'Alojamento Navegantes Teste', 'Rua Teste, Navegantes', -31.7810, -52.3230, dc || '/n.jpg');
+  cod := public.lora_novo('alojamento', 'Alojamento LoRa Navegantes', 'R GOMES CARNEIRO 1200 NAVEGANTES');
+  execute 'reset role';
+  select endereco, lat, lng into r from public.locais where codigo_lora = cod;
+  if r.endereco <> 'Navegantes' then raise exception 'FALHA: LoRa bairro esperado Navegantes (%)', r.endereco; end if;
+  if r.lat is null or r.lng is null then raise exception 'FALHA: LoRa sem coordenada do bairro'; end if;
+  if r.endereco like '%1200%' then raise exception 'FALHA: LoRa vazou o número'; end if;
+end;
+$$;
+
 select 'testes P0 ok' as resultado;
 rollback;
