@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { logout } from "@/app/login/actions";
 import { getPerfil, podeCriarLocal } from "@/lib/perfil";
 import { InformacoesGerais } from "./informacoes-gerais";
@@ -9,6 +10,10 @@ function iniciais(email: string | undefined) {
 }
 
 export async function Nav() {
+  // Com sessão, o Supabase lê Date.now() ao checar a validade do token. Com o
+  // prefetch parcial os cookies já estão disponíveis no prefetch, então o Next
+  // exige `connection()` antes ("unstable value Date.now() while prerendering").
+  await connection();
   const { user, papel } = await getPerfil();
 
   const itens: ItemNav[] = [

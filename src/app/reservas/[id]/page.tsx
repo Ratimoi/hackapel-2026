@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { cancelarReserva } from "@/app/locais/actions";
+import { BotaoConfirmar } from "@/components/confirmar";
 import { BotaoImprimir } from "@/components/botao-imprimir";
 import { Selo } from "@/components/local-ui";
 import { createClient } from "@/lib/supabase/server";
@@ -79,7 +80,7 @@ async function Reserva({ id }: { id: string }) {
         <div>
           <h1 className="text-2xl leading-tight font-bold">
             {aberta
-              ? "Reserva confirmada"
+              ? "Reserva feita"
               : r.status === "entregue"
                 ? "Entrega confirmada"
                 : "Reserva cancelada"}
@@ -121,11 +122,11 @@ async function Reserva({ id }: { id: string }) {
             <form action={cancelarReserva} className="flex flex-1">
               <input type="hidden" name="reserva" value={r.id} />
               <input type="hidden" name="destino" value="lista" />
-              <button
+              <BotaoConfirmar
+                pergunta={`Cancelar a reserva de ${r.quantidade} × ${item}?`}
+                confirmar="Cancelar reserva"
                 className={`${botaoCls} w-full bg-white text-vermelho-escuro shadow-[inset_0_0_0_1.5px_rgba(180,35,24,.35)]`}
-              >
-                Cancelar reserva
-              </button>
+              />
             </form>
           </div>
         )}

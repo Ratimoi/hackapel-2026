@@ -112,7 +112,11 @@ async function Reservar({
           <FormReservarItem
             necessidade={n.id}
             saldo={saldo}
-            entregarAte={dataCurta(n.validade)}
+            // A reserva vale 2 h (reservas.expira_em), ou menos se o pedido
+            // vencer antes: o mesmo prazo que a página do QR mostra.
+            entregarAte={dataCurta(
+              new Date(Math.min(agora + 2 * 3600_000, +new Date(n.validade))),
+            )}
           />
         </section>
       </div>

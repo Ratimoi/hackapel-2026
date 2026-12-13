@@ -14,7 +14,7 @@ export async function TelaMapa({
     supabase
       .from("locais")
       .select(
-        "id, nome, tipo, endereco, lat, lng, selo, origem, fonte, verificado_em, necessidades(id, item, meta, entregue, reservado, validade, urgente)",
+        "id, nome, tipo, endereco, lat, lng, selo, origem, fonte, verificado_em, necessidades(id, item, meta, entregue, reservado, validade)",
       )
       .order("criado_em", { ascending: false }),
     supabase.rpc("necessidades_ativas", {
@@ -25,6 +25,11 @@ export async function TelaMapa({
 
   const ordem = ordemDosLocais(ativas ?? []);
   const fim = ordem.size;
+  // DEC-08: urgente é o que o banco calcula (marcação manual ou prazo curto),
+  // não só a coluna da marcação manual.
+  const urgentes = new Set(
+    (ativas ?? []).filter((n) => n.urgente).map((n) => n.necessidade_id),
+  );
 
   const locais: LocalTela[] = (data ?? [])
     .filter((l) => l.necessidades.length > 0)
@@ -44,7 +49,9 @@ export async function TelaMapa({
         fonte: l.fonte,
         verificado_em: l.verificado_em,
         distanciaKm: ordem.get(l.id)?.distanciaKm ?? null,
-        urgente: necessidades.some((n) => n.urgente && n.entregue < n.meta),
+        urgente: necessidades.some(
+          (n) => urgentes.has(n.id) && n.entregue < n.meta,
+        ),
         necessidades: necessidades.map(
           ({ id, item, meta, entregue, reservado }) => ({
             id,
