@@ -3,9 +3,9 @@ do $$
 declare
   visiveis text[];
 begin
-  if (select count(*) from public.locais) <> 10
-     or (select count(*) from public.necessidades) <> 13
-     or (select count(*) from public.tarefas) <> 4 then
+  if (select count(*) from public.locais) <> 20
+     or (select count(*) from public.necessidades) <> 33
+     or (select count(*) from public.tarefas) <> 8 then
     raise exception 'Seed incompleto ou duplicado';
   end if;
   if exists (select 1 from public.locais where origem <> 'simulado' or nome not like '%(simulado)' or selo = 'defesa_civil')
@@ -16,7 +16,7 @@ begin
   execute 'set local role anon';
   select array_agg(right(necessidade_id::text, 2) order by necessidade_id) into visiveis
     from public.necessidades_ativas();
-  if visiveis is distinct from array['a1','a2','a3','a4','a5','a8','a9','b2'] then
+  if visiveis is distinct from array['a1','a2','a3','a4','a5','a8','a9','b2','d1','d2','d3','d4','d5','d7','d9','e2','f1','f2','f3','f4','f6','f7','f8','f9'] then
     raise exception 'Lista pública inesperada: %', visiveis;
   end if;
   if not exists (select 1 from public.necessidades_ativas() where right(necessidade_id::text,2) = 'a2' and saldo = 6)
