@@ -73,6 +73,58 @@ export async function criarNecessidade(
   return { message: "Necessidade aberta." };
 }
 
+// RF-07: a Defesa Civil edita nome, endereço e selo do local (DEC-11). Campo
+// vazio mantém o valor atual. O banco reduz de novo o endereço público de
+// alojamento e área em recuperação (DEC-14).
+export async function editarLocal(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const supabase = await usuarioOuLogin();
+  const selo = String(formData.get("selo") ?? "");
+  const { error } = await supabase.rpc("editar_local", {
+    p_id: String(formData.get("id")),
+    p_nome: String(formData.get("nome") ?? ""),
+    p_endereco: String(formData.get("endereco") ?? ""),
+    p_selo: selo || (null as unknown as string),
+  });
+  if (error) return { error: mensagemErro(error) };
+
+  revalidatePath("/locais", "layout");
+  revalidatePath("/defesa");
+  return { message: "Local atualizado." };
+}
+
+// RF-07: Defesa Civil e coordenação editam item, meta e validade do pedido.
+// Horas em branco mantém a validade atual.
+export async function editarNecessidade(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const supabase = await usuarioOuLogin();
+  const meta = Number(formData.get("meta"));
+  const horasTxt = String(formData.get("horas") ?? "").trim();
+  const horas = Number(horasTxt);
+  if (!Number.isInteger(meta) || meta <= 0)
+    return { error: "A meta precisa ser maior que zero." };
+  if (horasTxt && (!Number.isFinite(horas) || horas <= 0))
+    return { error: "Informe por quantas horas o pedido vale." };
+
+  const { error } = await supabase.rpc("editar_necessidade", {
+    p_id: String(formData.get("id")),
+    p_item: String(formData.get("item") ?? ""),
+    p_meta: meta,
+    p_validade: horasTxt
+      ? new Date(Date.now() + horas * 3600_000).toISOString()
+      : (null as unknown as string),
+  });
+  if (error) return { error: mensagemErro(error) };
+
+  revalidatePath("/locais", "layout");
+  revalidatePath("/defesa");
+  return { message: "Pedido atualizado." };
+}
+
 export async function alterarStatusNecessidade(formData: FormData) {
   const supabase = await usuarioOuLogin();
   await supabase.rpc("alterar_status_necessidade", {
