@@ -162,6 +162,15 @@ Os passos 5 a 7 entram se o P1 estiver estável.
   - **Limites:** só sobe de `informado` para `comunidade`; nunca rebaixa nem toca no selo `defesa_civil`. A Defesa Civil continua podendo mudar qualquer selo. Dado simulado também pode ser confirmado (para a demonstração), e continua rotulado como simulado (DEC-09).
   - **Fora do escopo do protótipo:** perder o selo com o tempo ou com denúncias.
 
+- **DEC-12 Política de fotos** (2026-12-12, RF-01, RF-11, Q4): a foto mostra **o lugar e o que falta, não pessoas**. Vale para a foto do local e para a da confirmação da comunidade (DEC-11).
+  - **Na tela de envio:** aviso "Fotografe o lugar e o que falta. Evite rostos e placas de carro." e uma confirmação marcada pelo informante antes de enviar.
+  - **Metadados:** o navegador regrava a imagem antes do envio e descarta GPS, data e modelo do aparelho (de quebra, reduz o tamanho).
+  - **Alojamento:** a foto **não é pública**; só Defesa Civil e coordenadores do local veem (URL assinada e temporária). Ponto de coleta e área em recuperação seguem com foto pública.
+  - **Moderação sem fila:** a foto aparece na hora; a **Defesa Civil remove qualquer foto** (apaga o arquivo, o local fica sem foto e a ação vai para a auditoria). Foto com rosto identificável ou dado pessoal é motivo para remover; informante reincidente pode ser bloqueado.
+  - **Remoção do local** apaga também a foto do bucket.
+  - **Fora do escopo do protótipo:** denúncia de foto pelo público e desfoque automático de rostos.
+  - Q4 continua aberta para a Defesa Civil confirmar.
+
 ### Perguntas em aberto
 
 | #   | Pergunta                                                                                                                                 | Bloqueia                    |
@@ -175,7 +184,7 @@ Os passos 5 a 7 entram se o P1 estiver estável.
 
 ### Pendências conhecidas (núcleo P0)
 
-- Bucket de fotos é público e pode mostrar pessoas (Q4).
+- Fotos: aplicar a DEC-12 (aviso e confirmação na tela e metadados removidos, Felipe; fotos de alojamento privadas, remoção pela Defesa Civil e apagar a foto junto com o local, Ramiro).
 - Falta `not-found.tsx` e `error.tsx` em português (hoje aparece a tela padrão do Next) e o toque dos filtros da tela inicial é menor que 44 px.
 - Cadastro de informante (CPF) existe só no banco ([RFC-CPF](RFC-CPF.md)); falta a tela de cadastro e a de verificação pela Defesa Civil. O CPF é autodeclarado: a conferência do documento é humana.
 
