@@ -6,16 +6,17 @@ Dono: Arthur (produto). Tempos, falas, regras do que pode ser dito e o ensaio (V
 
 Só mostramos funcionando o que está rodando no dia. O resto é dito como **próximo passo**, nunca como pronto (DEC-02, RF-09).
 
-| Pode dizer "funciona"                                                       | Só como "próximo passo" ou "simulado"                                                                                     |
-| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Assistente de IA na tela inicial; recusa remédio e Pix                      | LoRa: simulador pronto em `/defesa/lora`, mostrar só depois de testado logado e sempre como **simulado**; rádio real é P2 |
-| Criar local com foto e abrir necessidade com meta e validade                | Funcionar sem internet (modo offline, RF-13)                                                                              |
-| Mapa e lista só com o que falta, ordenados por urgência                     | Vagas de voluntário e check-in (RF-10): banco pronto, tela ainda não                                                      |
-| Reserva com QR e código de 6 dígitos                                        | Painel público de transparência (RF-12): tela pronta, mas ainda exige login                                               |
-| Confirmação pelo leitor de QR ou pelo código; meta fecha sozinha            | Panorama da IA para a Defesa Civil (RF-15): lógica pronta, ainda fora da tela                                             |
-| Defesa Civil pausa qualquer item, com registro de quem fez                  | Integração com a COINPEL                                                                                                  |
-| Informante cadastrado com CPF protegido; medicamento só para a Defesa Civil | "Basta nome e telefone para doar": hoje a reserva exige conta                                                             |
-| Todo dado de demonstração aparece como **Simulado** (DEC-09)                |                                                                                                                           |
+| Pode dizer "funciona"                                                       | Só como "próximo passo" ou "simulado"                                                                 |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Assistente de IA na tela inicial; recusa remédio e Pix                      | LoRa: simulador em `/defesa/lora`, mostrar só depois de testado logado e sempre como **simulado**     |
+| Criar local com foto e abrir necessidade com meta e validade                | Funcionar sem internet (modo offline, RF-13)                                                          |
+| Mapa e lista só com o que falta, urgentes primeiro                          | Vagas de voluntário e check-in (RF-10): tela pronta, mostrar só depois de testar inscrição e check-in |
+| Reserva com QR e código de 6 dígitos (testado a 375 px)                     | Panorama da IA para a Defesa Civil (RF-15): mostrar só depois de testar logado                        |
+| Confirmação pelo leitor de QR ou pelo código; meta fecha sozinha            | "Confirmado pela comunidade" (RF-11): banco pronto, tela ainda não                                    |
+| Defesa Civil pausa qualquer item, com registro de quem fez                  | Endereço de afetado escondido (RF-18): banco pronto, conferir telas e assistente antes de afirmar     |
+| Informante cadastrado com CPF protegido; medicamento só para a Defesa Civil | Integração com a COINPEL                                                                              |
+| Painel público de transparência, sem login e sem dados pessoais             | "Basta nome e telefone para doar": hoje a reserva exige conta                                         |
+| Todo dado de demonstração aparece como **Simulado · dado de demonstração**  |                                                                                                       |
 
 Antes do pitch, o dono de cada área confirma se algum item da coluna da direita passou para a esquerda.
 
