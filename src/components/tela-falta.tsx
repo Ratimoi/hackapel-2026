@@ -2,6 +2,7 @@ import { type Coordenada } from "@/lib/ordenar";
 import { createClient } from "@/lib/supabase/server";
 import { ListaFalta, type PedidoTela } from "./lista-falta";
 import { rotuloExpira } from "@/lib/formato";
+import { calcularPrioridade } from "@/lib/prioridade";
 
 // Fora do componente: a hora atual muda a cada requisição (a página é dinâmica).
 const agoraMs = () => Date.now();
@@ -38,6 +39,16 @@ export async function TelaFalta({
         saldo: a.saldo,
         urgente: a.urgente,
         expira: rotuloExpira(a.validade_em, agora),
+        motivo: calcularPrioridade(
+          {
+            urgente: a.urgente,
+            meta: a.meta_total,
+            entregue: a.qtd_entregue,
+            reservado: a.qtd_reservada,
+            validadeMs: a.validade_em ? +new Date(a.validade_em) : null,
+          },
+          agora,
+        ).justificativa,
         distanciaKm: a.distancia_km,
         localId: local.id,
         localNome: local.nome,

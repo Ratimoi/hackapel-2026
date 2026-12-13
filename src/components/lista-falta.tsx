@@ -15,6 +15,8 @@ export type PedidoTela = {
   saldo: number;
   urgente: boolean;
   expira: string;
+  /** por que tem esta prioridade (só explica; a ordem vem do banco) */
+  motivo: string;
   distanciaKm: number | null;
   localId: string;
   localNome: string;
@@ -175,6 +177,9 @@ export function ListaFalta({
                           style={{ width: `${reservadoPct}%` }}
                         />
                       </span>
+                    </span>
+                    <span className="text-[12px] leading-snug text-texto/80">
+                      {p.motivo}
                     </span>
                     <span className="flex items-center justify-between">
                       <span
