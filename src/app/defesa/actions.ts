@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import type { FormState } from "@/lib/form";
 import { mensagemErro } from "@/lib/rotulos";
 import { createClient } from "@/lib/supabase/server";
 
@@ -30,4 +31,29 @@ export async function verCpf(
   return {
     cpf: `${d.slice(0, 3)}.${d.slice(3, 6)}.${d.slice(6, 9)}-${d.slice(9)}`,
   };
+}
+
+/** RF-09: classifica a origem de um local ou pedido. "Real" exige fonte. */
+export async function definirOrigem(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const supabase = await createClient();
+  const origem = String(formData.get("origem") ?? "");
+  const fonte = String(formData.get("fonte") ?? "").trim();
+  if (origem === "real" && fonte.length < 3)
+    return { error: "Dado real precisa informar a fonte." };
+
+  const { error } = await supabase.rpc("definir_origem", {
+    p_entidade: String(formData.get("entidade")),
+    p_id: String(formData.get("id")),
+    p_origem: origem,
+    p_fonte: origem === "real" ? fonte : undefined,
+  });
+  if (error) return { error: mensagemErro(error) };
+
+  revalidatePath("/defesa");
+  revalidatePath("/locais", "layout");
+  revalidatePath("/transparencia");
+  return { message: "Origem atualizada." };
 }
