@@ -166,6 +166,7 @@ export function ReceberEntrega() {
       <Campo rotulo="Ou digite o código de 6 dígitos">
         <input
           name="codigo"
+          aria-label="Código de 6 dígitos da reserva"
           required
           pattern="\d{6}"
           maxLength={6}

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { verificarInformante } from "./actions";
 import { FormOrigem } from "./origem";
+import { BotaoConfirmar } from "@/components/confirmar";
 import { VerCpf } from "./ver-cpf";
 import {
   alterarStatusLocal,
@@ -21,26 +22,109 @@ import { getPerfil } from "@/lib/perfil";
 import { rotuloOrigem, SELO, TIPO_LOCAL, tomOrigem } from "@/lib/rotulos";
 import { createClient } from "@/lib/supabase/server";
 
+const acaoCls = `${botaoSecCls} min-h-11 px-4 text-[13px]`;
+
+/**
+ * Pausar, retomar ou remover. `rotulo` diz a quem se aplica para leitores de
+ * tela ("Pausar Cobertores"); com `pergunta`, o primeiro toque só confirma
+ * (docs/TEXTOS.md, "Confirmações").
+ */
 function Acao({
   action,
   id,
   status,
   children,
+  rotulo,
+  pergunta,
 }: {
   action: (f: FormData) => Promise<void>;
   id: string;
   status: string;
-  children: React.ReactNode;
+  children: string;
+  rotulo: string;
+  pergunta?: string;
 }) {
   return (
     <form action={action}>
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="status" value={status} />
-      <button className={`${botaoSecCls} min-h-10 px-4 text-[13px]`}>
-        {children}
-      </button>
+      {pergunta ? (
+        <BotaoConfirmar
+          pergunta={pergunta}
+          confirmar={children}
+          ariaLabel={rotulo}
+          className={acaoCls}
+        />
+      ) : (
+        <button aria-label={rotulo} className={acaoCls}>
+          {children}
+        </button>
+      )}
     </form>
   );
+}
+
+/** "53999990000" → "(53) 99999-0000"; o que não tiver 10 ou 11 dígitos fica igual. */
+function telefone(valor: string) {
+  const d = valor.replace(/\D/g, "").replace(/^55(?=\d{10,11}$)/, "");
+  if (d.length === 11)
+    return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+  if (d.length === 10)
+    return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+  return valor;
+}
+
+const STATUS_ACAO: Record<string, string> = {
+  pausado: "pausado",
+  pausada: "pausado",
+  ativo: "reativado",
+  ativa: "retomado",
+  removido: "removido",
+  removida: "removido",
+};
+
+const ACAO: Record<string, string> = {
+  criar_local: "Local criado",
+  editar_local: "Local editado",
+  lora_novo: "Local criado por LoRa",
+  confirmar_comunidade: "Local confirmado pela comunidade",
+  remover_foto: "Foto removida",
+  criar_necessidade: "Pedido aberto",
+  editar_necessidade: "Pedido editado",
+  definir_origem: "Origem classificada",
+  confirmar_entrega: "Entrega confirmada",
+  cancelar_reserva_alheia: "Reserva cancelada pela coordenação",
+  entrada_avulsa: "Entrega avulsa registrada",
+  confirmar_avulsas: "Entregas avulsas confirmadas",
+  criar_tarefa: "Tarefa criada",
+  fazer_checkin: "Check-in de voluntário",
+  cadastrar_informante: "Cadastro de informante enviado",
+  verificar_informante: "Informante verificado",
+  ver_cpf: "CPF consultado",
+  definir_papel: "Papel de usuário alterado",
+  desbloquear_criacao: "Criação de locais liberada",
+  excluir_dados: "Dados de informante excluídos",
+};
+
+/** Histórico legível: "Pedido pausado: Cobertores · Ginásio Municipal". */
+function descreverAcao(
+  a: {
+    acao: string;
+    entidade: string;
+    entidade_id: string | null;
+    detalhe: unknown;
+  },
+  nomes: Map<string, string>,
+) {
+  const para = (a.detalhe as { para?: string } | null)?.para;
+  const titulo =
+    a.acao === "status_local"
+      ? `Local ${STATUS_ACAO[para ?? ""] ?? "alterado"}`
+      : a.acao === "status_necessidade"
+        ? `Pedido ${STATUS_ACAO[para ?? ""] ?? "alterado"}`
+        : (ACAO[a.acao] ?? a.acao.replaceAll("_", " "));
+  const alvo = a.entidade_id ? nomes.get(a.entidade_id) : undefined;
+  return alvo ? `${titulo}: ${alvo}` : titulo;
 }
 
 async function Pendentes() {
@@ -60,7 +144,7 @@ async function Pendentes() {
           <div>
             <p className="font-semibold text-tinta">{i.r_nome}</p>
             <p className="text-sm text-mudo">
-              {i.r_telefone} · enviado em {dataHora(i.r_criado_em)}
+              {telefone(i.r_telefone)} · enviado em {dataHora(i.r_criado_em)}
             </p>
           </div>
           <VerCpf user={i.r_user} />
@@ -109,10 +193,17 @@ async function Painel() {
       .order("criado_em", { ascending: false }),
     supabase
       .from("auditoria")
-      .select("id, acao, entidade, em")
+      .select("id, acao, entidade, entidade_id, detalhe, em")
       .order("id", { ascending: false })
       .limit(10),
   ]);
+
+  // Nomes para o histórico: local pelo nome, pedido como "item · local".
+  const nomes = new Map<string, string>();
+  for (const l of locais ?? []) {
+    nomes.set(l.id, l.nome);
+    for (const n of l.necessidades) nomes.set(n.id, `${n.item} · ${l.nome}`);
+  }
 
   const ultimas = (
     <section className="flex flex-col gap-2">
@@ -122,7 +213,8 @@ async function Painel() {
       <ul className={`${cartaoCls} flex flex-col gap-1 p-4 text-sm text-texto`}>
         {(auditoria ?? []).map((a) => (
           <li key={a.id}>
-            {dataHora(a.em)} · {a.acao} ({a.entidade})
+            <span className="text-mudo">{dataHora(a.em)}</span> ·{" "}
+            {descreverAcao(a, nomes)}
           </li>
         ))}
       </ul>
@@ -162,16 +254,33 @@ async function Painel() {
               </div>
               <div className="flex flex-wrap gap-2">
                 {l.status === "ativo" ? (
-                  <Acao action={alterarStatusLocal} id={l.id} status="pausado">
+                  <Acao
+                    action={alterarStatusLocal}
+                    id={l.id}
+                    status="pausado"
+                    rotulo={`Pausar local ${l.nome}`}
+                    pergunta={`Pausar "${l.nome}"? Ele some do mapa público na hora.`}
+                  >
                     Pausar local
                   </Acao>
                 ) : (
-                  <Acao action={alterarStatusLocal} id={l.id} status="ativo">
+                  <Acao
+                    action={alterarStatusLocal}
+                    id={l.id}
+                    status="ativo"
+                    rotulo={`Reativar local ${l.nome}`}
+                  >
                     Reativar local
                   </Acao>
                 )}
                 {l.status !== "removido" && (
-                  <Acao action={alterarStatusLocal} id={l.id} status="removido">
+                  <Acao
+                    action={alterarStatusLocal}
+                    id={l.id}
+                    status="removido"
+                    rotulo={`Remover local ${l.nome}`}
+                    pergunta={`Remover "${l.nome}"? Ele sai do mapa público e não volta pela tela.`}
+                  >
                     Remover local
                   </Acao>
                 )}
@@ -198,6 +307,12 @@ async function Painel() {
                         action={alterarStatusNecessidade}
                         id={n.id}
                         status={n.status === "ativa" ? "pausada" : "ativa"}
+                        rotulo={`${n.status === "ativa" ? "Pausar" : "Retomar"} ${n.item}`}
+                        pergunta={
+                          n.status === "ativa"
+                            ? `Pausar "${n.item}"? Ele some da lista pública na hora.`
+                            : undefined
+                        }
                       >
                         {n.status === "ativa" ? "Pausar" : "Retomar"}
                       </Acao>
@@ -206,6 +321,8 @@ async function Painel() {
                           action={alterarStatusNecessidade}
                           id={n.id}
                           status="removida"
+                          rotulo={`Remover ${n.item}`}
+                          pergunta={`Remover "${n.item}"? Ele sai da lista pública e não volta pela tela.`}
                         >
                           Remover
                         </Acao>
