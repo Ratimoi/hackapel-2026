@@ -10,69 +10,68 @@ Regras para todo o seed:
 - **Endereço segue a DEC-14:** ponto de coleta em lugar público, sem número de casa; área em recuperação só com rua e bairro; alojamento só com o bairro e coordenada no **centro do bairro**, nunca no prédio.
 - **Selos:** só `informado` e `comunidade`. O banco não deixa dado simulado ter o selo `defesa_civil` (DEC-09), então esse selo aparece só na demonstração ao vivo, num local real ou com o Márcio explicando.
 - Coordenadas aproximadas: conferir no mapa que caem no bairro certo.
-- Mantém os dois locais que já existem (`…001` e `…002`), para não quebrar links nem testes.
+- O seed foi refeito do zero em 13/12/2026: IDs novos (`10000000-…` locais, `20000000-…` necessidades, `30000000-…` tarefas), 12 locais, 22 necessidades e 6 tarefas.
 
-| ID (final) | Tipo                | Nome                                        | Endereço público                            | Lat, Lng (aprox.)  | Selo       | Status  |
-| ---------- | ------------------- | ------------------------------------------- | ------------------------------------------- | ------------------ | ---------- | ------- |
-| `…001`     | Ponto de coleta     | Ginásio Municipal (simulado)                | Rua Exemplo, s/n, Centro                    | -31.7640, -52.3410 | informado  | ativo   |
-| `…002`     | Área em recuperação | Rua do Navegantes (simulado)                | Rua do Navegantes, bairro Navegantes        | -31.7830, -52.3200 | informado  | ativo   |
-| `…003`     | Ponto de coleta     | Escola do Fragata (simulado)                | Praça do Fragata, s/n, Fragata              | -31.7550, -52.3700 | comunidade | ativo   |
-| `…004`     | Ponto de coleta     | Paróquia das Três Vendas (simulado)         | Praça das Três Vendas, s/n, Três Vendas     | -31.7290, -52.3420 | informado  | ativo   |
-| `…005`     | Ponto de coleta     | Ginásio do Areal (simulado)                 | Avenida do Areal, s/n, Areal                | -31.7560, -52.3080 | comunidade | ativo   |
-| `…006`     | Alojamento          | Salão comunitário do Navegantes (simulado)  | Bairro Navegantes                           | -31.7810, -52.3230 | informado  | ativo   |
-| `…007`     | Alojamento          | Escola do Laranjal (simulado)               | Bairro Laranjal                             | -31.7680, -52.2250 | comunidade | ativo   |
-| `…008`     | Área em recuperação | Avenida do Laranjal (simulado)              | Avenida Rio Grande do Sul, bairro Laranjal  | -31.7700, -52.2300 | informado  | ativo   |
-| `…009`     | Área em recuperação | Rua do Porto (simulado)                     | Rua Conde de Porto Alegre, bairro Porto     | -31.7800, -52.3350 | informado  | ativo   |
-| `…010`     | Ponto de coleta     | ONG Mãos Unidas do Simões Lopes (simulado)  | Praça do Simões Lopes, s/n, Simões Lopes    | -31.7520, -52.3330 | informado  | pausado |
-| `…011`     | Ponto de coleta     | Centro comunitário do Barro Duro (simulado) | Praça do Barro Duro, s/n, Barro Duro        | -31.7420, -52.3100 | comunidade | ativo   |
-| `…012`     | Ponto de coleta     | Escola da Cohab Tablada (simulado)          | Praça da Cohab Tablada, s/n, Cohab Tablada  | -31.7900, -52.3800 | informado  | ativo   |
-| `…013`     | Ponto de coleta     | Salão da Paróquia do São Gonçalo (simulado) | Praça do São Gonçalo, s/n, São Gonçalo      | -31.7960, -52.3300 | informado  | ativo   |
-| `…014`     | Ponto de coleta     | Clube do Santa Terezinha (simulado)         | Praça Santa Terezinha, s/n, Santa Terezinha | -31.7470, -52.3600 | comunidade | ativo   |
-| `…015`     | Alojamento          | Ginásio do Fragata (simulado)               | Bairro Fragata                              | -31.7500, -52.3650 | informado  | ativo   |
-| `…016`     | Alojamento          | Escola do Areal (simulado)                  | Bairro Areal                                | -31.7590, -52.3100 | comunidade | ativo   |
-| `…017`     | Alojamento          | Centro comunitário do Porto (simulado)      | Bairro Porto                                | -31.7820, -52.3300 | informado  | ativo   |
-| `…018`     | Área em recuperação | Rua Santa Cruz (simulado)                   | Rua Santa Cruz, bairro Fragata              | -31.7530, -52.3680 | informado  | ativo   |
-| `…019`     | Área em recuperação | Rua Almirante Barroso (simulado)            | Rua Almirante Barroso, bairro Porto         | -31.7790, -52.3370 | informado  | ativo   |
-| `…020`     | Área em recuperação | Avenida Duque de Caxias (simulado)          | Avenida Duque de Caxias, bairro Três Vendas | -31.7310, -52.3450 | informado  | pausado |
+| ID (final) | Tipo                | Nome                                          | Endereço público                         | Lat, Lng (aprox.)  | Selo       | Status  |
+| ---------- | ------------------- | --------------------------------------------- | ---------------------------------------- | ------------------ | ---------- | ------- |
+| `…001`     | Ponto de coleta     | Quadra do Colégio Pelotense (simulado)        | Rua Félix da Cunha, s/n, Centro          | -31.7685, -52.3425 | informado  | ativo   |
+| `…002`     | Ponto de coleta     | Salão da Igreja do Fragata (simulado)         | Praça do Fragata, s/n, Fragata           | -31.7545, -52.3690 | comunidade | ativo   |
+| `…003`     | Ponto de coleta     | Associação de Moradores do Areal (simulado)   | Avenida do Areal, s/n, Areal             | -31.7570, -52.3090 | informado  | ativo   |
+| `…004`     | Ponto de coleta     | Centro Comunitário das Três Vendas (simulado) | Praça das Três Vendas, s/n, Três Vendas  | -31.7300, -52.3440 | comunidade | ativo   |
+| `…005`     | Ponto de coleta     | Clube Social do Simões Lopes (simulado)       | Praça do Simões Lopes, s/n, Simões Lopes | -31.7510, -52.3320 | informado  | pausado |
+| `…006`     | Alojamento          | Escola Municipal do Laranjal (simulado)       | Bairro Laranjal                          | -31.7690, -52.2260 | informado  | ativo   |
+| `…007`     | Alojamento          | Ginásio do Navegantes (simulado)              | Bairro Navegantes                        | -31.7800, -52.3210 | comunidade | ativo   |
+| `…008`     | Alojamento          | Salão Paroquial do Porto (simulado)           | Bairro Porto                             | -31.7825, -52.3310 | informado  | ativo   |
+| `…009`     | Área em recuperação | Rua Gonçalves Chaves (simulado)               | Rua Gonçalves Chaves, Centro             | -31.7650, -52.3400 | informado  | ativo   |
+| `…010`     | Área em recuperação | Beco do Navegantes (simulado)                 | Beco do Navegantes, bairro Navegantes    | -31.7840, -52.3190 | informado  | ativo   |
+| `…011`     | Área em recuperação | Estrada do Laranjal (simulado)                | Estrada do Laranjal, bairro Laranjal     | -31.7720, -52.2330 | informado  | ativo   |
+| `…012`     | Área em recuperação | Rua Santos Dumont (simulado)                  | Rua Santos Dumont, bairro Areal          | -31.7600, -52.3050 | informado  | pausado |
 
-`…004` e `…010` mostram que paróquia e ONG podem ser ponto de coleta (DEC-13). `…010` pausado testa que local pausado some do mapa público.
+`…004` e `…005` mostram que centro comunitário e clube podem ser ponto de coleta (DEC-13). `…005` e `…012` pausados testam que local pausado some do mapa público.
 
 ## 2. Seed: necessidades
 
 `validade` é relativa a `now()`. "Saldo" = meta − reservado − entregue.
 
-| ID (final) | Local  | Item                                   | Categoria   | Meta | Reservado | Entregue | Validade | `urgente` | Caso que cobre                                       |
-| ---------- | ------ | -------------------------------------- | ----------- | ---- | --------- | -------- | -------- | --------- | ---------------------------------------------------- |
-| `…a1`      | `…001` | Água potável (garrafas 1,5 L)          | geral       | 200  | 0         | 0        | + 3 dias | false     | Já existe                                            |
-| `…a2`      | `…001` | Cobertores                             | geral       | 50   | 4         | 40       | + 2 dias | false     | **Perto da meta** (pitch: faltam 6)                  |
-| `…a3`      | `…002` | Voluntários para limpeza (pás e rodos) | geral       | 20   | 0         | 0        | + 1 dia  | false     | Já existe                                            |
-| `…a4`      | `…001` | Fraldas geriátricas (pacotes)          | geral       | 30   | 0         | 5        | + 12 h   | false     | **Urgente por vencimento** (DEC-08: < 24 h)          |
-| `…a5`      | `…003` | Leite em pó (latas 400 g)              | geral       | 60   | 10        | 0        | + 3 dias | true      | **Urgente marcado** pelo coordenador                 |
-| `…a6`      | `…003` | Kits de higiene                        | geral       | 40   | 0         | 0        | − 1 dia  | false     | **Expirada**: não aparece na lista                   |
-| `…a7`      | `…004` | Colchões de solteiro                   | geral       | 15   | 0         | 15       | + 2 dias | false     | **Meta atingida**: não aparece na lista              |
-| `…a8`      | `…005` | Ração para cães (kg)                   | geral       | 100  | 20        | 30       | + 4 dias | false     | Comum, ordenação por distância                       |
-| `…a9`      | `…006` | Roupas infantis (peças)                | geral       | 80   | 0         | 10       | + 2 dias | false     | Necessidade de alojamento (entrega no ponto, DEC-14) |
-| `…b1`      | `…006` | Insulina (frascos)                     | medicamento | 10   | 0         | 0        | + 1 dia  | false     | **Medicamento**: só o Márcio vê (RF-08)              |
-| `…b2`      | `…007` | Água potável (garrafas 1,5 L)          | geral       | 120  | 0         | 0        | + 20 h   | false     | Urgente por vencimento, outro bairro                 |
-| `…b3`      | `…005` | Produtos de limpeza (kits)             | geral       | 25   | 0         | 0        | + 2 dias | false     | **Pausada** (`status = 'pausada'`): não aparece      |
-| `…b4`      | `…010` | Agasalhos                              | geral       | 50   | 0         | 0        | + 2 dias | false     | Local pausado: não aparece                           |
+| ID (final) | Local  | Item                          | Categoria   | Meta | Reservado | Entregue | Validade | `urgente` | Caso que cobre                                       |
+| ---------- | ------ | ----------------------------- | ----------- | ---- | --------- | -------- | -------- | --------- | ---------------------------------------------------- |
+| `…01`      | `…001` | Água potável (garrafas 1,5 L) | geral       | 180  | 0         | 0        | + 3 dias | false     | Comum, abastece o ponto                              |
+| `…02`      | `…001` | Cobertores                    | geral       | 60   | 5         | 40       | + 2 dias | false     | **Perto da meta** (pitch: faltam 15)                 |
+| `…03`      | `…001` | Alimentos não perecíveis (kg) | geral       | 250  | 0         | 80       | + 3 dias | false     | Meta parcialmente entregue                           |
+| `…04`      | `…002` | Fraldas infantis (pacotes)    | geral       | 70   | 0         | 0        | + 10 h   | false     | **Urgente por vencimento** (DEC-08: < 24 h)          |
+| `…05`      | `…002` | Leite em pó (latas 400 g)     | geral       | 50   | 8         | 0        | + 3 dias | true      | **Urgente marcado** pelo coordenador                 |
+| `…06`      | `…002` | Kits de higiene               | geral       | 40   | 0         | 40       | + 2 dias | false     | **Meta atingida**: não aparece na lista              |
+| `…07`      | `…003` | Ração para cães e gatos (kg)  | geral       | 120  | 20        | 30       | + 4 dias | false     | Comum, ordenação por distância                       |
+| `…08`      | `…003` | Botas de borracha (pares)     | geral       | 35   | 0         | 0        | − 1 dia  | false     | **Expirada**: não aparece na lista                   |
+| `…09`      | `…004` | Colchões de solteiro          | geral       | 25   | 0         | 10       | + 2 dias | false     | Comum, perto da meta de entrega                      |
+| `…10`      | `…004` | Lanternas e pilhas (kits)     | geral       | 20   | 0         | 0        | + 2 dias | false     | Comum                                                |
+| `…11`      | `…005` | Agasalhos                     | geral       | 50   | 0         | 0        | + 2 dias | false     | Local pausado: não aparece                           |
+| `…12`      | `…006` | Água potável (garrafas 1,5 L) | geral       | 150  | 0         | 0        | + 20 h   | false     | Urgente por vencimento, outro bairro                 |
+| `…13`      | `…006` | Insulina (frascos)            | medicamento | 8    | 0         | 0        | + 1 dia  | false     | **Medicamento**: só a Defesa Civil vê (RF-08)        |
+| `…14`      | `…006` | Roupas infantis (peças)       | geral       | 90   | 0         | 15       | + 2 dias | false     | Necessidade de alojamento (entrega no ponto, DEC-14) |
+| `…15`      | `…007` | Colchões de solteiro          | geral       | 40   | 0         | 5        | + 3 dias | false     | Comum, alojamento                                    |
+| `…16`      | `…007` | Cobertores                    | geral       | 50   | 0         | 0        | + 2 dias | false     | **Pausada** (`status = 'pausada'`): não aparece      |
+| `…17`      | `…007` | Alimentos para bebês (potes)  | geral       | 45   | 0         | 0        | + 2 dias | true      | **Urgente marcado**, alojamento                      |
+| `…18`      | `…008` | Kits de higiene               | geral       | 60   | 0         | 0        | + 3 dias | false     | Comum, alojamento                                    |
+| `…19`      | `…009` | Pás e rodos (unidades)        | geral       | 30   | 0         | 0        | + 2 dias | false     | Área em recuperação                                  |
+| `…20`      | `…010` | Luvas e máscaras (caixas)     | geral       | 25   | 0         | 0        | + 36 h   | false     | Vence em 36 h: ainda não é urgente por vencimento    |
+| `…21`      | `…011` | Sacos de lixo (rolos)         | geral       | 50   | 0         | 0        | + 2 dias | false     | Área em recuperação                                  |
+| `…22`      | `…012` | Produtos de limpeza (kits)    | geral       | 30   | 0         | 0        | + 2 dias | false     | Local pausado: não aparece                           |
 
-Ampliação (locais `…011` a `…020`): necessidades `…d1` a `…d9`, `…e1`, `…e2` e `…f1` a `…f9` (20 no total), cobrindo urgente por vencimento (`d4`, `f1`), urgente marcado (`d5`, `f6`), perto da meta (`d2`, `d9`), meta atingida (`d6`), expirada (`d8`), pausada (`f5`) e local pausado (`e1`). Sem medicamento. O teste `supabase/tests/seed.sql` confere 20 locais, 33 necessidades, 8 tarefas e a lista pública.
+O teste `supabase/tests/seed.sql` confere 12 locais, 22 necessidades, 6 tarefas e a lista pública (16 pedidos visíveis: `01`–`05`, `07`, `09`, `10`, `12`, `14`, `15`, `17`–`21`).
 
-Duas necessidades com o mesmo item em locais diferentes (`…a1` e `…b2`) servem para o assistente e a busca.
+Duas necessidades com o mesmo item em locais diferentes (`…01` e `…12`, água potável) servem para o assistente e a busca.
 
 ## 3. Seed: tarefas
 
-| ID (final) | Local  | Título                    | Vagas | Inscritas | Início   | Fim            | Caso que cobre                   |
-| ---------- | ------ | ------------------------- | ----- | --------- | -------- | -------------- | -------------------------------- |
-| `…c1`      | `…002` | Mutirão de limpeza        | 20    | 0         | + 1 dia  | início + 4 h   | Tarefa aberta                    |
-| `…c2`      | `…008` | Retirada de entulho       | 8     | 7         | + 2 dias | início + 3 h   | **Quase lotada** (1 vaga)        |
-| `…c3`      | `…006` | Triagem de doações        | 4     | 4         | + 1 dia  | início + 2 h   | **Lotada**: não aceita inscrição |
-| `…c5`      | `…011` | Distribuição de alimentos | 12    | 3         | + 1 dia  | início + 3 h   | Tarefa aberta                    |
-| `…c6`      | `…015` | Apoio no alojamento       | 6     | 6         | + 1 dia  | início + 4 h   | **Lotada**                       |
-| `…c7`      | `…018` | Mutirão de limpeza de rua | 15    | 14        | + 2 dias | início + 4 h   | **Quase lotada** (1 vaga)        |
-| `…c8`      | `…013` | Organização de doações    | 8     | 0         | − 3 dias | início + 2 h   | **Encerrada**                    |
-| `…c4`      | `…009` | Limpeza de bueiros        | 10    | 0         | − 2 dias | − 2 dias + 3 h | **Encerrada**: não aparece       |
+| ID (final) | Local  | Título                       | Vagas | Inscritas | Início   | Fim            | Caso que cobre                   |
+| ---------- | ------ | ---------------------------- | ----- | --------- | -------- | -------------- | -------------------------------- |
+| `…01`      | `…009` | Mutirão de limpeza do Centro | 20    | 0         | + 1 dia  | início + 4 h   | Tarefa aberta                    |
+| `…02`      | `…010` | Retirada de entulho          | 8     | 7         | + 2 dias | início + 3 h   | **Quase lotada** (1 vaga)        |
+| `…03`      | `…008` | Triagem de doações           | 4     | 4         | + 1 dia  | início + 2 h   | **Lotada**: não aceita inscrição |
+| `…04`      | `…011` | Limpeza de valas             | 10    | 0         | − 2 dias | − 2 dias + 3 h | **Encerrada**: não aparece       |
+| `…05`      | `…007` | Apoio no alojamento          | 6     | 2         | + 1 dia  | início + 4 h   | Tarefa aberta                    |
+| `…06`      | `…001` | Distribuição de alimentos    | 12    | 3         | + 1 dia  | início + 3 h   | Tarefa aberta                    |
 
 O ponto de encontro de tarefa em área em recuperação é um lugar público (DEC-14); o título não cita casa nem morador. `inscritas` sem linhas em `inscricoes_tarefa` é aceitável no seed; se algum teste conferir a soma, criar as inscrições com usuários de teste.
 
