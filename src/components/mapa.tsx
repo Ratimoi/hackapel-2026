@@ -4,12 +4,14 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { useEffect, useMemo, useRef } from "react";
 import malha from "@/lib/geo/rio-grande-do-sul.json";
+import type { FotoProxima } from "@/lib/foto-proxima";
 import { pinDoTipo } from "./tipo-pin";
 
 export type PontoMapa = {
   id: string;
   nome: string;
   tipo: string;
+  fotoUrl: string | null;
   lat: number;
   lng: number;
   faltam: number;
@@ -42,14 +44,22 @@ function dentroDoEstado(lat: number, lng: number) {
   return dentro;
 }
 
-// Pino redondo com a letra do tipo (C, R ou A) e a contagem do que falta.
-// Montado com nós de texto (sem HTML interpolado).
+// A letra do tipo continua visível quando a imagem não carrega.
 function icone(p: PontoMapa, selecionado: boolean) {
   const { letra, cor } = pinDoTipo(p.tipo);
   const tam = selecionado ? 48 : 40;
   const el = document.createElement("div");
   el.textContent = letra;
   el.style.cssText = `position:relative;width:${tam}px;height:${tam}px;border-radius:50%;background:${cor};border:3px solid #fff;color:#fff;display:flex;align-items:center;justify-content:center;font:700 ${selecionado ? 16 : 14}px "DM Sans",sans-serif;box-shadow:${selecionado ? "0 0 0 8px rgba(15,111,219,.22),0 6px 16px rgba(30,45,70,.28)" : "0 6px 16px rgba(30,45,70,.28)"}`;
+  if (p.fotoUrl) {
+    const foto = document.createElement("img");
+    foto.alt = "";
+    foto.style.cssText =
+      "position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover";
+    foto.onerror = () => foto.remove();
+    foto.src = p.fotoUrl;
+    el.append(foto);
+  }
   if (p.faltam > 0) {
     const n = document.createElement("b");
     n.textContent = String(p.faltam);
@@ -67,11 +77,13 @@ function icone(p: PontoMapa, selecionado: boolean) {
 
 export default function Mapa({
   pontos,
+  fotosProximas,
   selecionadoId,
   onSelecionar,
   className = "h-72 w-full rounded border border-zinc-300",
 }: {
   pontos: PontoMapa[];
+  fotosProximas: Record<string, FotoProxima>;
   selecionadoId?: string | null;
   onSelecionar?: (id: string) => void;
   className?: string;
@@ -136,15 +148,24 @@ export default function Mapa({
     if (!camada) return;
     camada.clearLayers();
     for (const p of pontos) {
+      const proxima =
+        !p.fotoUrl && p.tipo !== "alojamento"
+          ? fotosProximas[`${p.lat},${p.lng}`]
+          : undefined;
       L.marker([p.lat, p.lng], {
-        icon: icone(p, p.id === selecionadoId),
-        title: p.nome,
+        icon: icone(
+          { ...p, fotoUrl: p.fotoUrl ?? proxima?.url ?? null },
+          p.id === selecionadoId,
+        ),
+        title: proxima
+          ? `${p.nome} · Foto próxima · ${proxima.autor} · ${proxima.licenca}`
+          : p.nome,
         keyboard: true,
       })
         .on("click", () => aoSelecionar.current?.(p.id))
         .addTo(camada);
     }
-  }, [pontos, selecionadoId]);
+  }, [pontos, selecionadoId, fotosProximas]);
 
   // Centraliza no pino escolhido.
   useEffect(() => {

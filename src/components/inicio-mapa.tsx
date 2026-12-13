@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { buscarFotoProxima, type FotoProxima } from "@/lib/foto-proxima";
 import { rotuloOrigem, TIPO_LOCAL } from "@/lib/rotulos";
 import { AssistenteChat } from "./assistente-chat";
 import { Icone, Selo } from "./local-ui";
@@ -39,14 +40,21 @@ function principal(l: LocalTela) {
   return l.necessidades.find((n) => n.entregue < n.meta) ?? l.necessidades[0];
 }
 
-function FotoDoPonto({ local }: { local: LocalTela }) {
+function FotoDoPonto({
+  local,
+  proxima,
+}: {
+  local: LocalTela;
+  proxima?: FotoProxima;
+}) {
   const [falhou, setFalhou] = useState(false);
-  if (!local.fotoUrl || falhou) return <Icone tipo={local.tipo} tamanho="lg" />;
+  const url = local.fotoUrl ?? proxima?.url;
+  if (!url || falhou) return <Icone tipo={local.tipo} tamanho="lg" />;
 
   return (
     <Image
-      src={local.fotoUrl}
-      alt={`Foto de ${local.nome}`}
+      src={url}
+      alt={proxima ? `Vista próxima de ${local.nome}` : `Foto de ${local.nome}`}
       width={88}
       height={88}
       unoptimized
@@ -67,6 +75,39 @@ export function InicioMapa({
   const [filtro, setFiltro] = useState<Filtro>("todos");
   const [selecionadoId, setSelecionadoId] = useState<string | null>(null);
   const [assistenteAberto, setAssistenteAberto] = useState(false);
+  const [fotosProximas, setFotosProximas] = useState<
+    Record<string, FotoProxima>
+  >({});
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const consultadas = new Set<string>();
+    async function carregar() {
+      for (const local of locais) {
+        if (
+          local.fotoUrl ||
+          local.tipo === "alojamento" ||
+          local.lat === null ||
+          local.lng === null
+        )
+          continue;
+        const chave = `${local.lat},${local.lng}`;
+        if (consultadas.has(chave)) continue;
+        consultadas.add(chave);
+        const foto = await buscarFotoProxima(
+          local.lat,
+          local.lng,
+          controller.signal,
+        );
+        if (foto && !controller.signal.aborted) {
+          setFotosProximas((anteriores) => ({ ...anteriores, [chave]: foto }));
+        }
+      }
+    }
+    // Se a API ficar indisponível, os pinos ainda funcionam com o ícone do tipo.
+    void carregar().catch(() => {});
+    return () => controller.abort();
+  }, [locais]);
 
   const contagem = useMemo(
     () => ({
@@ -98,6 +139,7 @@ export function InicioMapa({
           id: l.id,
           nome: l.nome,
           tipo: l.tipo,
+          fotoUrl: l.fotoUrl,
           lat: l.lat as number,
           lng: l.lng as number,
           faltam: l.necessidades.filter((n) => n.entregue < n.meta).length,
@@ -106,6 +148,10 @@ export function InicioMapa({
   );
 
   const selecionado = filtrados.find((l) => l.id === selecionadoId) ?? null;
+  const fotoProxima =
+    selecionado && !selecionado.fotoUrl && selecionado.tipo !== "alojamento"
+      ? fotosProximas[`${selecionado.lat},${selecionado.lng}`]
+      : undefined;
   const itemSel = selecionado ? principal(selecionado) : null;
 
   const chips: { id: Filtro; rotulo: string }[] = [
@@ -118,6 +164,7 @@ export function InicioMapa({
     <div className="relative -mt-[var(--nav-h)] h-dvh overflow-hidden bg-[#efebe3]">
       <MapaLocais
         pontos={pontos}
+        fotosProximas={fotosProximas}
         selecionadoId={selecionado?.id ?? null}
         onSelecionar={setSelecionadoId}
         className="absolute inset-0 z-0"
@@ -232,11 +279,22 @@ export function InicioMapa({
         <div className="entrada-suave vidro absolute inset-x-3 top-[calc(var(--nav-h)+16px)] z-[1000] flex flex-col gap-3 rounded-3xl p-3.5 md:inset-x-auto md:top-auto md:bottom-5 md:left-[372px] md:w-[300px]">
           <div className="flex items-center gap-3">
             <FotoDoPonto
-              key={selecionado.fotoUrl ?? selecionado.id}
+              key={selecionado.fotoUrl ?? fotoProxima?.url ?? selecionado.id}
               local={selecionado}
+              proxima={fotoProxima}
             />
             <div className="flex min-w-0 flex-col gap-1.5">
               <b className="text-[15px]">{selecionado.nome}</b>
+              {fotoProxima && (
+                <a
+                  href={fotoProxima.pagina}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-xs text-azul underline"
+                >
+                  Foto próxima · {fotoProxima.autor} · {fotoProxima.licenca}
+                </a>
+              )}
               {selecionado.endereco && (
                 <span className="text-xs text-mudo">
                   {selecionado.endereco}
