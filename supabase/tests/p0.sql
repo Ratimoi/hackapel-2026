@@ -1177,5 +1177,72 @@ begin
 end;
 $$;
 
+-- Fotos (DEC-12): remoção pela Defesa Civil e fila de arquivos a apagar.
+do $$
+declare
+  dc constant uuid := '00000000-0000-0000-0000-0000000000d1';
+  v1 constant uuid := '00000000-0000-0000-0000-0000000000b2';
+  l_a uuid; l_b uuid; l_c uuid; n integer;
+begin
+  execute 'reset role';
+  insert into public.locais (tipo, nome, endereco, lat, lng, foto_path, autor_nome, origem) values
+    ('ponto_coleta', 'Foto A DEC12', 'Rua A', -31.7, -52.3, 'u1/a.jpg', 't', 'simulado'),
+    ('alojamento', 'Foto B DEC12', 'Rua B, Centro', -31.7, -52.3, 'u1/b.jpg', 't', 'simulado'),
+    ('ponto_coleta', 'Foto C DEC12', 'Rua C', -31.7, -52.3, 'u1/c.jpg', 't', 'simulado');
+  select id into l_a from public.locais where nome = 'Foto A DEC12';
+  select id into l_b from public.locais where nome = 'Foto B DEC12';
+  select id into l_c from public.locais where nome = 'Foto C DEC12';
+
+  perform set_config('request.jwt.claims', json_build_object('sub', v1, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  begin
+    perform public.remover_foto_local(l_a, 'foto com rosto identificável');
+    raise exception 'FALHA: DEC-12 doador removeu foto';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  begin
+    perform * from public.fotos_a_apagar();
+    raise exception 'FALHA: DEC-12 doador viu a fila de fotos';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', dc, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  begin
+    perform public.remover_foto_local(l_a, 'curto');
+    raise exception 'FALHA: DEC-12 remoção sem motivo aceita';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  perform public.remover_foto_local(l_a, 'foto com rosto identificável');
+  begin
+    perform public.remover_foto_local(l_a, 'foto com rosto identificável');
+    raise exception 'FALHA: DEC-12 removeu foto que já não existe';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  -- remover o local apaga a foto (alojamento vai para o bucket privado)
+  perform public.alterar_status_local(l_b, 'removido');
+  execute 'reset role';
+  if exists (select 1 from public.locais where id in (l_a, l_b) and foto_path is not null) then
+    raise exception 'FALHA: DEC-12 o local ficou com a foto';
+  end if;
+  if (select bucket from private.fotos_a_apagar where caminho = 'u1/b.jpg') <> 'fotos-privadas' then
+    raise exception 'FALHA: DEC-12 foto de alojamento deveria estar no bucket privado';
+  end if;
+  if (select bucket from private.fotos_a_apagar where caminho = 'u1/a.jpg') <> 'locais-fotos' then
+    raise exception 'FALHA: DEC-12 foto de ponto de coleta deveria estar no bucket público';
+  end if;
+  if not exists (select 1 from public.auditoria where acao = 'remover_foto' and entidade_id = l_a) then
+    raise exception 'FALHA: DEC-12 remoção sem auditoria';
+  end if;
+
+  -- a fila é só da Defesa Civil e se esvazia ao confirmar
+  perform set_config('request.jwt.claims', json_build_object('sub', dc, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  select count(*) into n from public.fotos_a_apagar() where r_caminho in ('u1/a.jpg', 'u1/b.jpg');
+  if n <> 2 then raise exception 'FALHA: DEC-12 fila deveria ter 2 fotos (tem %)', n; end if;
+  perform public.fotos_apagadas(array['u1/a.jpg', 'u1/b.jpg']);
+  select count(*) into n from public.fotos_a_apagar() where r_caminho in ('u1/a.jpg', 'u1/b.jpg');
+  if n <> 0 then raise exception 'FALHA: DEC-12 fila não esvaziou'; end if;
+  execute 'reset role';
+end;
+$$;
+
 select 'testes P0 ok' as resultado;
 rollback;

@@ -206,7 +206,7 @@ Os passos 5 a 7 entram se o P1 estiver estável.
 
 ### Pendências conhecidas (núcleo P0)
 
-- Fotos: aplicar a DEC-12 (aviso e confirmação na tela e metadados removidos, Felipe; fotos de alojamento privadas, remoção pela Defesa Civil e apagar a foto junto com o local, Ramiro).
+- Fotos (DEC-12): banco feito (bucket privado `fotos-privadas` para alojamento e confirmações, `remover_foto_local`, fila `fotos_a_apagar`/`fotos_apagadas`, foto apagada com o local). Falta, no app (Felipe): aviso e confirmação na tela, metadados removidos no navegador, enviar alojamento e confirmação para `fotos-privadas`, URL assinada na leitura, ação da Defesa Civil de remover foto e drenar a fila apagando pela API do Storage.
 - Falta `not-found.tsx` e `error.tsx` em português (hoje aparece a tela padrão do Next) e o toque dos filtros da tela inicial é menor que 44 px.
 - Cadastro de informante (CPF) existe só no banco ([RFC-CPF](RFC-CPF.md)); falta a tela de cadastro e a de verificação pela Defesa Civil. O CPF é autodeclarado: a conferência do documento é humana.
 
