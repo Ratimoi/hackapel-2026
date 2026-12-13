@@ -100,7 +100,7 @@ async function Reservar({
             </div>
           </div>
 
-          <p className="rounded-[18px] bg-amarelo-claro px-3.5 py-3 text-[12.5px] leading-snug text-[#5c4400]">
+          <p className="rounded-[18px] bg-amarelo-claro px-3.5 py-3 text-[12.5px] leading-snug text-amarelo-escuro">
             Este pedido expira em{" "}
             <b>{rotuloExpira(n.validade, agora).replace("Expira em ", "")}</b> (
             {dataCurta(n.validade)}). Entregue dentro desse prazo.

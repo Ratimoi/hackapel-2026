@@ -81,7 +81,7 @@ export async function Nav() {
               {iniciais(user.email)}
             </Link>
             <form action={logout}>
-              <button className="min-h-9 rounded-full px-2.5 text-[13px] font-medium text-[#555b62] hover:bg-white/60 sm:px-3">
+              <button className="min-h-9 rounded-full px-2.5 text-[13px] font-medium text-mudo hover:bg-white/60 sm:px-3">
                 Sair
               </button>
             </form>

@@ -124,7 +124,7 @@ async function Detalhe({ id }: { id: string }) {
             <span className="flex flex-wrap items-center gap-1.5">
               <Selo selo={local.selo} />
               {local.status !== "ativo" && (
-                <span className="rounded-full bg-laranja-claro px-2.5 py-0.5 text-[11px] font-semibold text-[#8a4a05]">
+                <span className="rounded-full bg-laranja-claro px-2.5 py-0.5 text-[11px] font-semibold text-laranja-escuro">
                   Local {local.status}
                 </span>
               )}
@@ -247,7 +247,7 @@ async function Detalhe({ id }: { id: string }) {
                   </Link>
                 )}
                 {coordena && n.travado_pela_dc && papel !== "defesa_civil" && (
-                  <p className="rounded-[14px] bg-[#fff4d6] px-3 py-2 text-[12.5px] font-semibold text-[#6b4e00]">
+                  <p className="rounded-[14px] bg-amarelo-claro px-3 py-2 text-[12.5px] font-semibold text-amarelo-escuro">
                     Pausado pela Defesa Civil. Só ela pode retomar este pedido.
                   </p>
                 )}
@@ -289,7 +289,7 @@ async function Detalhe({ id }: { id: string }) {
                 <b className="text-texto">Já temos o suficiente</b> · {n.item} (
                 {n.entregue} de {n.meta})
               </span>
-              <span className="rounded-full bg-verde-claro px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap text-[#0a6b46]">
+              <span className="rounded-full bg-verde-claro px-2.5 py-0.5 text-[11px] font-semibold whitespace-nowrap text-verde-escuro">
                 Meta atingida
               </span>
             </div>
