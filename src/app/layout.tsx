@@ -10,7 +10,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Pelotas Resiliente",
+  title: "AjudaAI",
   description: "Para onde ir, o que fazer e como ajudar quem foi atingido.",
 };
 

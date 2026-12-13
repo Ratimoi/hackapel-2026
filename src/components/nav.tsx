@@ -28,19 +28,10 @@ export async function Nav() {
     <header className="pointer-events-none absolute inset-x-0 top-0 z-[1100] flex flex-wrap items-center justify-between gap-3 px-5 py-4">
       <Link
         href="/"
-        className="pointer-events-auto flex items-center gap-2 text-[17px] font-bold"
+        aria-label="AjudaAI"
+        className="pointer-events-auto inline-flex items-center"
       >
-        <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24">
-          <rect width="24" height="24" rx="7" fill="#0F6FDB" />
-          <path
-            d="M5 10c2-2 3 2 5 0s3 2 5 0 3-1 4 0M5 15c2-2 3 2 5 0s3 2 5 0 3-1 4 0"
-            fill="none"
-            stroke="#fff"
-            strokeWidth="1.9"
-            strokeLinecap="round"
-          />
-        </svg>
-        Pelotas Resiliente
+        <span aria-hidden="true" className="marca-ajudaai w-32 sm:w-36" />
       </Link>
 
       <NavLinks itens={itens} />
