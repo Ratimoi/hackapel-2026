@@ -50,7 +50,7 @@ export const inputCls =
 export const botaoCls =
   "acao-elevada inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-azul px-5 text-[14.5px] font-semibold text-white hover:bg-azul-escuro disabled:opacity-50";
 export const botaoSecCls =
-  "acao-elevada inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-laranja-claro px-5 text-[14.5px] font-semibold text-laranja-escuro ring-1 ring-laranja/35 ring-inset hover:bg-laranja-escuro hover:text-white disabled:opacity-50";
+  "acao-elevada inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-white px-5 text-[14.5px] font-semibold text-tinta shadow-[0_1px_4px_rgba(30,45,70,.14)] disabled:opacity-50";
 export const cartaoCls =
   "rounded-[16px] bg-white p-3.5 shadow-[0_2px_10px_rgba(30,45,70,.07)]";
 

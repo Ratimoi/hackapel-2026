@@ -244,7 +244,7 @@ export function InicioMapa({
           type="button"
           onClick={() => setAssistenteAberto(true)}
           aria-expanded={assistenteAberto}
-          className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-laranja-claro px-4 text-[13px] font-semibold text-laranja-escuro ring-1 ring-laranja/35 ring-inset hover:bg-laranja-escuro hover:text-white"
+          className="flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-4 text-[13px] font-semibold text-azul shadow-[0_1px_4px_rgba(30,45,70,.14)]"
         >
           Como posso ajudar?
         </button>

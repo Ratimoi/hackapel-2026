@@ -75,7 +75,7 @@ export function NavLinks({ itens }: { itens: ItemNav[] }) {
             aria-current={ativo ? "page" : undefined}
             className={
               ativo
-                ? `acao-elevada ${base} bg-laranja-claro font-semibold text-laranja-escuro shadow-[0_2px_8px_rgba(30,45,70,.12)]`
+                ? `acao-elevada ${base} bg-white font-semibold text-tinta shadow-[0_2px_8px_rgba(30,45,70,.12)]`
                 : `acao-elevada ${base} font-medium text-mudo hover:bg-white/60`
             }
           >
