@@ -6,17 +6,17 @@ Dono: Arthur (produto). Tempos, falas, regras do que pode ser dito e o ensaio (V
 
 Só mostramos funcionando o que está rodando no dia. O resto é dito como **próximo passo**, nunca como pronto (DEC-02, RF-09).
 
-| Pode dizer "funciona"                                                       | Só como "próximo passo" ou "simulado"                                                                 |
-| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Assistente de IA na tela inicial; recusa remédio e Pix                      | LoRa: simulador em `/defesa/lora`, mostrar só depois de testado logado e sempre como **simulado**     |
-| Criar local com foto e abrir necessidade com meta e validade                | Funcionar sem internet (modo offline, RF-13)                                                          |
-| Mapa e lista só com o que falta, urgentes primeiro                          | Vagas de voluntário e check-in (RF-10): tela pronta, mostrar só depois de testar inscrição e check-in |
-| Reserva com QR e código de 6 dígitos (testado a 375 px)                     | Panorama da IA para a Defesa Civil (RF-15): mostrar só depois de testar logado                        |
-| Confirmação pelo leitor de QR ou pelo código; meta fecha sozinha            | "Confirmado pela comunidade" (RF-11): banco pronto, tela ainda não                                    |
-| Defesa Civil pausa qualquer item, com registro de quem fez                  | Endereço de afetado escondido (RF-18): banco pronto, conferir telas e assistente antes de afirmar     |
-| Informante cadastrado com CPF protegido; medicamento só para a Defesa Civil | Integração com a COINPEL                                                                              |
-| Painel público de transparência, sem login e sem dados pessoais             | "Basta nome e telefone para doar": hoje a reserva exige conta                                         |
-| Todo dado de demonstração aparece como **Simulado · dado de demonstração**  |                                                                                                       |
+| Pode dizer "funciona"                                                                                                                    | Só como "próximo passo" ou "simulado"                                                                 |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Assistente de IA na tela inicial; recusa remédio e Pix                                                                                   | LoRa: simulador em `/defesa/lora`, mostrar só depois de testado logado e sempre como **simulado**     |
+| Criar local com foto e abrir necessidade com meta e validade                                                                             | Funcionar sem internet (modo offline, RF-13)                                                          |
+| Mapa e lista só com o que falta, urgentes primeiro, com a justificativa da prioridade em cada cartão (pesos de demonstração, só explica) | Vagas de voluntário e check-in (RF-10): tela pronta, mostrar só depois de testar inscrição e check-in |
+| Reserva com QR e código de 6 dígitos (testado a 375 px)                                                                                  | Panorama da IA para a Defesa Civil (RF-15): mostrar só depois de testar logado                        |
+| Confirmação pelo leitor de QR ou pelo código; meta fecha sozinha                                                                         | "Confirmado pela comunidade" (RF-11): banco pronto, tela ainda não                                    |
+| Defesa Civil pausa qualquer item, com registro de quem fez                                                                               | Endereço de afetado escondido (RF-18): banco pronto, conferir telas e assistente antes de afirmar     |
+| Informante cadastrado com CPF protegido; medicamento só para a Defesa Civil                                                              | Integração com a COINPEL                                                                              |
+| Painel público de transparência, sem login e sem dados pessoais                                                                          | "Basta nome e telefone para doar": hoje a reserva exige conta                                         |
+| Todo dado de demonstração aparece como **Simulado · dado de demonstração**                                                               |                                                                                                       |
 
 Antes do pitch, o dono de cada área confirma se algum item da coluna da direita passou para a esquerda.
 
@@ -62,6 +62,7 @@ O chat do assistente (RF-17) abre a demonstração: Camila pergunta "como posso 
 2. **Reserva com QR:** ninguém leva o que já foi garantido.
 3. **Confiança sem burocracia:** informante identificado, foto obrigatória, Defesa Civil com a palavra final.
 4. **Medicamento protegido:** só a Defesa Civil vê, imposto pelo banco e não só pela tela.
+5. **Prioridade explicável:** cada pedido diz por que está na frente (urgência, quanto falta, prazo). É um apoio à decisão com pesos de demonstração; quem decide é a coordenação.
 
 ### 5. Próximos passos (30 s)
 
@@ -82,11 +83,13 @@ Tudo marcado como **simulado** (RF-09, DEC-09), resetado antes do pitch. Lista c
 - Abas já logadas com as três contas; o seed resetado minutos antes.
 - Mapa fora: usar a lista, que mostra o mesmo conteúdo.
 - Internet fora: hotspot de um celular; se não der, o vídeo.
+- Servidor lento: o Render grátis dorme depois de 15 min parado e a primeira visita leva cerca de 50 s. Abrir o site 5 min antes e de novo logo antes de subir ao palco.
 
 ## Checklist do dia
 
 - [ ] Coluna da direita da "Regra de ouro" revisada com os donos de área.
 - [ ] Seed resetado e contas testadas.
+- [ ] Site do Render acordado (abrir `https://hackapel-2026.onrender.com` minutos antes).
 - [ ] Ensaio cronometrado com quem vai falar (meta: 4 min 45 s).
 - [ ] Vídeo de reserva gravado.
 - [ ] Números do bloco 1 com fonte, ou retirados.
