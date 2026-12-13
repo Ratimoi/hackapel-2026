@@ -26,6 +26,11 @@ export type LocalEntrada = {
   status: string;
   origem: string;
   necessidades: NecessidadeEntrada[];
+  /**
+   * true quando `endereco`, `lat` e `lng` são só o valor público da DEC-14 (bairro ou rua
+   * sem número), por falta do endereço real. Serve para zonas, não para achar duplicados.
+   */
+  aproximado?: boolean;
 };
 
 export type Sinal = {
