@@ -260,15 +260,15 @@ Tudo é TypeScript (`strict`); sem `.js`/`.jsx`, exceto configs. Por domínio: `
 
 ### Situação do P1 (2026-12-12, depois de #54 a #62)
 
-| Req   | Situação           | O que falta                                                                                                                                  |
-| ----- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| RF-10 | Só banco           | Telas de tarefas, inscrição e check-in (RPCs prontas no #62)                                                                                 |
-| RF-11 | Parcial            | Selos existem e a Defesa Civil altera; regra da comunidade decidida (DEC-11): falta a RPC de confirmação (Ramiro) e o fluxo na tela (Felipe) |
-| RF-12 | Coberto            | `/transparencia` é rota pública (conferido num navegador a 375 px, sem login)                                                                |
-| RF-13 | Não iniciado       | PWA offline, fila e sincronização                                                                                                            |
-| RF-14 | Coberto (simulado) | Tela `/defesa/lora` (#67) sobre o interpretador e as RPCs `lora_*` (#65); falta percorrer logado como Defesa Civil num navegador             |
-| RF-15 | Coberto            | Panorama e sinais (#55), gravação dos sinais (#63) e o panorama montado na `/defesa`; falta ver logado como Defesa Civil                     |
-| RF-16 | Só banco           | Telas de entrada avulsa e confirmação em lote (RPCs prontas no #62)                                                                          |
+| Req   | Situação           | O que falta                                                                                                                                                                                                                                                                          |
+| ----- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| RF-10 | Só banco           | Telas de tarefas, inscrição e check-in (RPCs prontas no #62)                                                                                                                                                                                                                         |
+| RF-11 | Parcial            | Regra decidida (DEC-11) e RPC `confirmar_local_comunidade(local, lat, lng, foto)` pronta no banco (300 m, foto, auditoria, sem rebaixar); falta o fluxo na tela (Felipe): pedir a localização, tirar a foto na hora, enviar para `fotos-privadas` na pasta do usuário e chamar a RPC |
+| RF-12 | Coberto            | `/transparencia` é rota pública (conferido num navegador a 375 px, sem login)                                                                                                                                                                                                        |
+| RF-13 | Não iniciado       | PWA offline, fila e sincronização                                                                                                                                                                                                                                                    |
+| RF-14 | Coberto (simulado) | Tela `/defesa/lora` (#67) sobre o interpretador e as RPCs `lora_*` (#65); falta percorrer logado como Defesa Civil num navegador                                                                                                                                                     |
+| RF-15 | Coberto            | Panorama e sinais (#55), gravação dos sinais (#63) e o panorama montado na `/defesa`; falta ver logado como Defesa Civil                                                                                                                                                             |
+| RF-16 | Só banco           | Telas de entrada avulsa e confirmação em lote (RPCs prontas no #62)                                                                                                                                                                                                                  |
 
 ### Fases
 
