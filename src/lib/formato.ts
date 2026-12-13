@@ -1,6 +1,6 @@
 const FUSO = "America/Sao_Paulo";
 
-/** Data e hora no fuso de Pelotas (o servidor da Vercel roda em UTC). */
+/** Data e hora no fuso de Pelotas (o servidor roda em UTC). */
 export function dataHora(valor: string | Date) {
   return new Date(valor).toLocaleString("pt-BR", {
     timeZone: FUSO,
