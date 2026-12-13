@@ -123,11 +123,26 @@ body {
   z-index: 1000;
 }
 
-:where(button, [role="button"]):not(:disabled, [aria-disabled="true"]) {
+:where(
+  button,
+  [role="button"],
+  [role="switch"],
+  a[href],
+  summary,
+  input:is([type="button"], [type="submit"], [type="reset"], [type="image"])
+):not(:disabled, [aria-disabled="true"]),
+input[type="file"]:not(
+    :disabled,
+    [aria-disabled="true"]
+  )::file-selector-button {
   cursor: pointer;
 }
 
-:where(button, [role="button"]):is(:disabled, [aria-disabled="true"]) {
+:where(button, input, a, summary, [role="button"], [role="switch"]):is(
+  :disabled,
+  [aria-disabled="true"]
+),
+input[type="file"]:is(:disabled, [aria-disabled="true"])::file-selector-button {
   cursor: default;
 }
 

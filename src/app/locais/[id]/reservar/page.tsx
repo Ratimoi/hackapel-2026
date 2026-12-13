@@ -5,7 +5,7 @@ import { FormReservarItem } from "./form";
 import { Icone, Selo } from "@/components/local-ui";
 import { getPerfil } from "@/lib/perfil";
 import { createClient } from "@/lib/supabase/server";
-import { dataCurta, rotuloExpira } from "@/lib/formato";
+import { inicialMaiuscula, dataCurta, rotuloExpira } from "@/lib/formato";
 
 // Fora do componente: a hora atual muda a cada requisição (a página é dinâmica).
 const agoraMs = () => Date.now();
@@ -65,8 +65,12 @@ async function Reservar({
           <div className="flex items-center gap-3">
             <Icone tipo={local.tipo} tamanho="lg" />
             <div className="flex min-w-0 flex-col gap-1.5">
-              <h1 className="text-[22px] leading-tight font-bold">{n.item}</h1>
-              <span className="text-xs text-mudo">{local.nome}</span>
+              <h1 className="text-[22px] leading-tight font-bold">
+                {inicialMaiuscula(n.item)}
+              </h1>
+              <span className="text-xs text-mudo">
+                {inicialMaiuscula(local.nome)}
+              </span>
               <span>
                 <Selo selo={local.selo} />
               </span>
@@ -96,7 +100,7 @@ async function Reservar({
             </div>
             <div className="mt-1.5 flex justify-between text-[11.5px] text-mudo">
               <span>Barra escura: entregue · clara: reservado</span>
-              <span>faltam {saldo}</span>
+              <span>Faltam {saldo}</span>
             </div>
           </div>
 

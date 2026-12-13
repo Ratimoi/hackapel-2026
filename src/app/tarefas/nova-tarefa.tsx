@@ -1,5 +1,6 @@
 "use client";
 
+import { inicialMaiuscula } from "@/lib/formato";
 import { useActionState } from "react";
 import { criarTarefa } from "./actions";
 import { Aviso, Campo, botaoCls, cartaoCls, inputCls } from "@/components/ui";
@@ -21,7 +22,7 @@ export function NovaTarefa({
         <select name="local" required className={inputCls}>
           {locais.map((l) => (
             <option key={l.id} value={l.id}>
-              {l.nome}
+              {inicialMaiuscula(l.nome)}
             </option>
           ))}
         </select>

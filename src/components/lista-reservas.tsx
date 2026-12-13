@@ -1,5 +1,6 @@
 "use client";
 
+import { inicialMaiuscula } from "@/lib/formato";
 import Link from "next/link";
 import { useState } from "react";
 import { Icone } from "./local-ui";
@@ -68,7 +69,7 @@ function Tabela({ linhas }: { linhas: ReservaTela[] }) {
                   {r.quantidade} × {r.item}
                 </Link>
               </td>
-              <td className="px-3 py-2.5">{r.localNome}</td>
+              <td className="px-3 py-2.5">{inicialMaiuscula(r.localNome)}</td>
               <td className="px-3 py-2.5">{r.quando}</td>
               <td className="px-3 py-2.5">
                 <Tag status={r.status} />
@@ -131,7 +132,7 @@ export function ListaReservas({ reservas }: { reservas: ReservaTela[] }) {
                     <Tag status={r.status} />
                   </span>
                   <span className="text-xs text-mudo">
-                    {r.localNome}
+                    {inicialMaiuscula(r.localNome)}
                     {r.entregarAte && ` · entregar até ${r.entregarAte}`}
                   </span>
                   <span className="flex items-center justify-between">

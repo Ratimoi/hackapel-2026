@@ -1,5 +1,6 @@
 "use client";
 
+import { inicialMaiuscula } from "@/lib/formato";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Icone, Selo } from "./local-ui";
@@ -149,9 +150,9 @@ export function ListaFalta({
                       <span className="flex min-w-0 items-center gap-2.5">
                         <Icone tipo={p.localTipo} tamanho="sm" />
                         <span className="flex min-w-0 flex-col">
-                          <b className="text-sm">{p.item}</b>
+                          <b className="text-sm">{inicialMaiuscula(p.item)}</b>
                           <span className="text-[11.5px] text-mudo">
-                            {p.localNome}
+                            {inicialMaiuscula(p.localNome)}
                             {p.distanciaKm !== null &&
                               ` · ${km(p.distanciaKm)}`}
                           </span>
@@ -164,7 +165,7 @@ export function ListaFalta({
                         <span>
                           {p.entregue} de {p.meta}
                         </span>
-                        <span>faltam {p.saldo}</span>
+                        <span>Faltam {p.saldo}</span>
                       </span>
                       <span
                         role="progressbar"

@@ -1,3 +1,4 @@
+import { inicialMaiuscula } from "@/lib/formato";
 import {
   AcessoNegado,
   panoramaDefesaCivil,
@@ -76,24 +77,25 @@ export async function PanoramaIA() {
                     {z.criticos.length ? (
                       <details>
                         <summary className="flex min-h-11 cursor-pointer flex-wrap items-center gap-1.5 font-medium">
-                          {nomeZona(z.nome)}
+                          {inicialMaiuscula(nomeZona(z.nome))}
                           {z.simulado && (
-                            <Pilula tom="laranja">simulado</Pilula>
+                            <Pilula tom="laranja">Simulado</Pilula>
                           )}
                         </summary>
                         <p className="mt-1 text-xs text-mudo">Mais urgente:</p>
                         <ul className="mb-1 list-disc pl-4 text-xs text-texto">
                           {z.criticos.map((c) => (
                             <li key={`${c.item}-${c.local}`}>
-                              {c.item}: faltam {c.falta} · {nomeZona(c.local)}
+                              {inicialMaiuscula(c.item)}: faltam {c.falta} ·{" "}
+                              {nomeZona(c.local)}
                             </li>
                           ))}
                         </ul>
                       </details>
                     ) : (
                       <span className="flex min-h-11 flex-wrap items-center gap-1.5">
-                        {nomeZona(z.nome)}
-                        {z.simulado && <Pilula tom="laranja">simulado</Pilula>}
+                        {inicialMaiuscula(nomeZona(z.nome))}
+                        {z.simulado && <Pilula tom="laranja">Simulado</Pilula>}
                       </span>
                     )}
                   </td>

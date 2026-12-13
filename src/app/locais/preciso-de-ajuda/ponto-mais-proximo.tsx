@@ -1,5 +1,6 @@
 "use client";
 
+import { inicialMaiuscula } from "@/lib/formato";
 import Link from "next/link";
 import { useState } from "react";
 import { botaoCls, botaoSecCls, cartaoCls } from "@/components/ui";
@@ -89,7 +90,7 @@ export function PontoMaisProximo() {
           <p className="text-[15px] text-tinta">
             Você pode retirar o que precisa no ponto de coleta mais próximo:{" "}
             <b>
-              {maisPerto.r_nome} · {maisPerto.r_endereco} · a{" "}
+              {inicialMaiuscula(maisPerto.r_nome)} · {maisPerto.r_endereco} · a{" "}
               {distancia(maisPerto.r_distancia_km)}
             </b>
             .
@@ -120,7 +121,9 @@ export function PontoMaisProximo() {
                 href={`/locais/${o.r_local}`}
                 className={`${cartaoCls} flex min-h-11 flex-col gap-0.5 px-4 py-3`}
               >
-                <span className="font-semibold text-tinta">{o.r_nome}</span>
+                <span className="font-semibold text-tinta">
+                  {inicialMaiuscula(o.r_nome)}
+                </span>
                 <span className="text-sm text-mudo">
                   {o.r_endereco} · a {distancia(o.r_distancia_km)}
                 </span>

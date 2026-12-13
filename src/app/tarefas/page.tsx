@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { cancelarInscricao, inscrever } from "./actions";
 import { NovaTarefa } from "./nova-tarefa";
 import { Pagina, Pilula, Vazio, botaoCls, botaoSecCls } from "@/components/ui";
-import { dataHora } from "@/lib/formato";
+import { inicialMaiuscula, dataHora } from "@/lib/formato";
 import { rotuloOrigem } from "@/lib/rotulos";
 import { getPerfil } from "@/lib/perfil";
 import { createClient } from "@/lib/supabase/server";
@@ -63,7 +63,7 @@ async function Conteudo() {
               <div className="flex-1 space-y-4 p-5 sm:p-6">
                 <header className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                   <h2 className="min-w-0 text-xl leading-tight font-bold tracking-tight wrap-anywhere text-tinta">
-                    {t.titulo}
+                    {inicialMaiuscula(t.titulo)}
                   </h2>
                   {t.origem !== "real" && <Pilula>{rotuloOrigem(t)}</Pilula>}
                 </header>
@@ -71,7 +71,7 @@ async function Conteudo() {
                   <div>
                     <dt className="text-xs font-medium text-mudo">Local</dt>
                     <dd className="mt-0.5 font-medium wrap-anywhere text-tinta">
-                      {t.local?.nome ?? "Local não informado"}
+                      {inicialMaiuscula(t.local?.nome ?? "Local não informado")}
                     </dd>
                   </div>
                   <div>

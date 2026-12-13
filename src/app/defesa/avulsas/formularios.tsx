@@ -1,5 +1,6 @@
 "use client";
 
+import { inicialMaiuscula } from "@/lib/formato";
 import { useActionState } from "react";
 import { confirmarLote, registrarAvulsa } from "./actions";
 import { Aviso, Campo, botaoCls, cartaoCls, inputCls } from "@/components/ui";
@@ -20,7 +21,7 @@ export function NovaAvulsa({ pedidos }: { pedidos: Pedido[] }) {
         <select name="necessidade" required className={inputCls}>
           {pedidos.map((p) => (
             <option key={p.id} value={p.id}>
-              {p.rotulo}
+              {inicialMaiuscula(p.rotulo)}
             </option>
           ))}
         </select>
