@@ -7,6 +7,7 @@ import {
   montarPanorama,
   textoPorRegras,
 } from "./panorama";
+import { comEnderecoReal } from "./endereco-real";
 import { detectarSinais, semelhanca } from "./sinais";
 import type { LocalEntrada, NecessidadeEntrada } from "./tipos";
 
@@ -211,5 +212,91 @@ describe("panorama por zona", () => {
     const r = await gerarPanorama([], gerar, AGORA);
     expect(gerar).not.toHaveBeenCalled();
     expect(r.explicacao).toBe("Nenhum local ativo no momento.");
+  });
+});
+
+describe("endereço real da DEC-14 (Defesa Civil)", () => {
+  // Alojamento e área do mesmo bairro: na tabela pública, mesmo ponto e mesmo texto.
+  const publicos = [
+    local("aloj", "Escola do Laranjal", laranjal.lat, laranjal.lng, [], {
+      tipo: "alojamento",
+      endereco: "Laranjal",
+    }),
+    local("area", "Avenida do Laranjal", laranjal.lat, laranjal.lng, [], {
+      tipo: "area_recuperacao",
+      endereco: "Laranjal",
+    }),
+  ];
+
+  it("com os valores públicos, acusaria duplicado a 0 m", () => {
+    expect(detectarSinais(publicos)).toHaveLength(1);
+  });
+
+  it("com o endereço real, não acusa locais distantes", () => {
+    const reais = new Map([
+      [
+        "aloj",
+        { r_endereco: "Rua A, 10, Laranjal", r_lat: -31.77, r_lng: -52.23 },
+      ],
+      [
+        "area",
+        { r_endereco: "Av. B, Laranjal", r_lat: -31.78, r_lng: -52.215 },
+      ],
+    ]);
+    expect(detectarSinais(comEnderecoReal(publicos, reais))).toEqual([]);
+  });
+
+  it("sem o endereço real, não compara distância nem endereço aproximados", () => {
+    const locais = comEnderecoReal(publicos, new Map());
+    expect(locais.every((l) => l.aproximado)).toBe(true);
+    expect(detectarSinais(locais)).toEqual([]);
+  });
+
+  it("ainda acha duplicado de verdade pelo endereço real", () => {
+    const mesmo = {
+      r_endereco: "Rua A, 10, Laranjal",
+      r_lat: -31.77,
+      r_lng: -52.23,
+    };
+    const sinais = detectarSinais(
+      comEnderecoReal(
+        [
+          { ...publicos[0], nome: "Escola do Laranjal" },
+          {
+            ...publicos[1],
+            id: "aloj2",
+            nome: "Escola Laranjal",
+            tipo: "alojamento",
+          },
+        ],
+        new Map([
+          ["aloj", mesmo],
+          ["aloj2", mesmo],
+        ]),
+      ),
+    );
+    expect(sinais).toHaveLength(1);
+  });
+
+  it("ponto de coleta continua com o endereço público, que já é o completo", () => {
+    const ponto = local("p", "Ginásio", centro.lat, centro.lng);
+    expect(comEnderecoReal([ponto], new Map())[0]).toEqual(ponto);
+  });
+
+  it("a instrução da IA não leva o endereço real", () => {
+    const reais = new Map([
+      [
+        "aloj",
+        { r_endereco: "Rua A, 10, Laranjal", r_lat: -31.77, r_lng: -52.23 },
+      ],
+      [
+        "area",
+        { r_endereco: "Av. B, Laranjal", r_lat: -31.78, r_lng: -52.215 },
+      ],
+    ]);
+    const instrucao = montarInstrucaoPanorama(
+      montarPanorama(comEnderecoReal(publicos, reais), AGORA),
+    );
+    expect(instrucao).not.toMatch(/Rua A|Av\. B|-31\.77/);
   });
 });

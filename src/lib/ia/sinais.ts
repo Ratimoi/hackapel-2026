@@ -54,6 +54,7 @@ const VEZES_A_MEDIANA = 5;
 const META_MUITO_ALTA = 1000;
 
 function coordenada(l: LocalEntrada) {
+  if (l.aproximado) return null;
   return l.lat !== null && l.lng !== null ? { lat: l.lat, lng: l.lng } : null;
 }
 
@@ -68,6 +69,8 @@ function duplicados(locais: LocalEntrada[]): Sinal[] {
       const cb = coordenada(b);
       const dist = ca && cb ? distanciaMetros(ca, cb) : null;
       const mesmoEndereco =
+        !a.aproximado &&
+        !b.aproximado &&
         !!a.endereco &&
         !!b.endereco &&
         normalizar(a.endereco) === normalizar(b.endereco);
