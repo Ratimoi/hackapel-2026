@@ -127,3 +127,39 @@ export async function criarLocal(
   revalidatePath("/locais", "layout");
   redirect(`/locais/${data}`);
 }
+
+/**
+ * RF-11 / DEC-11: informante ou coordenador, no local, confirma com foto.
+ * Todas as regras (papel, autor, 300 m, foto na própria pasta) ficam na RPC.
+ */
+export async function confirmarComunidade(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const supabase = await usuarioOuLogin();
+  const local = String(formData.get("local"));
+  const lat = Number(formData.get("lat"));
+  const lng = Number(formData.get("lng"));
+  if (!Number.isFinite(lat) || !Number.isFinite(lng))
+    return {
+      error:
+        "Precisamos da sua localização para confirmar que você está no local.",
+    };
+
+  const { data, error } = await supabase.rpc("confirmar_local_comunidade", {
+    p_local: local,
+    p_lat: lat,
+    p_lng: lng,
+    p_foto_path: String(formData.get("foto_path") ?? ""),
+  });
+  if (error) return { error: mensagemErro(error) };
+
+  revalidatePath(`/locais/${local}`);
+  revalidatePath("/locais", "layout");
+  return {
+    message:
+      data === "comunidade"
+        ? "Obrigado! O local agora aparece como Confirmado pela comunidade."
+        : "Este local já estava confirmado.",
+  };
+}
