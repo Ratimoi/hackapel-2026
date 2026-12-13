@@ -29,6 +29,16 @@ export async function TelaFalta({
   const pedidos: PedidoTela[] = (ativas ?? []).flatMap((a) => {
     const local = porId.get(a.local_id);
     if (!local) return [];
+    const prio = calcularPrioridade(
+      {
+        urgente: a.urgente,
+        meta: a.meta_total,
+        entregue: a.qtd_entregue,
+        reservado: a.qtd_reservada,
+        validadeMs: a.validade_em ? +new Date(a.validade_em) : null,
+      },
+      agora,
+    );
     return [
       {
         id: a.necessidade_id,
@@ -39,16 +49,8 @@ export async function TelaFalta({
         saldo: a.saldo,
         urgente: a.urgente,
         expira: rotuloExpira(a.validade_em, agora),
-        motivo: calcularPrioridade(
-          {
-            urgente: a.urgente,
-            meta: a.meta_total,
-            entregue: a.qtd_entregue,
-            reservado: a.qtd_reservada,
-            validadeMs: a.validade_em ? +new Date(a.validade_em) : null,
-          },
-          agora,
-        ).justificativa,
+        motivo: prio.justificativa,
+        nivel: prio.incompleta ? null : prio.nivel,
         distanciaKm: a.distancia_km,
         localId: local.id,
         localNome: local.nome,

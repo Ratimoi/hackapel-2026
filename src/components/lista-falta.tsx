@@ -17,6 +17,8 @@ export type PedidoTela = {
   expira: string;
   /** por que tem esta prioridade (só explica; a ordem vem do banco) */
   motivo: string;
+  /** null quando faltam dados */
+  nivel: "alta" | "media" | "baixa" | null;
   distanciaKm: number | null;
   localId: string;
   localNome: string;
@@ -179,6 +181,11 @@ export function ListaFalta({
                       </span>
                     </span>
                     <span className="text-[12px] leading-snug text-texto/80">
+                      {p.nivel && (
+                        <b className="mr-1.5 rounded-full bg-[#ecedef] px-2 py-0.5 text-[11px] uppercase">
+                          Prioridade {p.nivel === "media" ? "média" : p.nivel}
+                        </b>
+                      )}
                       {p.motivo}
                     </span>
                     <span className="flex items-center justify-between">
