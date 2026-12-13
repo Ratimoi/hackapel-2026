@@ -1,5 +1,12 @@
 const FUSO = "America/Sao_Paulo";
 
+/** Ajusta apenas a inicial do texto exibido, preservando siglas e nomes. */
+export function inicialMaiuscula(texto: string) {
+  return texto.replace(/^\s*\S/u, (inicio) =>
+    inicio.toLocaleUpperCase("pt-BR"),
+  );
+}
+
 /** Data e hora no fuso de Pelotas (o servidor roda em UTC). */
 export function dataHora(valor: string | Date) {
   return new Date(valor).toLocaleString("pt-BR", {

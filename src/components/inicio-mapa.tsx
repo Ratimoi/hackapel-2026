@@ -1,5 +1,6 @@
 "use client";
 
+import { inicialMaiuscula } from "@/lib/formato";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -195,7 +196,7 @@ export function InicioMapa({
         .filter((l) => l.lat !== null && l.lng !== null)
         .map((l) => ({
           id: l.id,
-          nome: l.nome,
+          nome: inicialMaiuscula(l.nome),
           tipo: l.tipo,
           fotoUrl: l.fotoUrl,
           lat: l.lat as number,
@@ -324,7 +325,7 @@ export function InicioMapa({
                   <Icone tipo={l.tipo} />
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-semibold">
-                      {l.nome}
+                      {inicialMaiuscula(l.nome)}
                     </span>
                     <span className="mt-0.5 block text-[11.5px] text-mudo">
                       {TIPO_LOCAL[l.tipo] ?? l.tipo}
@@ -351,7 +352,9 @@ export function InicioMapa({
               proxima={fotoProxima}
             />
             <div className="flex min-w-0 flex-col gap-1.5">
-              <b className="text-[15px]">{selecionado.nome}</b>
+              <b className="text-[15px]">
+                {inicialMaiuscula(selecionado.nome)}
+              </b>
               {selecionado.endereco && (
                 <span className="text-xs text-mudo">
                   {selecionado.endereco}
@@ -368,7 +371,7 @@ export function InicioMapa({
           {itemSel && (
             <div>
               <div className="mb-1.5 flex justify-between text-[13px] font-semibold">
-                <span>{itemSel.item}</span>
+                <span>{inicialMaiuscula(itemSel.item)}</span>
                 <span>
                   {itemSel.entregue} de {itemSel.meta}
                 </span>
@@ -390,7 +393,7 @@ export function InicioMapa({
               <div className="mt-1.5 flex justify-between text-[11.5px] text-mudo">
                 <span>{itemSel.reservado} reservados</span>
                 <span>
-                  faltam {Math.max(0, itemSel.meta - itemSel.entregue)}
+                  Faltam {Math.max(0, itemSel.meta - itemSel.entregue)}
                 </span>
               </div>
             </div>

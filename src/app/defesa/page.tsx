@@ -17,7 +17,7 @@ import {
   cartaoCls,
 } from "@/components/ui";
 import { PanoramaIA } from "@/components/panorama-ia";
-import { dataHora } from "@/lib/formato";
+import { inicialMaiuscula, dataHora } from "@/lib/formato";
 import { getPerfil } from "@/lib/perfil";
 import { rotuloOrigem, SELO, TIPO_LOCAL, tomOrigem } from "@/lib/rotulos";
 import { createClient } from "@/lib/supabase/server";
@@ -224,13 +224,13 @@ async function Painel() {
   // No celular tudo fica numa coluna; a partir de lg, verificação e histórico
   // vão para a lateral e os locais ocupam o resto em até duas colunas.
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:items-start">
+    <div className="grid gap-6 lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start">
       <aside className="flex flex-col gap-6 lg:sticky lg:top-[calc(var(--nav-h)+12px)]">
         <Pendentes />
         <div className="hidden lg:block">{ultimas}</div>
       </aside>
 
-      <section className="flex flex-col gap-3">
+      <section className="flex min-w-0 flex-col gap-4">
         <h2 className="text-lg font-bold text-tinta">
           Todos os locais{" "}
           <span className="text-sm font-medium text-mudo">
@@ -238,64 +238,79 @@ async function Painel() {
           </span>
         </h2>
         {!locais?.length && <Vazio titulo="Nenhum local cadastrado." />}
-        <div className="grid gap-3 xl:grid-cols-2 xl:items-start">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,23rem),1fr))] items-start gap-4 lg:gap-5">
           {(locais ?? []).map((l) => (
-            <article key={l.id} className={`${cartaoCls} p-4`}>
-              <p className="text-base font-semibold text-tinta">{l.nome}</p>
-              <p className="text-sm text-mudo">
-                {TIPO_LOCAL[l.tipo]} · por {l.autor_nome ?? "—"}
-              </p>
-              <div className="my-2 flex flex-wrap gap-1.5">
-                <Pilula tom={l.status === "ativo" ? "verde" : "vermelho"}>
-                  {l.status}
-                </Pilula>
-                <Pilula>{SELO[l.selo]}</Pilula>
-                <Pilula tom={tomOrigem(l)}>{rotuloOrigem(l)}</Pilula>
+            <article
+              key={l.id}
+              className={`${cartaoCls} flex min-w-0 flex-col gap-4 p-4 wrap-anywhere sm:p-5`}
+            >
+              <header className="space-y-2">
+                <h3 className="text-lg leading-tight font-bold text-tinta">
+                  {inicialMaiuscula(l.nome)}
+                </h3>
+                <p className="text-sm text-mudo">
+                  {TIPO_LOCAL[l.tipo]} · por {l.autor_nome ?? "—"}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  <Pilula tom={l.status === "ativo" ? "verde" : "vermelho"}>
+                    {inicialMaiuscula(l.status)}
+                  </Pilula>
+                  <Pilula>{SELO[l.selo]}</Pilula>
+                  <Pilula tom={tomOrigem(l)}>{rotuloOrigem(l)}</Pilula>
+                </div>
+              </header>
+              <div className="border-t border-linha pt-3">
+                <div className="flex flex-wrap gap-2">
+                  {l.status === "ativo" ? (
+                    <Acao
+                      action={alterarStatusLocal}
+                      id={l.id}
+                      status="pausado"
+                      rotulo={`Pausar local ${l.nome}`}
+                      pergunta={`Pausar "${l.nome}"? Ele some do mapa público na hora.`}
+                    >
+                      Pausar local
+                    </Acao>
+                  ) : (
+                    <Acao
+                      action={alterarStatusLocal}
+                      id={l.id}
+                      status="ativo"
+                      rotulo={`Reativar local ${l.nome}`}
+                    >
+                      Reativar local
+                    </Acao>
+                  )}
+                  {l.status !== "removido" && (
+                    <Acao
+                      action={alterarStatusLocal}
+                      id={l.id}
+                      status="removido"
+                      rotulo={`Remover local ${l.nome}`}
+                      pergunta={`Remover "${l.nome}"? Ele sai do mapa público e não volta pela tela.`}
+                    >
+                      Remover local
+                    </Acao>
+                  )}
+                </div>
+                <FormOrigem
+                  entidade="local"
+                  id={l.id}
+                  origem={l.origem}
+                  fonte={l.fonte}
+                />
               </div>
-              <div className="flex flex-wrap gap-2">
-                {l.status === "ativo" ? (
-                  <Acao
-                    action={alterarStatusLocal}
-                    id={l.id}
-                    status="pausado"
-                    rotulo={`Pausar local ${l.nome}`}
-                    pergunta={`Pausar "${l.nome}"? Ele some do mapa público na hora.`}
-                  >
-                    Pausar local
-                  </Acao>
-                ) : (
-                  <Acao
-                    action={alterarStatusLocal}
-                    id={l.id}
-                    status="ativo"
-                    rotulo={`Reativar local ${l.nome}`}
-                  >
-                    Reativar local
-                  </Acao>
-                )}
-                {l.status !== "removido" && (
-                  <Acao
-                    action={alterarStatusLocal}
-                    id={l.id}
-                    status="removido"
-                    rotulo={`Remover local ${l.nome}`}
-                    pergunta={`Remover "${l.nome}"? Ele sai do mapa público e não volta pela tela.`}
-                  >
-                    Remover local
-                  </Acao>
-                )}
-              </div>
-              <FormOrigem
-                entidade="local"
-                id={l.id}
-                origem={l.origem}
-                fonte={l.fonte}
-              />
-              <ul className="mt-3 flex flex-col gap-2">
+              <ul className="grid gap-3 empty:hidden">
                 {l.necessidades.map((n) => (
-                  <li key={n.id} className="rounded-2xl bg-papel p-3 text-sm">
-                    <p className="font-medium text-tinta">
-                      {n.item} — {n.entregue}/{n.meta} · {n.status}
+                  <li
+                    key={n.id}
+                    className="min-w-0 rounded-2xl bg-papel p-3.5 text-sm sm:p-4"
+                  >
+                    <p className="font-semibold text-tinta">
+                      {inicialMaiuscula(n.item)}
+                    </p>
+                    <p className="mt-1 text-sm text-mudo">
+                      {n.entregue}/{n.meta} · {n.status}
                       {n.categoria === "medicamento" &&
                         " · medicamento (privado)"}
                     </p>
@@ -352,7 +367,7 @@ export default function DefesaPage() {
     <Pagina
       titulo="Defesa Civil"
       subtitulo="Pause, edite ou remova qualquer local ou pedido. Tudo fica registrado."
-      largura="max-w-6xl"
+      largura="max-w-7xl"
     >
       <div className="flex flex-wrap gap-2">
         <Link href="/defesa/lora" className={botaoSecCls}>

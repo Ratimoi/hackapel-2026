@@ -1,5 +1,6 @@
 "use client";
 
+import { inicialMaiuscula } from "@/lib/formato";
 import { useActionState, useRef, useState } from "react";
 import { reservar } from "../../actions";
 import { AvisoConexao } from "@/components/aviso-conexao";
@@ -80,9 +81,9 @@ export function FormReservarItem({
         <div className="flex justify-between">
           <dt className="text-mudo">Entregar até</dt>
           <dd className="text-right font-bold">
-            {entregarAte}
+            {inicialMaiuscula(entregarAte)}
             <span className="block text-[11px] font-normal text-mudo">
-              a reserva vale 2 h
+              A reserva vale 2 h
             </span>
           </dd>
         </div>

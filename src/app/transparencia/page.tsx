@@ -1,3 +1,4 @@
+import { inicialMaiuscula } from "@/lib/formato";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Pagina, Pilula, Progresso, Vazio, cartaoCls } from "@/components/ui";
@@ -61,78 +62,92 @@ async function Painel() {
   const simulado = locais.some((l) => l.r_origem !== "real");
 
   return (
-    <>
-      <div className="grid grid-cols-3 gap-2 sm:gap-3">
-        <Numero icone="local" valor={locais.length} rotulo="locais ativos" />
+    <div className="grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] gap-4 md:grid-cols-[11rem_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)] lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-6">
+      <aside
+        aria-label="Totais"
+        className="grid grid-cols-3 content-start gap-2 sm:gap-3 md:grid-cols-1"
+      >
+        <Numero icone="local" valor={locais.length} rotulo="Locais ativos" />
         <Numero
           icone="entrega"
           valor={soma((l) => l.r_entregue)}
-          rotulo="itens entregues"
+          rotulo="Itens entregues"
         />
         <Numero
           icone="pedido"
           valor={soma((l) => l.r_abertas)}
-          rotulo="pedidos abertos"
+          rotulo="Pedidos abertos"
         />
-      </div>
-      {simulado && (
-        <p className="rounded-2xl bg-laranja-claro px-4 py-3 text-sm font-medium text-laranja">
-          Parte destes números é de demonstração: cada local indica se o dado é
-          real, simulado ou pendente de validação.
-        </p>
-      )}
-      <ul className="flex flex-col gap-3">
-        {locais.map((l) => (
-          <li key={l.r_local} className={`${cartaoCls} p-4`}>
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <Link
-                  href={`/locais/${l.r_local}`}
-                  className="text-base font-semibold text-tinta hover:underline"
-                >
-                  {l.r_nome}
-                </Link>
-                <p className="text-sm text-mudo">{TIPO_LOCAL[l.r_tipo]}</p>
+      </aside>
+      <section
+        aria-label="Locais de ajuda"
+        tabIndex={0}
+        className="grid min-h-0 min-w-0 content-start gap-4 overflow-y-auto overscroll-contain p-1"
+      >
+        {simulado && (
+          <p className="rounded-2xl bg-laranja-claro px-4 py-3 text-sm font-medium text-laranja">
+            Parte destes números é de demonstração: cada local indica se o dado
+            é real, simulado ou pendente de validação.
+          </p>
+        )}
+        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {locais.map((l) => (
+            <li
+              key={l.r_local}
+              className={`${cartaoCls} flex min-w-0 flex-col gap-4 p-4 sm:p-5`}
+            >
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="min-w-0 flex-[1_1_10rem] wrap-anywhere">
+                  <Link
+                    href={`/locais/${l.r_local}`}
+                    className="text-base font-semibold text-tinta hover:underline"
+                  >
+                    {inicialMaiuscula(l.r_nome)}
+                  </Link>
+                  <p className="text-sm text-mudo">{TIPO_LOCAL[l.r_tipo]}</p>
+                </div>
+                <Pilula tom={tomOrigem({ origem: l.r_origem })}>
+                  {rotuloOrigem({ origem: l.r_origem })}
+                </Pilula>
               </div>
-              <Pilula tom={tomOrigem({ origem: l.r_origem })}>
-                {rotuloOrigem({ origem: l.r_origem })}
-              </Pilula>
-            </div>
-            {l.r_meta > 0 ? (
-              <div className="mt-3">
-                <Progresso meta={l.r_meta} entregue={l.r_entregue} />
-                {l.r_reservado > 0 && (
-                  <p className="text-xs text-mudo">
-                    {l.r_reservado} reservados a caminho
-                  </p>
-                )}
-              </div>
-            ) : (
-              <p className="mt-2 text-sm text-mudo">
-                Nenhum pedido registrado.
-              </p>
-            )}
-          </li>
-        ))}
-      </ul>
-    </>
+              {l.r_meta > 0 ? (
+                <div className="mt-auto">
+                  <Progresso meta={l.r_meta} entregue={l.r_entregue} />
+                  {l.r_reservado > 0 && (
+                    <p className="text-xs text-mudo">
+                      {l.r_reservado} reservados a caminho
+                    </p>
+                  )}
+                </div>
+              ) : (
+                <p className="mt-auto text-sm text-mudo">
+                  Nenhum pedido registrado.
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
   );
 }
 
 export default function TransparenciaPage() {
   return (
-    <Pagina
-      titulo="Transparência"
-      largura="max-w-3xl"
-      subtitulo="O que foi pedido e entregue em cada local. Sem nomes nem dados pessoais."
-    >
-      <Suspense
-        fallback={
-          <div className="h-48 animate-pulse rounded-[22px] bg-white" />
-        }
+    <div className="flex h-[calc(100dvh-var(--nav-h))] flex-col overflow-clip">
+      <Pagina
+        titulo="Transparência"
+        largura="max-w-7xl min-h-0 pb-4!"
+        subtitulo="O que foi pedido e entregue em cada local. Sem nomes nem dados pessoais."
       >
-        <Painel />
-      </Suspense>
-    </Pagina>
+        <Suspense
+          fallback={
+            <div className="h-48 animate-pulse rounded-[22px] bg-white" />
+          }
+        >
+          <Painel />
+        </Suspense>
+      </Pagina>
+    </div>
   );
 }

@@ -12,7 +12,7 @@ import {
 } from "./painel";
 import { Icone, Selo } from "@/components/local-ui";
 import { botaoSecCls } from "@/components/ui";
-import { rotuloExpira } from "@/lib/formato";
+import { inicialMaiuscula, rotuloExpira } from "@/lib/formato";
 import { getPerfil } from "@/lib/perfil";
 import { rotuloOrigem, TIPO_LOCAL } from "@/lib/rotulos";
 import { createClient } from "@/lib/supabase/server";
@@ -119,7 +119,7 @@ async function Detalhe({ id }: { id: string }) {
           <Icone tipo={local.tipo} tamanho="lg" />
           <div className="flex min-w-0 flex-col gap-1.5">
             <h1 className="text-[22px] leading-tight font-bold">
-              {local.nome}
+              {inicialMaiuscula(local.nome)}
             </h1>
             <span className="flex flex-wrap items-center gap-1.5">
               <Selo selo={local.selo} />
@@ -191,7 +191,7 @@ async function Detalhe({ id }: { id: string }) {
                 <div className="flex items-center justify-between gap-4">
                   <div className="min-w-0 flex-1">
                     <div className="mb-1.5 flex justify-between gap-2 text-[13px] font-semibold">
-                      <h3>{n.item}</h3>
+                      <h3>{inicialMaiuscula(n.item)}</h3>
                       <span>
                         {n.entregue} de {n.meta}
                       </span>
