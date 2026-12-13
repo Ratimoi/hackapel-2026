@@ -154,6 +154,14 @@ Os passos 5 a 7 entram se o P1 estiver estável.
 
 - **DEC-10 Provedor de IA** (2026-12-12): a organização liberou a API do Gemini no chatbot do protótipo (responde a Q3 para o protótipo). Software livre fica para depois do evento.
 
+- **DEC-11 Selo "Confirmado pela comunidade"** (2026-12-12, RF-11): um local passa de **Informado** para **Confirmado pela comunidade** com **1 confirmação** que cumpra todas as regras abaixo. A regra é imposta no banco (RPC), não só na tela.
+  - **Quem confirma:** informante ou coordenador ativo e não bloqueado, **diferente de quem criou o local**. Cidadão comum não confirma. Um voto por pessoa e por local; repetir não muda nada.
+  - **No local:** o navegador envia a localização e o banco recusa se estiver a **mais de 300 m** do local (ou se o local não tiver coordenadas). Sem permissão de localização, a tela explica por que precisa dela.
+  - **Foto obrigatória**, tirada na hora, guardada no bucket com a confirmação.
+  - **Registro:** quem confirmou, quando, distância e foto ficam na auditoria (a Defesa Civil vê; o público vê só o selo).
+  - **Limites:** só sobe de `informado` para `comunidade`; nunca rebaixa nem toca no selo `defesa_civil`. A Defesa Civil continua podendo mudar qualquer selo. Dado simulado também pode ser confirmado (para a demonstração), e continua rotulado como simulado (DEC-09).
+  - **Fora do escopo do protótipo:** perder o selo com o tempo ou com denúncias.
+
 ### Perguntas em aberto
 
 | #   | Pergunta                                                                                                                                 | Bloqueia                    |
@@ -220,15 +228,15 @@ Tudo é TypeScript (`strict`); sem `.js`/`.jsx`, exceto configs. Por domínio: `
 
 ### Situação do P1 (2026-12-12, depois de #54 a #62)
 
-| Req   | Situação           | O que falta                                                                                                                      |
-| ----- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| RF-10 | Só banco           | Telas de tarefas, inscrição e check-in (RPCs prontas no #62)                                                                     |
-| RF-11 | Parcial            | Selos existem e a Defesa Civil altera; falta o fluxo "Confirmado pela comunidade"                                                |
-| RF-12 | Coberto            | `/transparencia` é rota pública (conferido num navegador a 375 px, sem login)                                                    |
-| RF-13 | Não iniciado       | PWA offline, fila e sincronização                                                                                                |
-| RF-14 | Coberto (simulado) | Tela `/defesa/lora` (#67) sobre o interpretador e as RPCs `lora_*` (#65); falta percorrer logado como Defesa Civil num navegador |
-| RF-15 | Coberto            | Panorama e sinais (#55), gravação dos sinais (#63) e o panorama montado na `/defesa`; falta ver logado como Defesa Civil         |
-| RF-16 | Só banco           | Telas de entrada avulsa e confirmação em lote (RPCs prontas no #62)                                                              |
+| Req   | Situação           | O que falta                                                                                                                                  |
+| ----- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| RF-10 | Só banco           | Telas de tarefas, inscrição e check-in (RPCs prontas no #62)                                                                                 |
+| RF-11 | Parcial            | Selos existem e a Defesa Civil altera; regra da comunidade decidida (DEC-11): falta a RPC de confirmação (Ramiro) e o fluxo na tela (Felipe) |
+| RF-12 | Coberto            | `/transparencia` é rota pública (conferido num navegador a 375 px, sem login)                                                                |
+| RF-13 | Não iniciado       | PWA offline, fila e sincronização                                                                                                            |
+| RF-14 | Coberto (simulado) | Tela `/defesa/lora` (#67) sobre o interpretador e as RPCs `lora_*` (#65); falta percorrer logado como Defesa Civil num navegador             |
+| RF-15 | Coberto            | Panorama e sinais (#55), gravação dos sinais (#63) e o panorama montado na `/defesa`; falta ver logado como Defesa Civil                     |
+| RF-16 | Só banco           | Telas de entrada avulsa e confirmação em lote (RPCs prontas no #62)                                                                          |
 
 ### Fases
 
