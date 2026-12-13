@@ -114,13 +114,12 @@ export function InicioMapa({
             >
               Doar itens
             </Link>
-            <span
-              aria-disabled="true"
-              title="Em breve"
-              className="flex min-h-11 flex-1 cursor-default items-center justify-center gap-2 rounded-full bg-white px-4 text-[13px] font-semibold text-roxo opacity-60 shadow-[0_1px_4px_rgba(30,45,70,.14)]"
+            <Link
+              href="/tarefas"
+              className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-white px-4 text-[13px] font-semibold text-azul shadow-[0_1px_4px_rgba(30,45,70,.14)]"
             >
               Doar tempo
-            </span>
+            </Link>
           </div>
         </div>
 
