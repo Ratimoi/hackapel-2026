@@ -20,6 +20,16 @@ export function dia(valor: string | Date) {
   });
 }
 
+/** "14h" */
+export function hora(valor: string | Date) {
+  const h = new Date(valor).toLocaleString("pt-BR", {
+    timeZone: FUSO,
+    hour: "2-digit",
+    hourCycle: "h23",
+  });
+  return `${h}h`;
+}
+
 /** "sáb., 12/12, 09:00" */
 export function dataCurta(valor: string | Date) {
   return new Date(valor).toLocaleString("pt-BR", {

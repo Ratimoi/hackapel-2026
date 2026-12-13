@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ORIGEM, TIPO_LOCAL } from "@/lib/rotulos";
+import { rotuloOrigem, TIPO_LOCAL } from "@/lib/rotulos";
 import { AssistenteChat } from "./assistente-chat";
 import { Icone, Selo } from "./local-ui";
 import { MapaLocais } from "./mapa-lazy";
@@ -18,6 +18,8 @@ export type LocalTela = {
   lng: number | null;
   selo: string;
   origem: string;
+  fonte: string | null;
+  verificado_em: string | null;
   urgente: boolean;
   distanciaKm: number | null;
   necessidades: {
@@ -217,7 +219,7 @@ export function InicioMapa({
               <span className="flex flex-wrap items-center gap-1.5">
                 <Selo selo={selecionado.selo} />
                 <span className="text-xs text-mudo">
-                  {ORIGEM[selecionado.origem] ?? selecionado.origem}
+                  {rotuloOrigem(selecionado)}
                 </span>
               </span>
             </div>
