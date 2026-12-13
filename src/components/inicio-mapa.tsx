@@ -104,6 +104,15 @@ export function InicioMapa({
         className="absolute inset-0 z-0"
       />
 
+      {locais.some((l) => l.origem === "simulado") && (
+        <p
+          role="note"
+          className="pointer-events-none absolute inset-x-3 top-[calc(var(--nav-h)+8px)] z-[1000] rounded-[14px] bg-[#fff4d6] px-4 py-2 text-center text-[12.5px] font-semibold text-[#6b4e00] shadow-[0_1px_4px_rgba(30,45,70,.14)] md:inset-x-auto md:right-5 md:max-w-[340px]"
+        >
+          Ambiente de demonstração · dados fictícios
+        </p>
+      )}
+
       <aside className="entrada-suave vidro absolute inset-x-3 bottom-3 z-[1000] flex max-h-[45%] flex-col gap-3.5 overflow-y-auto overscroll-contain rounded-[28px] p-[18px] md:inset-x-auto md:top-[92px] md:bottom-5 md:left-5 md:max-h-none md:w-[340px] md:overflow-hidden">
         <div>
           <h2 className="text-lg font-bold">Como você quer ajudar?</h2>
