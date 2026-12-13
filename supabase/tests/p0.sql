@@ -1244,5 +1244,81 @@ begin
 end;
 $$;
 
+-- Selo "Confirmado pela comunidade" (DEC-11, RF-11).
+do $$
+declare
+  dc constant uuid := '00000000-0000-0000-0000-0000000000d1';
+  cid constant uuid := '00000000-0000-0000-0000-0000000000c1';
+  conf constant uuid := '00000000-0000-0000-0000-0000000dec11';
+  l_ok uuid; l_semcoord uuid; l_dc uuid; l_meu uuid; s text; n integer;
+begin
+  execute 'reset role';
+  insert into auth.users (id, email, aud, role) values
+    (conf, 'conf@teste.local', 'authenticated', 'authenticated');
+  update public.profiles set papel = 'informante' where id = conf;
+  insert into public.locais (tipo, nome, endereco, lat, lng, autor_nome, origem, criado_por, selo) values
+    ('ponto_coleta', 'Conf OK DEC11', 'Rua A', -31.7600, -52.3400, 't', 'simulado', dc, 'informado'),
+    ('ponto_coleta', 'Conf Sem Coord DEC11', 'Rua B', null, null, 't', 'simulado', dc, 'informado'),
+    ('ponto_coleta', 'Conf DC DEC11', 'Rua C', -31.7600, -52.3400, 't', 'pendente', dc, 'defesa_civil'),
+    ('ponto_coleta', 'Conf Meu DEC11', 'Rua D', -31.7600, -52.3400, 't', 'simulado', conf, 'informado');
+  select id into l_ok from public.locais where nome = 'Conf OK DEC11';
+  select id into l_semcoord from public.locais where nome = 'Conf Sem Coord DEC11';
+  select id into l_dc from public.locais where nome = 'Conf DC DEC11';
+  select id into l_meu from public.locais where nome = 'Conf Meu DEC11';
+
+  -- cidadão comum não confirma
+  perform set_config('request.jwt.claims', json_build_object('sub', cid, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  begin
+    perform public.confirmar_local_comunidade(l_ok, -31.7600, -52.3400, cid || '/f.jpg');
+    raise exception 'FALHA: DEC-11 cidadão confirmou';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', conf, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  begin
+    perform public.confirmar_local_comunidade(l_meu, -31.7600, -52.3400, conf || '/f.jpg');
+    raise exception 'FALHA: DEC-11 quem criou confirmou o próprio local';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  begin
+    perform public.confirmar_local_comunidade(l_ok, -31.7700, -52.3400, conf || '/f.jpg');
+    raise exception 'FALHA: DEC-11 confirmou a mais de 300 m';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  begin
+    perform public.confirmar_local_comunidade(l_ok, null, null, conf || '/f.jpg');
+    raise exception 'FALHA: DEC-11 confirmou sem localização';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  begin
+    perform public.confirmar_local_comunidade(l_ok, -31.7600, -52.3400, null);
+    raise exception 'FALHA: DEC-11 confirmou sem foto';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  begin
+    perform public.confirmar_local_comunidade(l_ok, -31.7600, -52.3400, cid || '/f.jpg');
+    raise exception 'FALHA: DEC-11 aceitou foto de outra pasta';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  begin
+    perform public.confirmar_local_comunidade(l_semcoord, -31.7600, -52.3400, conf || '/f.jpg');
+    raise exception 'FALHA: DEC-11 confirmou local sem coordenadas';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+
+  -- caminho feliz, a 100 m
+  s := public.confirmar_local_comunidade(l_ok, -31.7609, -52.3400, conf || '/f.jpg');
+  if s <> 'comunidade' then raise exception 'FALHA: DEC-11 selo esperado comunidade (%)', s; end if;
+  -- repetir não muda nada nem duplica o registro
+  s := public.confirmar_local_comunidade(l_ok, -31.7609, -52.3400, conf || '/g.jpg');
+  if s <> 'comunidade' then raise exception 'FALHA: DEC-11 repetição mudou o selo (%)', s; end if;
+  -- nunca rebaixa o selo da Defesa Civil
+  s := public.confirmar_local_comunidade(l_dc, -31.7600, -52.3400, conf || '/f.jpg');
+  if s <> 'defesa_civil' then raise exception 'FALHA: DEC-11 mexeu no selo da Defesa Civil (%)', s; end if;
+  execute 'reset role';
+  select count(*) into n from public.auditoria where acao = 'confirmar_comunidade' and entidade_id = l_ok;
+  if n <> 1 then raise exception 'FALHA: DEC-11 auditoria deveria ter 1 registro (tem %)', n; end if;
+  if (select selo from public.locais where id = l_dc) <> 'defesa_civil' then
+    raise exception 'FALHA: DEC-11 selo da Defesa Civil mudou';
+  end if;
+end;
+$$;
+
 select 'testes P0 ok' as resultado;
 rollback;

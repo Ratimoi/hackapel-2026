@@ -613,6 +613,15 @@ export type Database = {
           r_verificacao: string
         }[]
       }
+      confirmar_local_comunidade: {
+        Args: {
+          p_foto_path: string
+          p_lat: number
+          p_lng: number
+          p_local: string
+        }
+        Returns: string
+      }
       fotos_a_apagar: {
         Args: Record<PropertyKey, never>
         Returns: {
