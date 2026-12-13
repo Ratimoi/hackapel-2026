@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { dataCurta, dataHora, dia, prazo, rotuloExpira } from "./formato";
+import {
+  dataCurta,
+  dataHora,
+  dia,
+  horaMinuto,
+  prazo,
+  rotuloExpira,
+} from "./formato";
 
 const agora = Date.parse("2026-12-12T12:00:00Z");
 
@@ -40,5 +47,11 @@ describe("dia e dataCurta", () => {
   it("usam o fuso de Pelotas", () => {
     expect(dia("2026-12-13T01:00:00Z")).toBe("12/12");
     expect(dataCurta("2026-12-12T15:00:00Z")).toContain("12:00");
+  });
+});
+
+describe("horaMinuto", () => {
+  it("mostra hora e minuto no fuso de Pelotas", () => {
+    expect(horaMinuto(Date.UTC(2026, 11, 13, 17, 5))).toBe("14:05");
   });
 });
