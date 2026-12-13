@@ -613,6 +613,21 @@ export type Database = {
           r_verificacao: string
         }[]
       }
+      fotos_a_apagar: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          r_bucket: string
+          r_caminho: string
+        }[]
+      }
+      fotos_apagadas: {
+        Args: { p_caminhos: string[] }
+        Returns: undefined
+      }
+      remover_foto_local: {
+        Args: { p_local: string; p_motivo: string }
+        Returns: undefined
+      }
       local_completo: {
         Args: { p_local: string }
         Returns: {
