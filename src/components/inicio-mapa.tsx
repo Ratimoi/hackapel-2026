@@ -277,7 +277,7 @@ export function InicioMapa({
           className="min-h-12 rounded-[14px] border-0 bg-[rgba(120,120,128,.13)] px-3.5 text-sm text-tinta placeholder:text-mudo focus:ring-4 focus:ring-azul/15 focus:outline-none"
         />
 
-        <div className="-m-1.5 flex shrink-0 gap-2 overflow-x-auto p-1.5">
+        <div className="-m-1.5 flex shrink-0 gap-2 overflow-x-auto p-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {chips.map((c) => (
             <button
               key={c.id}
