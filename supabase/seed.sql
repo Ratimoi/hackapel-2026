@@ -15,3 +15,14 @@ insert into public.necessidades (id, local_id, item, categoria, meta, validade, 
   ('00000000-0000-4000-8000-0000000000a3', '00000000-0000-4000-8000-000000000002',
    'Voluntários para limpeza (pás e rodos)', 'geral', 20, now() + interval '1 day', 'simulado')
 on conflict (id) do nothing;
+
+-- Tarefas de voluntariado simuladas ("Doar tempo"). As datas são relativas a now(); ao reaplicar o seed
+-- elas voltam a ficar no futuro.
+insert into public.tarefas (id, local_id, titulo, vagas, inicio, fim, origem) values
+  ('00000000-0000-4000-8000-0000000000b1', '00000000-0000-4000-8000-000000000001',
+   'Separar e embalar doações (simulado)', 10, now() + interval '3 hours', now() + interval '7 hours', 'simulado'),
+  ('00000000-0000-4000-8000-0000000000b2', '00000000-0000-4000-8000-000000000002',
+   'Limpeza da rua com pás e rodos (simulado)', 20, now() + interval '1 day', now() + interval '1 day 5 hours', 'simulado'),
+  ('00000000-0000-4000-8000-0000000000b3', '00000000-0000-4000-8000-000000000001',
+   'Motorista para transportar doações (simulado)', 3, now() + interval '2 days', now() + interval '2 days 4 hours', 'simulado')
+on conflict (id) do update set inicio = excluded.inicio, fim = excluded.fim;
