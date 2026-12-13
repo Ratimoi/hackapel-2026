@@ -77,6 +77,8 @@ Tudo marcado como **simulado** (RF-09, DEC-09), resetado antes do pitch. Lista c
 - Um pedido de **medicamento**, visível só para Márcio.
 - Foto fictícia no celular de Neusa para criar o local ao vivo.
 
+Limitações conhecidas, para as perguntas da banca: [LIMITACOES.md](LIMITACOES.md).
+
 ## Plano B
 
 - Vídeo de 2 min 30 s da demonstração gravado no ensaio, pronto para tocar se o app ou a rede falharem.

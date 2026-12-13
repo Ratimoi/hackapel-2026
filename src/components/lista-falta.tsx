@@ -33,9 +33,12 @@ const km = (v: number) => `${v.toFixed(1).replace(".", ",")} km`;
 export function ListaFalta({
   pedidos,
   porPerto,
+  atualizadoEm,
 }: {
   pedidos: PedidoTela[];
   porPerto: boolean;
+  /** hora em que o servidor leu os dados (Pelotas), para saber se a lista está velha */
+  atualizadoEm: string;
 }) {
   const [busca, setBusca] = useState("");
   const [ordem, setOrdem] = useState<Ordem>("urgencia");
@@ -114,7 +117,7 @@ export function ListaFalta({
             <p className="mt-0.5 text-xs text-mudo">
               {lista.length}{" "}
               {lista.length === 1 ? "pedido ativo" : "pedidos ativos"}
-              {" em Pelotas, RS"}
+              {" em Pelotas, RS"} · dados das {atualizadoEm}
             </p>
           </div>
           <Link
