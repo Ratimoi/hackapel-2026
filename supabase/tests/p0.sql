@@ -1320,5 +1320,57 @@ begin
 end;
 $$;
 
+-- RF-13: reenvio da mesma operação (chave de idempotência) não duplica reserva nem entrega.
+do $$
+declare
+  inf constant uuid := '00000000-0000-0000-0000-0000000000a1';
+  cid constant uuid := '00000000-0000-0000-0000-0000000000c1';
+  k1 constant uuid := '11111111-1111-1111-1111-111111111111';
+  k2 constant uuid := '22222222-2222-2222-2222-222222222222';
+  loc uuid; nec uuid; ra uuid; ca text; rb uuid; cb text; n integer; ent integer; qtd integer;
+begin
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', inf, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  loc := public.criar_local('ponto_coleta', 'Ponto Idempotência', 'Rua I, 1', null, null, inf || '/i.jpg');
+  nec := public.criar_necessidade(loc, 'Arroz', 'geral', 10, now() + interval '2 days');
+
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', cid, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  select reserva_id, codigo_reserva into ra, ca from public.reservar(nec, 3, k1);
+  select reserva_id, codigo_reserva into rb, cb from public.reservar(nec, 3, k1);
+  if ra <> rb or ca <> cb then raise exception 'FALHA: RF-13 reenvio de reservar criou outra reserva'; end if;
+  select reservado into ent from public.necessidades where id = nec;
+  if ent <> 3 then raise exception 'FALHA: RF-13 reservar reenviado somou de novo (%)', ent; end if;
+  -- chave nova é outra operação
+  select reserva_id into rb from public.reservar(nec, 2, k2);
+  if rb = ra then raise exception 'FALHA: RF-13 chave nova devolveu a mesma reserva'; end if;
+
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', inf, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  perform * from public.confirmar_entrega(ca, k1);
+  select qtd_confirmada into qtd from public.confirmar_entrega(ca, k1);
+  if qtd <> 3 then raise exception 'FALHA: RF-13 reenvio de confirmar devolveu %', qtd; end if;
+  select entregue into ent from public.necessidades where id = nec;
+  if ent <> 3 then raise exception 'FALHA: RF-13 confirmar reenviado somou de novo (%)', ent; end if;
+  -- sem chave, reutilizar o código continua falhando
+  begin
+    perform public.confirmar_entrega(ca);
+    raise exception 'FALHA: RF-13 reutilizou o código sem chave';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  -- a chave de outro usuário não devolve a confirmação alheia
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', cid, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  begin
+    perform public.confirmar_entrega(ca, k1);
+    raise exception 'FALHA: RF-13 doador reaproveitou chave de confirmação alheia';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  execute 'reset role';
+end;
+$$;
+
 select 'testes P0 ok' as resultado;
 rollback;
