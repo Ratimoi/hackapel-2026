@@ -2,6 +2,19 @@
 
 > Todos os nomes e dados são fictícios.
 
+Usadas na demonstração do [PITCH.md](PITCH.md) (Camila, Neusa, Márcio e Valdir) e nos cenários da QA ponta a ponta em [TESTES_E_DEMO.md](TESTES_E_DEMO.md). Quem testa "faz o papel" da persona: aparelho, pressa, habilidade e erros comuns.
+
+| Persona | Papel                     | Cenários da QA (`TESTES_E_DEMO.md` §5)        |
+| ------- | ------------------------- | --------------------------------------------- |
+| Camila  | Doadora                   | 1, 2, 8, 10, 11                               |
+| Valdir  | Cidadão sem conta         | 3, 4, 5, 6                                    |
+| Rogério | Voluntário                | 11 (tarefas)                                  |
+| Larissa | Leitor de tela            | Repetir 4 e 8 só com teclado e leitor de tela |
+| Neusa   | Informante e coordenadora | 7, 9, 16                                      |
+| Márcio  | Defesa Civil              | 12, 13                                        |
+| Fábio   | Atacante                  | 15, 17                                        |
+| Jussara | Pessoa atingida           | 2 e passo 8 da jornada (DEC-14)               |
+
 ## 1. Camila Rosário: cidadã apressada e fluente em tecnologia
 
 - **Idade e ocupação:** 29 anos, analista de dados (trabalho remoto)
@@ -48,7 +61,7 @@
 - **Papel:** informante verificada e coordenadora do local
 - **Contexto de uso:** Galaxy J5 Prime (Android 8.1) com 2 GB de RAM, memória cheia e bateria fraca. A rede cai o tempo todo. Usa na chuva, com a tela molhada, o dia inteiro.
 - **Habilidade técnica:** 2
-- **Objetivo:** cadastrar o alojamento, abrir pedidos, confirmar as entregas e fechar o que já sobra.
+- **Objetivo:** cadastrar o alojamento, abrir pedidos, confirmar as entregas e fechar o que já sobra. Na demonstração, coordena o Ginásio Municipal (ponto de coleta `…001` do seed).
 - **Frustrações e expectativas:** as fotos pesadas travam o envio, ela perde o que digitou quando a rede cai e o QR não lê com pouca luz. Quer registrar quem chega sem reserva e espera que tudo "salve sozinho".
 - **Comportamentos:** escreve o endereço do jeito que o povo fala, abre o mesmo pedido duas vezes, esquece a validade e divide o login com a filha.
 
@@ -68,6 +81,16 @@
 - **Papel:** cidadão, tentando subir para informante, coordenador ou defesa_civil
 - **Contexto de uso:** notebook Linux com Firefox e DevTools, Burp Suite e curl, mais um Android com root. Tem boa conexão e age de madrugada.
 - **Habilidade técnica:** 5
-- **Objetivo:** criar locais falsos, reservar além da meta, reaproveitar códigos, ver os pedidos de medicamento e tirar dados pessoais pelo assistente de IA ou pela API.
+- **Objetivo:** criar locais falsos, reservar além da meta, reaproveitar códigos, ver os pedidos de medicamento, descobrir o endereço de alojamentos e de casas atingidas (RF-18) e tirar dados pessoais pelo assistente de IA ou pela API.
 - **Frustrações e expectativas:** espera achar regras checadas só na tela, tabelas sem RLS e IDs em sequência.
 - **Comportamentos:** lê o código JavaScript do site, chama o Supabase direto, dispara requisições em paralelo, tenta enganar o assistente com instruções escondidas e cria várias contas.
+
+## 8. Jussara Pereira: atingida pela cheia, está num alojamento
+
+- **Idade e ocupação:** 52 anos, diarista; a casa no Navegantes alagou e ela está com a neta de 3 anos no alojamento do salão comunitário
+- **Papel:** cidadão sem conta (quem precisa de ajuda)
+- **Contexto de uso:** celular emprestado ou o próprio, um Moto E com a tela trincada, pouca bateria e crédito pré-pago; usa o Wi-Fi do alojamento quando funciona.
+- **Habilidade técnica:** 2
+- **Objetivo:** saber onde conseguir fraldas, leite em pó e um colchão hoje, sem precisar explicar tudo de novo.
+- **Frustrações e expectativas:** tem vergonha de pedir e medo de que o endereço da casa vazia apareça na internet. Não quer criar conta nem dar CPF. Espera uma resposta direta: onde ir e a que horas.
+- **Comportamentos:** escreve no assistente como fala ("preciso de fralda pra minha neta, perdi tudo"), às vezes com o endereço da casa; pergunta mais de uma vez; desiste se a resposta mandar "doar". O app deve orientar a retirar no ponto de coleta mais próximo, sem pedir nem repetir o endereço dela (DEC-14).

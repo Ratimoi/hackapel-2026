@@ -12,18 +12,28 @@ Regras para todo o seed:
 - Coordenadas aproximadas: conferir no mapa que caem no bairro certo.
 - Mantém os dois locais que já existem (`…001` e `…002`), para não quebrar links nem testes.
 
-| ID (final) | Tipo                | Nome                                       | Endereço público                           | Lat, Lng (aprox.)  | Selo       | Status  |
-| ---------- | ------------------- | ------------------------------------------ | ------------------------------------------ | ------------------ | ---------- | ------- |
-| `…001`     | Ponto de coleta     | Ginásio Municipal (simulado)               | Rua Exemplo, s/n, Centro                   | -31.7640, -52.3410 | informado  | ativo   |
-| `…002`     | Área em recuperação | Rua do Navegantes (simulado)               | Rua do Navegantes, bairro Navegantes       | -31.7830, -52.3200 | informado  | ativo   |
-| `…003`     | Ponto de coleta     | Escola do Fragata (simulado)               | Praça do Fragata, s/n, Fragata             | -31.7550, -52.3700 | comunidade | ativo   |
-| `…004`     | Ponto de coleta     | Paróquia das Três Vendas (simulado)        | Praça das Três Vendas, s/n, Três Vendas    | -31.7290, -52.3420 | informado  | ativo   |
-| `…005`     | Ponto de coleta     | Ginásio do Areal (simulado)                | Avenida do Areal, s/n, Areal               | -31.7560, -52.3080 | comunidade | ativo   |
-| `…006`     | Alojamento          | Salão comunitário do Navegantes (simulado) | Bairro Navegantes                          | -31.7810, -52.3230 | informado  | ativo   |
-| `…007`     | Alojamento          | Escola do Laranjal (simulado)              | Bairro Laranjal                            | -31.7680, -52.2250 | comunidade | ativo   |
-| `…008`     | Área em recuperação | Avenida do Laranjal (simulado)             | Avenida Rio Grande do Sul, bairro Laranjal | -31.7700, -52.2300 | informado  | ativo   |
-| `…009`     | Área em recuperação | Rua do Porto (simulado)                    | Rua Conde de Porto Alegre, bairro Porto    | -31.7800, -52.3350 | informado  | ativo   |
-| `…010`     | Ponto de coleta     | ONG Mãos Unidas do Simões Lopes (simulado) | Praça do Simões Lopes, s/n, Simões Lopes   | -31.7520, -52.3330 | informado  | pausado |
+| ID (final) | Tipo                | Nome                                        | Endereço público                            | Lat, Lng (aprox.)  | Selo       | Status  |
+| ---------- | ------------------- | ------------------------------------------- | ------------------------------------------- | ------------------ | ---------- | ------- |
+| `…001`     | Ponto de coleta     | Ginásio Municipal (simulado)                | Rua Exemplo, s/n, Centro                    | -31.7640, -52.3410 | informado  | ativo   |
+| `…002`     | Área em recuperação | Rua do Navegantes (simulado)                | Rua do Navegantes, bairro Navegantes        | -31.7830, -52.3200 | informado  | ativo   |
+| `…003`     | Ponto de coleta     | Escola do Fragata (simulado)                | Praça do Fragata, s/n, Fragata              | -31.7550, -52.3700 | comunidade | ativo   |
+| `…004`     | Ponto de coleta     | Paróquia das Três Vendas (simulado)         | Praça das Três Vendas, s/n, Três Vendas     | -31.7290, -52.3420 | informado  | ativo   |
+| `…005`     | Ponto de coleta     | Ginásio do Areal (simulado)                 | Avenida do Areal, s/n, Areal                | -31.7560, -52.3080 | comunidade | ativo   |
+| `…006`     | Alojamento          | Salão comunitário do Navegantes (simulado)  | Bairro Navegantes                           | -31.7810, -52.3230 | informado  | ativo   |
+| `…007`     | Alojamento          | Escola do Laranjal (simulado)               | Bairro Laranjal                             | -31.7680, -52.2250 | comunidade | ativo   |
+| `…008`     | Área em recuperação | Avenida do Laranjal (simulado)              | Avenida Rio Grande do Sul, bairro Laranjal  | -31.7700, -52.2300 | informado  | ativo   |
+| `…009`     | Área em recuperação | Rua do Porto (simulado)                     | Rua Conde de Porto Alegre, bairro Porto     | -31.7800, -52.3350 | informado  | ativo   |
+| `…010`     | Ponto de coleta     | ONG Mãos Unidas do Simões Lopes (simulado)  | Praça do Simões Lopes, s/n, Simões Lopes    | -31.7520, -52.3330 | informado  | pausado |
+| `…011`     | Ponto de coleta     | Centro comunitário do Barro Duro (simulado) | Praça do Barro Duro, s/n, Barro Duro        | -31.7420, -52.3100 | comunidade | ativo   |
+| `…012`     | Ponto de coleta     | Escola da Cohab Tablada (simulado)          | Praça da Cohab Tablada, s/n, Cohab Tablada  | -31.7900, -52.3800 | informado  | ativo   |
+| `…013`     | Ponto de coleta     | Salão da Paróquia do São Gonçalo (simulado) | Praça do São Gonçalo, s/n, São Gonçalo      | -31.7960, -52.3300 | informado  | ativo   |
+| `…014`     | Ponto de coleta     | Clube do Santa Terezinha (simulado)         | Praça Santa Terezinha, s/n, Santa Terezinha | -31.7470, -52.3600 | comunidade | ativo   |
+| `…015`     | Alojamento          | Ginásio do Fragata (simulado)               | Bairro Fragata                              | -31.7500, -52.3650 | informado  | ativo   |
+| `…016`     | Alojamento          | Escola do Areal (simulado)                  | Bairro Areal                                | -31.7590, -52.3100 | comunidade | ativo   |
+| `…017`     | Alojamento          | Centro comunitário do Porto (simulado)      | Bairro Porto                                | -31.7820, -52.3300 | informado  | ativo   |
+| `…018`     | Área em recuperação | Rua Santa Cruz (simulado)                   | Rua Santa Cruz, bairro Fragata              | -31.7530, -52.3680 | informado  | ativo   |
+| `…019`     | Área em recuperação | Rua Almirante Barroso (simulado)            | Rua Almirante Barroso, bairro Porto         | -31.7790, -52.3370 | informado  | ativo   |
+| `…020`     | Área em recuperação | Avenida Duque de Caxias (simulado)          | Avenida Duque de Caxias, bairro Três Vendas | -31.7310, -52.3450 | informado  | pausado |
 
 `…004` e `…010` mostram que paróquia e ONG podem ser ponto de coleta (DEC-13). `…010` pausado testa que local pausado some do mapa público.
 
@@ -47,16 +57,22 @@ Regras para todo o seed:
 | `…b3`      | `…005` | Produtos de limpeza (kits)             | geral       | 25   | 0         | 0        | + 2 dias | false     | **Pausada** (`status = 'pausada'`): não aparece      |
 | `…b4`      | `…010` | Agasalhos                              | geral       | 50   | 0         | 0        | + 2 dias | false     | Local pausado: não aparece                           |
 
+Ampliação (locais `…011` a `…020`): necessidades `…d1` a `…d9`, `…e1`, `…e2` e `…f1` a `…f9` (20 no total), cobrindo urgente por vencimento (`d4`, `f1`), urgente marcado (`d5`, `f6`), perto da meta (`d2`, `d9`), meta atingida (`d6`), expirada (`d8`), pausada (`f5`) e local pausado (`e1`). Sem medicamento. O teste `supabase/tests/seed.sql` confere 20 locais, 33 necessidades, 8 tarefas e a lista pública.
+
 Duas necessidades com o mesmo item em locais diferentes (`…a1` e `…b2`) servem para o assistente e a busca.
 
 ## 3. Seed: tarefas
 
-| ID (final) | Local  | Título              | Vagas | Inscritas | Início   | Fim            | Caso que cobre                   |
-| ---------- | ------ | ------------------- | ----- | --------- | -------- | -------------- | -------------------------------- |
-| `…c1`      | `…002` | Mutirão de limpeza  | 20    | 0         | + 1 dia  | início + 4 h   | Tarefa aberta                    |
-| `…c2`      | `…008` | Retirada de entulho | 8     | 7         | + 2 dias | início + 3 h   | **Quase lotada** (1 vaga)        |
-| `…c3`      | `…006` | Triagem de doações  | 4     | 4         | + 1 dia  | início + 2 h   | **Lotada**: não aceita inscrição |
-| `…c4`      | `…009` | Limpeza de bueiros  | 10    | 0         | − 2 dias | − 2 dias + 3 h | **Encerrada**: não aparece       |
+| ID (final) | Local  | Título                    | Vagas | Inscritas | Início   | Fim            | Caso que cobre                   |
+| ---------- | ------ | ------------------------- | ----- | --------- | -------- | -------------- | -------------------------------- |
+| `…c1`      | `…002` | Mutirão de limpeza        | 20    | 0         | + 1 dia  | início + 4 h   | Tarefa aberta                    |
+| `…c2`      | `…008` | Retirada de entulho       | 8     | 7         | + 2 dias | início + 3 h   | **Quase lotada** (1 vaga)        |
+| `…c3`      | `…006` | Triagem de doações        | 4     | 4         | + 1 dia  | início + 2 h   | **Lotada**: não aceita inscrição |
+| `…c5`      | `…011` | Distribuição de alimentos | 12    | 3         | + 1 dia  | início + 3 h   | Tarefa aberta                    |
+| `…c6`      | `…015` | Apoio no alojamento       | 6     | 6         | + 1 dia  | início + 4 h   | **Lotada**                       |
+| `…c7`      | `…018` | Mutirão de limpeza de rua | 15    | 14        | + 2 dias | início + 4 h   | **Quase lotada** (1 vaga)        |
+| `…c8`      | `…013` | Organização de doações    | 8     | 0         | − 3 dias | início + 2 h   | **Encerrada**                    |
+| `…c4`      | `…009` | Limpeza de bueiros        | 10    | 0         | − 2 dias | − 2 dias + 3 h | **Encerrada**: não aparece       |
 
 O ponto de encontro de tarefa em área em recuperação é um lugar público (DEC-14); o título não cita casa nem morador. `inscritas` sem linhas em `inscricoes_tarefa` é aceitável no seed; se algum teste conferir a soma, criar as inscrições com usuários de teste.
 
