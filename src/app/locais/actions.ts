@@ -135,12 +135,57 @@ export async function alterarStatusNecessidade(formData: FormData) {
   revalidatePath("/defesa");
 }
 
+type Supabase = Awaited<ReturnType<typeof usuarioOuLogin>>;
+
+/**
+ * DEC-12: o banco tira a foto do local e põe o arquivo numa fila, porque o
+ * Postgres não apaga do Storage. Com a sessão da Defesa Civil, o app apaga
+ * pela API do Storage e confirma no banco. Falha aqui não desfaz a remoção:
+ * o arquivo fica na fila para a próxima vez.
+ */
+async function apagarFotosDaFila(supabase: Supabase) {
+  const { data } = await supabase.rpc("fotos_a_apagar");
+  if (!data?.length) return;
+  const apagadas: string[] = [];
+  for (const bucket of ["locais-fotos", "fotos-privadas"]) {
+    const caminhos = data
+      .filter((f) => f.r_bucket === bucket)
+      .map((f) => f.r_caminho);
+    if (!caminhos.length) continue;
+    const { error } = await supabase.storage.from(bucket).remove(caminhos);
+    if (!error) apagadas.push(...caminhos);
+  }
+  if (apagadas.length)
+    await supabase.rpc("fotos_apagadas", { p_caminhos: apagadas });
+}
+
+/** DEC-12: a Defesa Civil remove a foto de qualquer local, com motivo. */
+export async function removerFoto(
+  _prev: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const supabase = await usuarioOuLogin();
+  const { error } = await supabase.rpc("remover_foto_local", {
+    p_local: String(formData.get("local")),
+    p_motivo: String(formData.get("motivo") ?? ""),
+  });
+  if (error) return { error: mensagemErro(error) };
+  await apagarFotosDaFila(supabase);
+
+  revalidatePath("/locais", "layout");
+  revalidatePath("/defesa");
+  return { message: "Foto removida." };
+}
+
 export async function alterarStatusLocal(formData: FormData) {
   const supabase = await usuarioOuLogin();
-  await supabase.rpc("alterar_status_local", {
+  const status = String(formData.get("status"));
+  const { error } = await supabase.rpc("alterar_status_local", {
     p_id: String(formData.get("id")),
-    p_status: String(formData.get("status")),
+    p_status: status,
   });
+  // Remover o local também apaga a foto (DEC-12).
+  if (!error && status === "removido") await apagarFotosDaFila(supabase);
   revalidatePath("/locais", "layout");
   revalidatePath("/defesa");
 }

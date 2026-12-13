@@ -8,6 +8,7 @@ import {
   FormEditarLocal,
   FormEditarNecessidade,
   FormNecessidade,
+  FormRemoverFoto,
 } from "./painel";
 import { Icone, Selo } from "@/components/local-ui";
 import { botaoSecCls } from "@/components/ui";
@@ -53,10 +54,22 @@ async function Detalhe({ id }: { id: string }) {
     completo = data?.[0] ?? null;
   }
 
-  const foto = local.foto_path
-    ? supabase.storage.from("locais-fotos").getPublicUrl(local.foto_path).data
-        .publicUrl
-    : null;
+  // DEC-12: foto de alojamento fica no bucket privado; quem pode ver (Defesa
+  // Civil, coordenação, quem enviou) recebe uma URL assinada que vale 10 min.
+  // Para os demais a RLS recusa e a página mostra o aviso no lugar da foto.
+  let foto: string | null = null;
+  if (local.foto_path && local.tipo === "alojamento") {
+    if (user) {
+      const { data } = await supabase.storage
+        .from("fotos-privadas")
+        .createSignedUrl(local.foto_path, 600);
+      foto = data?.signedUrl ?? null;
+    }
+  } else if (local.foto_path) {
+    foto = supabase.storage.from("locais-fotos").getPublicUrl(local.foto_path)
+      .data.publicUrl;
+  }
+  const fotoPrivada = !foto && !!local.foto_path && local.tipo === "alojamento";
   const agora = agoraMs();
   // Urgentes primeiro (DEC-08), depois o que vence antes.
   const necessidades = [...local.necessidades].sort(
@@ -96,7 +109,9 @@ async function Detalhe({ id }: { id: string }) {
           />
         ) : (
           <div className="flex h-[190px] items-end rounded-[18px] bg-gradient-to-br from-[#b9c7d6] to-[#8fa3b8] p-3 text-[11px] font-semibold text-white">
-            Sem foto deste local
+            {fotoPrivada
+              ? "A foto de alojamento é vista só pela Defesa Civil e pela coordenação"
+              : "Sem foto deste local"}
           </div>
         )}
 
@@ -285,6 +300,9 @@ async function Detalhe({ id }: { id: string }) {
                   simulado: local.origem === "simulado",
                 }}
               />
+            )}
+            {papel === "defesa_civil" && local.foto_path && (
+              <FormRemoverFoto local={local.id} />
             )}
             <FormConfirmar />
             <FormNecessidade local={local.id} />
