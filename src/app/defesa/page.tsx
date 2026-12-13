@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { AssistenteDefesa } from "./assistente-defesa";
 import { verificarInformante } from "./actions";
 import { FormOrigem } from "./origem";
 import { BotaoConfirmar } from "@/components/confirmar";
@@ -225,6 +226,7 @@ async function Painel() {
   // vão para a lateral e os locais ocupam o resto em até duas colunas.
   return (
     <div className="grid gap-6 lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start">
+      <AssistenteDefesa />
       <aside className="flex flex-col gap-6 lg:sticky lg:top-[calc(var(--nav-h)+12px)]">
         <Pendentes />
         <div className="hidden lg:block">{ultimas}</div>
