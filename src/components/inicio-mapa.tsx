@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { buscarFotoProxima, type FotoProxima } from "@/lib/foto-proxima";
 import { rotuloOrigem, TIPO_LOCAL } from "@/lib/rotulos";
 import { AssistenteChat } from "./assistente-chat";
@@ -48,10 +48,13 @@ function FotoDoPonto({
   proxima?: FotoProxima;
 }) {
   const [falhou, setFalhou] = useState(false);
+  const [creditoAberto, setCreditoAberto] = useState(false);
+  const creditoId = useId();
+  const botao = useRef<HTMLButtonElement>(null);
   const url = local.fotoUrl ?? proxima?.url;
   if (!url || falhou) return <Icone tipo={local.tipo} tamanho="lg" />;
 
-  return (
+  const imagem = (
     <Image
       src={url}
       alt={proxima ? `Vista próxima de ${local.nome}` : `Foto de ${local.nome}`}
@@ -61,6 +64,61 @@ function FotoDoPonto({
       onError={() => setFalhou(true)}
       className="h-[88px] w-[88px] flex-none rounded-xl object-cover"
     />
+  );
+  if (!proxima) return imagem;
+
+  return (
+    <div
+      className="relative flex-none"
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") setCreditoAberto(true);
+      }}
+      onPointerLeave={(e) => {
+        if (
+          e.pointerType === "mouse" &&
+          !e.currentTarget.matches(":focus-within")
+        )
+          setCreditoAberto(false);
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setCreditoAberto(false);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && creditoAberto) {
+          botao.current?.focus();
+          setCreditoAberto(false);
+        }
+      }}
+    >
+      <button
+        ref={botao}
+        type="button"
+        aria-label={`Créditos da foto próxima de ${local.nome}`}
+        aria-expanded={creditoAberto}
+        aria-controls={creditoId}
+        onFocus={(e) => {
+          if (e.currentTarget.matches(":focus-visible")) setCreditoAberto(true);
+        }}
+        onClick={() => setCreditoAberto((aberto) => !aberto)}
+        className="block rounded-xl focus-visible:outline-2 focus-visible:outline-azul"
+      >
+        {imagem}
+      </button>
+      <div
+        id={creditoId}
+        hidden={!creditoAberto}
+        className="absolute top-full left-0 z-10 w-52 pt-1"
+      >
+        <a
+          href={proxima.pagina}
+          target="_blank"
+          rel="noreferrer"
+          className="block rounded-xl bg-white p-3 text-xs text-azul underline shadow-lg"
+        >
+          Foto próxima · {proxima.autor} · {proxima.licenca}
+        </a>
+      </div>
+    </div>
   );
 }
 
@@ -285,16 +343,6 @@ export function InicioMapa({
             />
             <div className="flex min-w-0 flex-col gap-1.5">
               <b className="text-[15px]">{selecionado.nome}</b>
-              {fotoProxima && (
-                <a
-                  href={fotoProxima.pagina}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-xs text-azul underline"
-                >
-                  Foto próxima · {fotoProxima.autor} · {fotoProxima.licenca}
-                </a>
-              )}
               {selecionado.endereco && (
                 <span className="text-xs text-mudo">
                   {selecionado.endereco}
