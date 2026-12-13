@@ -6,6 +6,14 @@ import { mensagemErro } from "@/lib/rotulos";
 import type { FormState } from "@/lib/form";
 import { usuarioOuLogin } from "@/lib/supabase/sessao";
 
+// RF-13: chave de idempotência (#99). Reenviar a mesma operação com a mesma chave
+// devolve o mesmo resultado, sem reservar nem entregar de novo.
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function chaveDe(formData: FormData): string | undefined {
+  const chave = String(formData.get("chave") ?? "");
+  return UUID.test(chave) ? chave : undefined;
+}
+
 export async function reservar(
   _prev: FormState,
   formData: FormData,
@@ -15,10 +23,13 @@ export async function reservar(
   if (!Number.isInteger(quantidade) || quantidade <= 0)
     return { error: "Informe uma quantidade maior que zero." };
 
+  // `p_chave` está no banco desde o #99, mas os tipos gerados ainda não têm o
+  // parâmetro: o `as` some quando `database.types.ts` for regenerado.
   const { data, error } = await supabase.rpc("reservar", {
     p_necessidade: String(formData.get("necessidade")),
     p_quantidade: quantidade,
-  });
+    p_chave: chaveDe(formData),
+  } as { p_necessidade: string; p_quantidade: number });
   if (error) return { error: mensagemErro(error) };
 
   revalidatePath("/locais", "layout");
@@ -90,9 +101,11 @@ export async function confirmarEntrega(
   const codigo = String(formData.get("codigo") ?? "").trim();
   if (!/^\d{6}$/.test(codigo)) return { error: "O código tem 6 dígitos." };
 
+  // Ver o comentário em `reservar` sobre o `as`.
   const { data, error } = await supabase.rpc("confirmar_entrega", {
     p_codigo: codigo,
-  });
+    p_chave: chaveDe(formData),
+  } as { p_codigo: string });
   if (error) return { error: mensagemErro(error) };
 
   revalidatePath("/locais", "layout");
