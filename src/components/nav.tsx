@@ -37,18 +37,18 @@ export async function Nav() {
     itens.push({ rotulo: "Defesa Civil", icone: "escudo", href: "/defesa" });
 
   return (
-    <header className="pointer-events-none absolute inset-x-0 top-0 z-[1100] flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+    <header className="pointer-events-none absolute inset-x-0 top-0 z-[1100] flex flex-wrap items-center justify-between gap-x-2 gap-y-3 px-4 py-4 sm:gap-3 sm:px-5">
       <Link
         href="/"
         aria-label="AjudaAI"
         className="pointer-events-auto inline-flex items-center"
       >
-        <span aria-hidden="true" className="marca-ajudaai w-32 sm:w-36" />
+        <span aria-hidden="true" className="marca-ajudaai w-28 sm:w-36" />
       </Link>
 
       <NavLinks itens={itens} />
 
-      <div className="vidro pointer-events-auto flex items-center gap-2 rounded-full p-1.5">
+      <div className="vidro pointer-events-auto flex shrink-0 items-center gap-1.5 rounded-full p-1.5 sm:gap-2">
         <InformacoesGerais />
         {podeCriarLocal(papel) && (
           <Link
@@ -81,7 +81,7 @@ export async function Nav() {
               {iniciais(user.email)}
             </Link>
             <form action={logout}>
-              <button className="rounded-full px-3 py-2 text-[13px] font-medium text-[#555b62] hover:bg-white/60">
+              <button className="min-h-9 rounded-full px-2.5 text-[13px] font-medium text-[#555b62] hover:bg-white/60 sm:px-3">
                 Sair
               </button>
             </form>
