@@ -61,7 +61,7 @@ Usadas na demonstração do [PITCH.md](PITCH.md) (Camila, Neusa, Márcio e Valdi
 - **Papel:** informante verificada e coordenadora do local
 - **Contexto de uso:** Galaxy J5 Prime (Android 8.1) com 2 GB de RAM, memória cheia e bateria fraca. A rede cai o tempo todo. Usa na chuva, com a tela molhada, o dia inteiro.
 - **Habilidade técnica:** 2
-- **Objetivo:** cadastrar o alojamento, abrir pedidos, confirmar as entregas e fechar o que já sobra. Na demonstração, coordena o Ginásio Municipal (ponto de coleta `…001` do seed).
+- **Objetivo:** cadastrar o alojamento, abrir pedidos, confirmar as entregas e fechar o que já sobra. Na demonstração, coordena a Quadra do Colégio Pelotense (ponto de coleta `…001` do seed).
 - **Frustrações e expectativas:** as fotos pesadas travam o envio, ela perde o que digitou quando a rede cai e o QR não lê com pouca luz. Quer registrar quem chega sem reserva e espera que tudo "salve sozinho".
 - **Comportamentos:** escreve o endereço do jeito que o povo fala, abre o mesmo pedido duas vezes, esquece a validade e divide o login com a filha.
 
