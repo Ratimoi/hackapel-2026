@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { logout } from "@/app/login/actions";
 import { getPerfil, podeCriarLocal } from "@/lib/perfil";
+import { InformacoesGerais } from "./informacoes-gerais";
 import { type ItemNav, NavLinks } from "./nav-links";
 
 function iniciais(email: string | undefined) {
@@ -13,16 +14,22 @@ export async function Nav() {
   const itens: ItemNav[] = [
     {
       rotulo: "Doar itens",
+      icone: "caixa",
       href: "/",
       tambem: ["/locais"],
     },
-    { rotulo: "Doar tempo", href: "/tarefas" },
-    { rotulo: "Receber", href: "/receber" },
-    { rotulo: "Transparência", href: "/transparencia" },
+    { rotulo: "Doar tempo", icone: "relogio", href: "/tarefas" },
+    { rotulo: "Receber", icone: "receber", href: "/receber" },
+    { rotulo: "Transparência", icone: "grafico", href: "/transparencia" },
   ];
-  if (user) itens.push({ rotulo: "Minhas reservas", href: "/reservas" });
+  if (user)
+    itens.push({
+      rotulo: "Minhas reservas",
+      icone: "reserva",
+      href: "/reservas",
+    });
   if (papel === "defesa_civil")
-    itens.push({ rotulo: "Defesa Civil", href: "/defesa" });
+    itens.push({ rotulo: "Defesa Civil", icone: "escudo", href: "/defesa" });
 
   return (
     <header className="pointer-events-none absolute inset-x-0 top-0 z-[1100] flex flex-wrap items-center justify-between gap-3 px-5 py-4">
@@ -37,6 +44,7 @@ export async function Nav() {
       <NavLinks itens={itens} />
 
       <div className="vidro pointer-events-auto flex items-center gap-2 rounded-full p-1.5">
+        <InformacoesGerais />
         {podeCriarLocal(papel) && (
           <Link
             href="/informante/novo"
