@@ -18,7 +18,7 @@ import {
 import { PanoramaIA } from "@/components/panorama-ia";
 import { dataHora } from "@/lib/formato";
 import { getPerfil } from "@/lib/perfil";
-import { ORIGEM, SELO, TIPO_LOCAL } from "@/lib/rotulos";
+import { rotuloOrigem, SELO, TIPO_LOCAL, tomOrigem } from "@/lib/rotulos";
 import { createClient } from "@/lib/supabase/server";
 
 function Acao({
@@ -92,7 +92,7 @@ async function Painel() {
     supabase
       .from("locais")
       .select(
-        "id, nome, tipo, status, selo, origem, autor_nome, necessidades(id, item, categoria, meta, entregue, status, origem)",
+        "id, nome, tipo, status, selo, origem, fonte, verificado_em, autor_nome, necessidades(id, item, categoria, meta, entregue, status, origem)",
       )
       .order("criado_em", { ascending: false }),
     supabase
@@ -120,9 +120,7 @@ async function Painel() {
                 {l.status}
               </Pilula>
               <Pilula>{SELO[l.selo]}</Pilula>
-              <Pilula tom={l.origem === "real" ? "verde" : "laranja"}>
-                {ORIGEM[l.origem]}
-              </Pilula>
+              <Pilula tom={tomOrigem(l)}>{rotuloOrigem(l)}</Pilula>
             </div>
             <div className="flex flex-wrap gap-2">
               {l.status === "ativo" ? (
