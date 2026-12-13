@@ -104,7 +104,7 @@ export function InicioMapa({
         className="absolute inset-0 z-0"
       />
 
-      <aside className="vidro absolute inset-x-3 bottom-3 z-[1000] flex max-h-[45%] flex-col gap-3.5 overflow-hidden rounded-[28px] p-[18px] md:inset-x-auto md:top-[92px] md:bottom-5 md:left-5 md:max-h-none md:w-[340px]">
+      <aside className="vidro absolute inset-x-3 bottom-3 z-[1000] flex max-h-[45%] flex-col gap-3.5 overflow-y-auto overscroll-contain rounded-[28px] p-[18px] md:inset-x-auto md:top-[92px] md:bottom-5 md:left-5 md:max-h-none md:w-[340px] md:overflow-hidden">
         <div>
           <h2 className="text-lg font-bold">Como você quer ajudar?</h2>
           <div className="mt-2.5 flex gap-2">
@@ -143,14 +143,14 @@ export function InicioMapa({
           className="min-h-12 rounded-[14px] border-0 bg-[rgba(120,120,128,.13)] px-3.5 text-sm text-tinta placeholder:text-[#6b7178] focus:ring-4 focus:ring-azul/15 focus:outline-none"
         />
 
-        <div className="flex gap-2 overflow-x-auto">
+        <div className="flex shrink-0 gap-2 overflow-x-auto">
           {chips.map((c) => (
             <button
               key={c.id}
               type="button"
               aria-pressed={filtro === c.id}
               onClick={() => setFiltro(c.id)}
-              className={`rounded-full px-3.5 py-[7px] text-[12.5px] whitespace-nowrap shadow-[0_1px_3px_rgba(30,45,70,.08)] ${
+              className={`flex min-h-11 items-center rounded-full px-4 text-[12.5px] whitespace-nowrap shadow-[0_1px_3px_rgba(30,45,70,.08)] ${
                 filtro === c.id
                   ? "bg-tinta font-semibold text-white"
                   : "bg-white/80 font-medium text-texto"
@@ -161,7 +161,7 @@ export function InicioMapa({
           ))}
         </div>
 
-        <div className="flex items-baseline justify-between">
+        <div className="flex shrink-0 items-baseline justify-between">
           <h2 className="text-[15px] font-bold">Precisam agora</h2>
           <Link
             href="/locais/o-que-falta"
@@ -170,7 +170,7 @@ export function InicioMapa({
             Ver todos
           </Link>
         </div>
-        <ul className="-mt-2 flex min-h-0 flex-1 flex-col overflow-y-auto">
+        <ul className="-mt-2 flex shrink-0 flex-col md:min-h-0 md:flex-1 md:shrink md:overflow-y-auto">
           {filtrados.length === 0 && (
             <li className="py-3 text-sm text-mudo">
               {locais.length === 0
