@@ -2,7 +2,8 @@
 
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
+import malha from "@/lib/geo/rio-grande-do-sul.json";
 import { pinDoTipo } from "./tipo-pin";
 
 export type PontoMapa = {
@@ -16,6 +17,30 @@ export type PontoMapa = {
 
 // Pelotas, RS: centro inicial quando ainda não há pontos.
 const CENTRO: L.LatLngTuple = [-31.7654, -52.3376];
+
+// IBGE, malha estadual do Rio Grande do Sul (43). GeoJSON usa longitude primeiro.
+const aneis = malha.features[0].geometry.coordinates.map((anel) =>
+  anel.map(([lng, lat]): L.LatLngTuple => [lat, lng]),
+);
+const limites = L.latLngBounds(aneis.flat());
+
+function dentroDoEstado(lat: number, lng: number) {
+  if (!limites.contains([lat, lng])) return false;
+  let dentro = false;
+  for (const anel of aneis) {
+    for (let i = 1; i < anel.length; i++) {
+      const [y1, x1] = anel[i - 1];
+      const [y2, x2] = anel[i];
+      if (
+        y1 > lat !== y2 > lat &&
+        lng < x1 + ((lat - y1) * (x2 - x1)) / (y2 - y1)
+      ) {
+        dentro = !dentro;
+      }
+    }
+  }
+  return dentro;
+}
 
 // Pino redondo com a letra do tipo (C, R ou A) e a contagem do que falta.
 // Montado com nós de texto (sem HTML interpolado).
@@ -51,6 +76,10 @@ export default function Mapa({
   onSelecionar?: (id: string) => void;
   className?: string;
 }) {
+  const pontosLocais = useMemo(
+    () => pontos.filter((p) => dentroDoEstado(p.lat, p.lng)),
+    [pontos],
+  );
   const ref = useRef<HTMLDivElement>(null);
   const mapaRef = useRef<L.Map | null>(null);
   const camadaRef = useRef<L.LayerGroup | null>(null);
@@ -63,11 +92,21 @@ export default function Mapa({
   // Cria o mapa uma única vez.
   useEffect(() => {
     if (!ref.current) return;
-    const mapa = L.map(ref.current, { zoomControl: false }).setView(CENTRO, 12);
+    const mapa = L.map(ref.current, {
+      zoomControl: false,
+    }).setView(CENTRO, 12);
+    let ultimoCentro = mapa.getCenter();
+    mapa.on("moveend", () => {
+      const centro = mapa.getCenter();
+      if (dentroDoEstado(centro.lat, centro.lng)) ultimoCentro = centro;
+      else if (!centro.equals(ultimoCentro))
+        mapa.panTo(ultimoCentro, { animate: false });
+    });
     L.control.zoom({ position: "bottomright" }).addTo(mapa);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 19,
-      attribution: "© OpenStreetMap",
+      noWrap: true,
+      attribution: "© OpenStreetMap · Limite estadual: IBGE",
     }).addTo(mapa);
     camadaRef.current = L.layerGroup().addTo(mapa);
     mapaRef.current = mapa;
@@ -81,14 +120,15 @@ export default function Mapa({
   // Enquadra todos os pontos quando a lista muda.
   useEffect(() => {
     const mapa = mapaRef.current;
-    if (!mapa || pontos.length === 0) return;
-    if (pontos.length === 1) mapa.setView([pontos[0].lat, pontos[0].lng], 14);
+    if (!mapa || pontosLocais.length === 0) return;
+    if (pontosLocais.length === 1)
+      mapa.setView([pontosLocais[0].lat, pontosLocais[0].lng], 14);
     else
       mapa.fitBounds(
-        pontos.map((p) => [p.lat, p.lng] as L.LatLngTuple),
+        pontosLocais.map((p) => [p.lat, p.lng] as L.LatLngTuple),
         { padding: [60, 60] },
       );
-  }, [pontos]);
+  }, [pontosLocais]);
 
   // Redesenha os pinos (o selecionado fica maior).
   useEffect(() => {
@@ -108,7 +148,7 @@ export default function Mapa({
 
   // Centraliza no pino escolhido.
   useEffect(() => {
-    const p = pontos.find((x) => x.id === selecionadoId);
+    const p = pontosLocais.find((x) => x.id === selecionadoId);
     if (p && mapaRef.current) mapaRef.current.panTo([p.lat, p.lng]);
     // Só reage à troca de seleção, não a cada mudança da lista.
     // eslint-disable-next-line react-hooks/exhaustive-deps

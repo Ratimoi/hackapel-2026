@@ -85,15 +85,13 @@ export function ListaFalta({
             role="switch"
             checked={soConfirmados}
             onChange={(e) => setSoConfirmados(e.target.checked)}
-            className="h-7 w-[46px] cursor-pointer appearance-none rounded-full bg-[#c9cdd2] transition-colors checked:bg-verde"
+            className="h-7 w-[46px] cursor-pointer appearance-none rounded-full bg-[#c9cdd2] checked:bg-verde"
             style={{
               backgroundImage:
                 "radial-gradient(circle at center, #fff 10px, transparent 11px)",
               backgroundSize: "28px 28px",
               backgroundRepeat: "no-repeat",
-              backgroundPosition: soConfirmados
-                ? "right 0 center"
-                : "left 0 center",
+              backgroundPosition: soConfirmados ? "100% center" : "0% center",
             }}
           />
         </label>
