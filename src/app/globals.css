@@ -65,6 +65,19 @@ body {
   font-family: var(--font-dm-sans), system-ui, sans-serif;
 }
 
+/* As trocas de cor ficam nos espaços entre o símbolo, “Ajuda” e “AI”. */
+.marca-ajudaai {
+  aspect-ratio: 518 / 118;
+  --azul-marca: #1267c7;
+  background: linear-gradient(
+    to right,
+    var(--azul-marca) 28%,
+    var(--tinta) 28% 81%,
+    var(--azul-marca) 81%
+  );
+  mask: url("/ajudaai.png") center / contain no-repeat;
+}
+
 /* vidro: painéis translúcidos sobre o mapa */
 .vidro {
   background: rgba(255, 255, 255, 0.74);
