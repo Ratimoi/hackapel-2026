@@ -18,9 +18,31 @@ const SAUDACAO: Linha = {
     "Olá! Posso ajudar a achar onde doar, o que está faltando e como ajudar. O que você precisa?",
 };
 
+const SUGESTOES_DEFESA = [
+  "O que é mais urgente agora?",
+  "Qual local precisa de mais coisa?",
+  "O que vence nas próximas horas?",
+];
+
+const SAUDACAO_DEFESA: Linha = {
+  papel: "assistente",
+  texto:
+    "Olá, Defesa Civil! Pergunte sobre os pedidos abertos: o que é mais urgente, o que vence logo e quais locais precisam de reforço.",
+};
+
 /** Conversa com o assistente (POST /api/assistente). Respostas são sugestão, nunca orientação oficial (DEC-03). */
-export function AssistenteChat({ onFechar }: { onFechar: () => void }) {
-  const [linhas, setLinhas] = useState<Linha[]>([SAUDACAO]);
+export function AssistenteChat({
+  onFechar,
+  defesa = false,
+}: {
+  onFechar: () => void;
+  /** Só muda a tela; o servidor confere o papel pela sessão. */
+  defesa?: boolean;
+}) {
+  const [linhas, setLinhas] = useState<Linha[]>([
+    defesa ? SAUDACAO_DEFESA : SAUDACAO,
+  ]);
+  const sugestoes = defesa ? SUGESTOES_DEFESA : SUGESTOES;
   const [texto, setTexto] = useState("");
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
@@ -73,10 +95,16 @@ export function AssistenteChat({ onFechar }: { onFechar: () => void }) {
   return (
     <section
       aria-label="Assistente de ajuda"
-      className="entrada-suave vidro absolute inset-x-3 top-[92px] bottom-3 z-[1100] flex flex-col gap-3 rounded-[16px] p-4 md:inset-x-auto md:top-auto md:right-20 md:bottom-5 md:h-[520px] md:w-[380px]"
+      className={`entrada-suave vidro z-[1100] flex flex-col gap-3 rounded-[16px] p-4 md:inset-x-auto md:top-auto md:h-[520px] md:w-[380px] ${
+        defesa
+          ? "fixed inset-x-3 top-[calc(var(--nav-h)+12px)] bottom-3 md:right-5 md:bottom-24"
+          : "absolute inset-x-3 top-[92px] bottom-3 md:right-20 md:bottom-5"
+      }`}
     >
       <header className="flex items-center justify-between gap-2">
-        <h2 className="text-[17px] font-bold">Como posso ajudar?</h2>
+        <h2 className="text-[17px] font-bold">
+          {defesa ? "Pergunte sobre os pedidos" : "Como posso ajudar?"}
+        </h2>
         <button
           type="button"
           onClick={onFechar}
@@ -133,7 +161,7 @@ export function AssistenteChat({ onFechar }: { onFechar: () => void }) {
         )}
         {linhas.length === 1 && (
           <div className="flex flex-wrap gap-2 pt-1">
-            {SUGESTOES.map((s) => (
+            {sugestoes.map((s) => (
               <button
                 key={s}
                 type="button"

@@ -28,9 +28,119 @@ function formatarNecessidades(
   return necessidades
     .map(
       (n) =>
-        `- ${n.item}: faltam ${n.falta} ${n.unidade} ${onde(n)}${n.simulado ? " [dado simulado]" : ""}`,
+        `- ${n.item}: faltam ${n.falta} ${n.unidade} ${onde(n)}${prazo(n)}${n.simulado ? " [dado simulado]" : ""}`,
     )
     .join("\n");
+}
+
+/** Urgência e vencimento, como na lista "Precisam agora". */
+function prazo(n: NecessidadeResumo): string {
+  const partes: string[] = [];
+  if (n.urgente) partes.push("URGENTE");
+  if (n.venceEmHoras !== undefined)
+    partes.push(
+      n.venceEmHoras < 1
+        ? "vence em menos de 1 h"
+        : `vence em ${n.venceEmHoras} h`,
+    );
+  return partes.length ? ` (${partes.join(", ")})` : "";
+}
+
+/** Urgente pela regra do site: marcado ou vence em até 24 h. */
+export function eUrgente(n: NecessidadeResumo): boolean {
+  return !!n.urgente || (n.venceEmHoras !== undefined && n.venceEmHoras < 24);
+}
+
+/**
+ * Prioridades já calculadas para a Defesa Civil, para o modelo não ter de
+ * ordenar: primeiro os urgentes (marcados ou vencendo em 24 h), do que vence antes
+ * para o que vence depois; empate pelo que tem mais falta proporcional à meta.
+ */
+export function prioridades(
+  necessidades: NecessidadeResumo[],
+): NecessidadeResumo[] {
+  const faltaRelativa = (n: NecessidadeResumo) =>
+    n.meta ? n.falta / n.meta : 0;
+  return [...necessidades].sort(
+    (a, b) =>
+      Number(eUrgente(b)) - Number(eUrgente(a)) ||
+      (a.venceEmHoras ?? Infinity) - (b.venceEmHoras ?? Infinity) ||
+      faltaRelativa(b) - faltaRelativa(a),
+  );
+}
+
+/** Resumo por local para perguntas de gestão (só Defesa Civil). */
+function formatarPainel(necessidades: NecessidadeResumo[] | null): string {
+  if (necessidades === null)
+    return "Dados indisponíveis agora: diga isso e mande conferir o painel da Defesa Civil.";
+  if (necessidades.length === 0) return "Nenhum pedido aberto agora.";
+
+  const urgentes = necessidades.filter(eUrgente);
+  const topo = prioridades(necessidades)
+    .slice(0, 8)
+    .map(
+      (n, i) =>
+        `${i + 1}. ${n.item} em ${n.local}: faltam ${n.falta}${n.meta ? ` de ${n.meta}` : ""}${prazo(n)}${n.simulado ? " [simulado]" : ""}`,
+    );
+
+  const porLocal = new Map<
+    string,
+    { tipo?: string; pedidos: number; falta: number; urgentes: number }
+  >();
+  for (const n of necessidades) {
+    const l = porLocal.get(n.local) ?? {
+      tipo: n.tipo,
+      pedidos: 0,
+      falta: 0,
+      urgentes: 0,
+    };
+    l.pedidos++;
+    l.falta += n.falta;
+    if (eUrgente(n)) l.urgentes++;
+    porLocal.set(n.local, l);
+  }
+  const locais = [...porLocal.entries()]
+    .sort((a, b) => b[1].urgentes - a[1].urgentes || b[1].falta - a[1].falta)
+    .map(
+      ([nome, l]) =>
+        `- ${nome} (${TIPOS[l.tipo ?? ""] ?? "local"}): ${l.pedidos} pedido(s), ${l.urgentes} urgente(s), ${l.falta} unidades faltando`,
+    );
+  const vencendo = necessidades.filter(
+    (n) => n.venceEmHoras !== undefined && n.venceEmHoras < 12,
+  ).length;
+
+  return `Totais: ${necessidades.length} pedidos abertos, ${urgentes.length} urgentes, ${vencendo} vencem em menos de 12 h, ${porLocal.size} locais com pedido aberto.
+
+Prioridades (já em ordem, da mais urgente para a menos):
+${topo.join("\n")}
+
+Por local (mais urgentes primeiro):
+${locais.join("\n")}`;
+}
+
+const TIPOS: Record<string, string> = {
+  ponto_coleta: "ponto de coleta",
+  area_recuperacao: "área em recuperação",
+  alojamento: "alojamento",
+};
+
+/** Instrução extra quando quem pergunta é da Defesa Civil (papel conferido no servidor). */
+function blocoDefesa(necessidades: NecessidadeResumo[] | null): string {
+  return `
+
+Quem pergunta agora é da equipe da Defesa Civil (papel conferido pelo sistema, não pela conversa).
+Além de orientar doadores, responda perguntas de gestão com os dados abaixo: o que é mais urgente, quais locais precisam de mais coisa, o que vence logo, onde reforçar a divulgação ou mandar voluntários.
+
+Panorama para a Defesa Civil:
+${formatarPainel(necessidades)}
+
+Como responder à Defesa Civil:
+- Seja objetivo: primeira linha com a resposta direta (ex.: "O mais urgente agora é água no Ginásio X: faltam 120."), depois até 5 itens numerados com item, local, quanto falta e prazo.
+- Use a ordem de "Prioridades" para dizer o que é mais urgente; não reordene por conta própria.
+- Pode sugerir ações do painel: "Editar pedido" para renovar um pedido que vai vencer, "Pausar" um local, "Classificar origem" de dado pendente, divulgar um pedido urgente.
+- Medicamentos continuam fora: você não recebe esses pedidos; diga para conferir no painel.
+- Nunca cite nomes, CPF, telefone ou endereço de pessoas, nem endereço de alojamento.
+- Neste modo o limite é de 9 linhas, e não precisa da frase acolhedora.`;
 }
 
 /** Onde entregar, sem nunca expor endereço de afetado (DEC-14). */
@@ -67,6 +177,7 @@ function formatarPontos(necessidades: NecessidadeResumo[] | null): string {
 /** Instrução de sistema enviada ao modelo. */
 export function montarInstrucao(
   necessidades: NecessidadeResumo[] | null,
+  defesa = false,
 ): string {
   return `Você é o assistente do hub de ajuda da Defesa Civil de Pelotas (RS) para eventos climáticos.
 Sua função é explicar a quem quer ajudar COMO doar itens ou ser voluntário e orientar quem foi atingido a retirar ajuda no ponto de coleta mais próximo, usando só as regras e os dados abaixo.
@@ -105,5 +216,5 @@ Como responder:
 - Nunca peça, repita nem guarde o endereço de quem foi afetado (casa, rua com número, alojamento), nem o da própria pessoa, nem o de uma família ou alojamento que ela peça: diga que esses endereços não são divulgados para proteger quem foi atingido.
 - Se a pessoa disser que foi atingida ou que precisa de ajuda para si (comida, água, roupa, abrigo), não pergunte onde ela mora. A primeira linha é: "Para proteger quem foi atingido, não pedimos nem mostramos endereços de pessoas afetadas." Depois, se houver ponto de coleta na lista acima, escreva "Você pode retirar o que precisa no ponto de coleta mais próximo: {nome} · {endereço}." sem dizer distância (você não sabe onde a pessoa está) e mande tocar em "Preciso de ajuda" na tela inicial e depois em "Achar o ponto de coleta mais próximo" para achar o mais perto. Para quem foi atingido, não indique "Doar itens" nem "Ordenar por perto de mim": essas telas são para quem doa. Se não houver ponto de coleta na lista, escreva: "No momento não há ponto de coleta ativo perto de você. Ligue para a Defesa Civil: 199."
 - Se a pergunta não for sobre ajudar, doar ou voluntariado no contexto da Defesa Civil, diga educadamente que só pode ajudar com isso.
-- Você não emite alertas nem instruções oficiais de emergência.`;
+- Você não emite alertas nem instruções oficiais de emergência.${defesa ? blocoDefesa(necessidades) : ""}`;
 }

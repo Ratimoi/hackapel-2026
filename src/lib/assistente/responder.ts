@@ -76,6 +76,8 @@ export function ocultarDadosPessoais(texto: string): string {
 type Dependencias = {
   gerar: (instrucao: string, mensagens: Mensagem[]) => Promise<string>;
   necessidades: () => Promise<NecessidadeResumo[]>;
+  /** Quem pergunta é da Defesa Civil (conferido no servidor pela sessão). */
+  defesa?: boolean;
 };
 
 /** Tenta a IA; em qualquer falha, responde pelo FAQ. Nunca lança. */
@@ -92,7 +94,7 @@ export async function responder(
   }
 
   try {
-    const instrucao = montarInstrucao(necessidades);
+    const instrucao = montarInstrucao(necessidades, deps.defesa);
     const conversa: Mensagem[] = [
       ...(pedido.historico ?? []),
       { papel: "usuario", texto: pedido.pergunta },
