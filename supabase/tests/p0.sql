@@ -1092,5 +1092,90 @@ begin
 end;
 $$;
 
+-- Privacidade dos afetados (DEC-14, RF-18): o público não recebe endereço de afetado.
+do $$
+declare
+  dc constant uuid := '00000000-0000-0000-0000-0000000000d1';
+  v1 constant uuid := '00000000-0000-0000-0000-0000000000b2';
+  l_ponto uuid; l_area uuid; l_aloj uuid; r record; n integer;
+begin
+  execute 'reset role';
+  insert into public.locais (tipo, nome, endereco, lat, lng, autor_nome, origem) values
+    ('ponto_coleta', 'Ponto DEC14', 'Rua das Flores, 120, Fragata, Pelotas', -31.76123, -52.34567, 't', 'simulado'),
+    ('area_recuperacao', 'Area DEC14', 'Rua 15 de Novembro, 120, Areal, Pelotas', -31.76123, -52.34567, 't', 'simulado'),
+    ('alojamento', 'Aloj DEC14', 'Rua das Palmeiras, 45, Fragata, Pelotas - RS', -31.76123, -52.34567, 't', 'simulado');
+  select id into l_ponto from public.locais where nome = 'Ponto DEC14';
+  select id into l_area from public.locais where nome = 'Area DEC14';
+  select id into l_aloj from public.locais where nome = 'Aloj DEC14';
+
+  perform set_config('request.jwt.claims', '', true);
+  execute 'set local role anon';
+  select endereco, lat, lng into r from public.locais where id = l_ponto;
+  if r.endereco <> 'Rua das Flores, 120, Fragata, Pelotas' or r.lat <> -31.76123 then
+    raise exception 'FALHA: RF-18 ponto de coleta deveria ser público e exato (%, %)', r.endereco, r.lat;
+  end if;
+  select endereco, lat, lng into r from public.locais where id = l_area;
+  if r.endereco ~ '120' or r.endereco not like 'Rua 15 de Novembro%' or r.lat <> -31.761 then
+    raise exception 'FALHA: RF-18 área em recuperação mostra número ou pino exato (%, %)', r.endereco, r.lat;
+  end if;
+  select endereco, lat, lng into r from public.locais where id = l_aloj;
+  if r.endereco <> 'Fragata' or r.lat <> -31.76 or r.lng <> -52.35 then
+    raise exception 'FALHA: RF-18 alojamento deveria mostrar só o bairro e pino em área (%, %, %)', r.endereco, r.lat, r.lng;
+  end if;
+  begin
+    perform endereco_completo from public.locais limit 1;
+    raise exception 'FALHA: RF-18 anônimo leu endereco_completo';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  begin
+    perform lat_exata from public.locais limit 1;
+    raise exception 'FALHA: RF-18 anônimo leu lat_exata';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  begin
+    perform * from public.local_completo(l_aloj);
+    raise exception 'FALHA: RF-18 anônimo chamou local_completo';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+
+  -- doador autenticado: mesma coisa
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', v1, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  begin
+    perform * from public.local_completo(l_aloj);
+    raise exception 'FALHA: RF-18 doador leu o endereço completo do alojamento';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+  begin
+    perform endereco_completo from public.locais limit 1;
+    raise exception 'FALHA: RF-18 doador leu endereco_completo';
+  exception when others then if sqlerrm like 'FALHA%' then raise; end if; end;
+
+  -- Defesa Civil vê o completo
+  execute 'reset role';
+  perform set_config('request.jwt.claims', json_build_object('sub', dc, 'role', 'authenticated')::text, true);
+  execute 'set local role authenticated';
+  select * into r from public.local_completo(l_aloj);
+  if r.r_endereco <> 'Rua das Palmeiras, 45, Fragata, Pelotas - RS' or r.r_lat <> -31.76123 then
+    raise exception 'FALHA: RF-18 Defesa Civil não recebeu o endereço completo (%)', r.r_endereco;
+  end if;
+
+  -- editar o endereço não vaza: o público continua reduzido
+  perform public.editar_local(l_aloj, null, 'Rua Nova, 9, Areal, Pelotas', null);
+  execute 'reset role';
+  perform set_config('request.jwt.claims', '', true);
+  execute 'set local role anon';
+  if (select endereco from public.locais where id = l_aloj) <> 'Areal' then
+    raise exception 'FALHA: RF-18 edição do alojamento vazou a rua';
+  end if;
+
+  -- orientação: ponto de coleta mais próximo, sem alojamento nem área
+  select count(*) into n from public.ponto_coleta_mais_proximo(-31.7612, -52.3456) p
+   where p.r_local in (l_aloj, l_area);
+  if n <> 0 then raise exception 'FALHA: RF-18 orientação apontou alojamento ou área'; end if;
+  if (select p.r_local from public.ponto_coleta_mais_proximo(-31.7612, -52.3456) p limit 1) <> l_ponto then
+    raise exception 'FALHA: RF-18 o ponto de coleta mais próximo deveria vir primeiro';
+  end if;
+  execute 'reset role';
+end;
+$$;
+
 select 'testes P0 ok' as resultado;
 rollback;
