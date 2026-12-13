@@ -361,6 +361,9 @@ export default function DefesaPage() {
         <Link href="/defesa/avulsas" className={botaoSecCls}>
           Entradas avulsas
         </Link>
+        <Link href="/defesa/usuarios" className={botaoSecCls}>
+          Usuários e papéis
+        </Link>
       </div>
       <Suspense
         fallback={
