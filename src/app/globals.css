@@ -3,6 +3,10 @@
 :root {
   /* altura do menu flutuante: duas linhas no celular, uma a partir de md */
   --nav-h: 132px;
+  --duracao-toque: 100ms;
+  --duracao-controle: 160ms;
+  --duracao-entrada: 220ms;
+  --curva-movimento: cubic-bezier(0.2, 0.8, 0.2, 1);
   --azul: #0f6fdb;
   --azul-claro: #dcebff;
   --azul-escuro: #0b4fa8;
@@ -108,4 +112,82 @@ body {
 }
 .leaflet-bottom.leaflet-right {
   z-index: 1000;
+}
+
+:where(button, [role="button"]):not(:disabled, [aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+:where(button, [role="button"]):is(:disabled, [aria-disabled="true"]) {
+  cursor: default;
+}
+
+:where(button, a[href], input[role="switch"]):focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(button, a[href], input, textarea, select) {
+    transition-property:
+      color, background-color, border-color, box-shadow, opacity;
+    transition-duration: var(--duracao-controle);
+    transition-timing-function: var(--curva-movimento);
+  }
+
+  :where(button, a.rounded-full, a[role="button"]) {
+    transition-property:
+      color, background-color, box-shadow, opacity, translate, scale;
+  }
+
+  .acao-elevada:focus-visible:not(:disabled, :active) {
+    translate: 0 -2px;
+    box-shadow: 0 3px 8px rgba(30, 45, 70, 0.16);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .acao-elevada:hover:not(:disabled, :active) {
+      translate: 0 -2px;
+      box-shadow: 0 3px 8px rgba(30, 45, 70, 0.16);
+    }
+
+    :where(button:enabled, a.rounded-full[href], a[role="button"]):not(
+        [aria-disabled="true"]
+      ):hover {
+      translate: 0 -1px;
+    }
+  }
+
+  :where(button:enabled, a.rounded-full[href], a[role="button"]):not(
+      [aria-disabled="true"]
+    ):active {
+    translate: 0 0;
+    scale: 0.98;
+    transition-duration: var(--duracao-toque);
+  }
+
+  input[role="switch"] {
+    transition-property: background-color, background-position;
+  }
+
+  .entrada-suave {
+    animation: entrada-suave var(--duracao-entrada) var(--curva-movimento);
+  }
+}
+
+@keyframes entrada-suave {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse {
+    animation: none;
+  }
 }
