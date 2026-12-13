@@ -21,6 +21,9 @@ export type NecessidadeResumo = {
   falta: number;
   unidade: string;
   local: string;
-  bairro?: string;
+  /** `ponto_coleta`, `area_recuperacao` ou `alojamento`. */
+  tipo?: string;
+  /** Só de ponto de coleta (DEC-14). */
+  endereco?: string;
   simulado: boolean;
 };

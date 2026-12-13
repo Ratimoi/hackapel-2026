@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { alterarStatusNecessidade } from "../actions";
+import { ConfirmarComunidade } from "./confirmar";
 import { FormConfirmar, FormNecessidade } from "./painel";
 import { Icone, Selo } from "@/components/local-ui";
 import { botaoSecCls } from "@/components/ui";
@@ -113,6 +114,12 @@ async function Detalhe({ id }: { id: string }) {
         >
           Como chegar
         </a>
+
+        {/* RF-11: só informante e coordenador confirmam; a RPC recusa o autor. */}
+        {(papel === "informante" || papel === "coordenador") &&
+          local.status === "ativo" && (
+            <ConfirmarComunidade local={local.id} selo={local.selo} />
+          )}
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col gap-3">

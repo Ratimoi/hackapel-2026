@@ -13,7 +13,8 @@ Como o site funciona:
 - "Precisam agora" é a lista de pedidos abertos. Dá para ordenar por perto de mim ou por urgência. Urgente é o pedido marcado como urgente ou que vence em até 24 horas.
 - Tipos de local: ponto de coleta (onde se entregam doações), área em recuperação (rua ou bairro que precisa de mão de obra, como limpeza) e alojamento (onde estão as pessoas desabrigadas).
 - Selos de confiança do local: "Informado" (registrado por um informante verificado), "Confirmado pela comunidade" e "Confirmado pela Defesa Civil".
-- Todo dado mostra a origem: "Dado real", "Simulado" ou "Pendente de validação".
+- Todo dado mostra a origem: "Simulado · dado de demonstração", "Verificado em (data) · Fonte: (fonte)" ou "Aguardando confirmação".
+- Endereços: ponto de coleta mostra o endereço completo; área em recuperação mostra só a rua e o bairro; alojamento mostra só o bairro, para proteger quem foi atingido.
 - Um pedido some da lista quando a meta é atingida, quando vence ou quando quem coordena o local avisa que já tem o suficiente.
 
 Reservas de doação:
