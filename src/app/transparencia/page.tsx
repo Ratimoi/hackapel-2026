@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { Pagina, Pilula, Progresso, Vazio, cartaoCls } from "@/components/ui";
-import { ORIGEM, TIPO_LOCAL } from "@/lib/rotulos";
+import { rotuloOrigem, TIPO_LOCAL, tomOrigem } from "@/lib/rotulos";
 import { createClient } from "@/lib/supabase/server";
 
 function Numero({ valor, rotulo }: { valor: number; rotulo: string }) {
@@ -50,8 +50,8 @@ async function Painel() {
                 </Link>
                 <p className="text-sm text-mudo">{TIPO_LOCAL[l.r_tipo]}</p>
               </div>
-              <Pilula tom={l.r_origem === "real" ? "verde" : "laranja"}>
-                {ORIGEM[l.r_origem]}
+              <Pilula tom={tomOrigem({ origem: l.r_origem })}>
+                {rotuloOrigem({ origem: l.r_origem })}
               </Pilula>
             </div>
             {l.r_meta > 0 ? (

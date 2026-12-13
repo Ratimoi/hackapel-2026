@@ -5,9 +5,9 @@ import { alterarStatusNecessidade } from "../actions";
 import { FormConfirmar, FormNecessidade } from "./painel";
 import { Icone, Selo } from "@/components/local-ui";
 import { botaoSecCls } from "@/components/ui";
-import { dataHora, rotuloExpira } from "@/lib/formato";
+import { rotuloExpira } from "@/lib/formato";
 import { getPerfil } from "@/lib/perfil";
-import { TIPO_LOCAL } from "@/lib/rotulos";
+import { rotuloOrigem, TIPO_LOCAL } from "@/lib/rotulos";
 import { createClient } from "@/lib/supabase/server";
 
 // Fora do componente: a hora atual muda a cada requisição (a página é dinâmica).
@@ -102,13 +102,7 @@ async function Detalhe({ id }: { id: string }) {
             {local.endereco ?? "Localização no mapa"}
           </li>
           <li>Informado por {local.autor_nome ?? "—"}</li>
-          <li className="text-mudo">
-            {local.origem === "real" && local.fonte && local.verificado_em
-              ? `Verificado em ${dataHora(local.verificado_em)} · Fonte: ${local.fonte}`
-              : local.origem === "simulado"
-                ? "Simulado · dado de demonstração"
-                : "Aguardando confirmação"}
-          </li>
+          <li className="text-mudo">{rotuloOrigem(local)}</li>
         </ul>
 
         <a

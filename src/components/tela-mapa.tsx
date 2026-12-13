@@ -14,7 +14,7 @@ export async function TelaMapa({
     supabase
       .from("locais")
       .select(
-        "id, nome, tipo, endereco, lat, lng, selo, origem, necessidades(id, item, meta, entregue, reservado, validade, urgente)",
+        "id, nome, tipo, endereco, lat, lng, selo, origem, fonte, verificado_em, necessidades(id, item, meta, entregue, reservado, validade, urgente)",
       )
       .order("criado_em", { ascending: false }),
     supabase.rpc("necessidades_ativas", {
@@ -41,6 +41,8 @@ export async function TelaMapa({
         lng: l.lng,
         selo: l.selo,
         origem: l.origem,
+        fonte: l.fonte,
+        verificado_em: l.verificado_em,
         distanciaKm: ordem.get(l.id)?.distanciaKm ?? null,
         urgente: necessidades.some((n) => n.urgente && n.entregue < n.meta),
         necessidades: necessidades.map(
