@@ -133,9 +133,7 @@ export function FormEditarLocal({
           <select name="selo" defaultValue={local.selo} className={inputCls}>
             <option value="informado">Informado</option>
             <option value="comunidade">Confirmado pela comunidade</option>
-            <option value="defesa_civil">
-              Confirmado pela Defesa Civil
-            </option>
+            <option value="defesa_civil">Confirmado pela Defesa Civil</option>
           </select>
         </Campo>
         <Aviso erro={state.error} mensagem={state.message} />

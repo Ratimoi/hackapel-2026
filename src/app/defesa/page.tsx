@@ -264,101 +264,101 @@ async function Painel() {
                 </div>
               </summary>
               <div className="mt-4 flex flex-col gap-4">
-              <div className="border-t border-linha pt-3">
-                <div className="flex flex-wrap gap-2">
-                  {l.status === "ativo" ? (
-                    <Acao
-                      action={alterarStatusLocal}
-                      id={l.id}
-                      status="pausado"
-                      rotulo={`Pausar local ${l.nome}`}
-                      pergunta={`Pausar "${l.nome}"? Ele some do mapa público na hora.`}
-                    >
-                      Pausar local
-                    </Acao>
-                  ) : (
-                    <Acao
-                      action={alterarStatusLocal}
-                      id={l.id}
-                      status="ativo"
-                      rotulo={`Reativar local ${l.nome}`}
-                    >
-                      Reativar local
-                    </Acao>
-                  )}
-                  {l.status !== "removido" && (
-                    <Acao
-                      action={alterarStatusLocal}
-                      id={l.id}
-                      status="removido"
-                      rotulo={`Remover local ${l.nome}`}
-                      pergunta={`Remover "${l.nome}"? Ele sai do mapa público e não volta pela tela.`}
-                    >
-                      Remover local
-                    </Acao>
-                  )}
-                </div>
-                <FormOrigem
-                  entidade="local"
-                  id={l.id}
-                  origem={l.origem}
-                  fonte={l.fonte}
-                />
-              </div>
-              <ul className="grid gap-3 empty:hidden">
-                {l.necessidades.map((n) => (
-                  <li
-                    key={n.id}
-                    className="min-w-0 rounded-xl bg-papel p-3.5 text-sm sm:p-4"
-                  >
-                    <p className="font-semibold text-tinta">
-                      {inicialMaiuscula(n.item)}
-                    </p>
-                    <p className="mt-1 text-sm text-mudo">
-                      {n.entregue}/{n.meta} · {n.status}
-                      {n.categoria === "medicamento" &&
-                        " · medicamento (privado)"}
-                    </p>
-                    <div className="mt-1.5">
-                      {n.origem !== "simulado" && (
-                        <Pilula tom={tomOrigem(n)}>{rotuloOrigem(n)}</Pilula>
-                      )}
-                    </div>
-                    <div className="mt-2 flex flex-wrap gap-2">
+                <div className="border-t border-linha pt-3">
+                  <div className="flex flex-wrap gap-2">
+                    {l.status === "ativo" ? (
                       <Acao
-                        action={alterarStatusNecessidade}
-                        id={n.id}
-                        status={n.status === "ativa" ? "pausada" : "ativa"}
-                        rotulo={`${n.status === "ativa" ? "Pausar" : "Retomar"} ${n.item}`}
-                        pergunta={
-                          n.status === "ativa"
-                            ? `Pausar "${n.item}"? Ele some da lista pública na hora.`
-                            : undefined
-                        }
+                        action={alterarStatusLocal}
+                        id={l.id}
+                        status="pausado"
+                        rotulo={`Pausar local ${l.nome}`}
+                        pergunta={`Pausar "${l.nome}"? Ele some do mapa público na hora.`}
                       >
-                        {n.status === "ativa" ? "Pausar" : "Retomar"}
+                        Pausar local
                       </Acao>
-                      {n.status !== "removida" && (
+                    ) : (
+                      <Acao
+                        action={alterarStatusLocal}
+                        id={l.id}
+                        status="ativo"
+                        rotulo={`Reativar local ${l.nome}`}
+                      >
+                        Reativar local
+                      </Acao>
+                    )}
+                    {l.status !== "removido" && (
+                      <Acao
+                        action={alterarStatusLocal}
+                        id={l.id}
+                        status="removido"
+                        rotulo={`Remover local ${l.nome}`}
+                        pergunta={`Remover "${l.nome}"? Ele sai do mapa público e não volta pela tela.`}
+                      >
+                        Remover local
+                      </Acao>
+                    )}
+                  </div>
+                  <FormOrigem
+                    entidade="local"
+                    id={l.id}
+                    origem={l.origem}
+                    fonte={l.fonte}
+                  />
+                </div>
+                <ul className="grid gap-3 empty:hidden">
+                  {l.necessidades.map((n) => (
+                    <li
+                      key={n.id}
+                      className="min-w-0 rounded-xl bg-papel p-3.5 text-sm sm:p-4"
+                    >
+                      <p className="font-semibold text-tinta">
+                        {inicialMaiuscula(n.item)}
+                      </p>
+                      <p className="mt-1 text-sm text-mudo">
+                        {n.entregue}/{n.meta} · {n.status}
+                        {n.categoria === "medicamento" &&
+                          " · medicamento (privado)"}
+                      </p>
+                      <div className="mt-1.5">
+                        {n.origem !== "simulado" && (
+                          <Pilula tom={tomOrigem(n)}>{rotuloOrigem(n)}</Pilula>
+                        )}
+                      </div>
+                      <div className="mt-2 flex flex-wrap gap-2">
                         <Acao
                           action={alterarStatusNecessidade}
                           id={n.id}
-                          status="removida"
-                          rotulo={`Remover ${n.item}`}
-                          pergunta={`Remover "${n.item}"? Ele sai da lista pública e não volta pela tela.`}
+                          status={n.status === "ativa" ? "pausada" : "ativa"}
+                          rotulo={`${n.status === "ativa" ? "Pausar" : "Retomar"} ${n.item}`}
+                          pergunta={
+                            n.status === "ativa"
+                              ? `Pausar "${n.item}"? Ele some da lista pública na hora.`
+                              : undefined
+                          }
                         >
-                          Remover
+                          {n.status === "ativa" ? "Pausar" : "Retomar"}
                         </Acao>
-                      )}
-                    </div>
-                    <FormOrigem
-                      entidade="necessidade"
-                      id={n.id}
-                      origem={n.origem}
-                      fonte={n.fonte}
-                    />
-                  </li>
-                ))}
-              </ul>
+                        {n.status !== "removida" && (
+                          <Acao
+                            action={alterarStatusNecessidade}
+                            id={n.id}
+                            status="removida"
+                            rotulo={`Remover ${n.item}`}
+                            pergunta={`Remover "${n.item}"? Ele sai da lista pública e não volta pela tela.`}
+                          >
+                            Remover
+                          </Acao>
+                        )}
+                      </div>
+                      <FormOrigem
+                        entidade="necessidade"
+                        id={n.id}
+                        origem={n.origem}
+                        fonte={n.fonte}
+                      />
+                    </li>
+                  ))}
+                </ul>
               </div>
             </details>
           ))}
