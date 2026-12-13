@@ -14,6 +14,8 @@ A **COINPEL** organiza o que **chega** à Defesa Civil (mensagens do WhatsApp). 
 
 Criados durante o evento, com tipo **ponto de coleta**, **área em recuperação** ou **alojamento** (casos extremos). Cada um tem endereço ou coordenada, foto, autor, necessidades de itens (com meta), tarefas com vagas e um selo de confiança.
 
+**Endereço de afetado nunca é público (DEC-14).** Ponto de coleta mostra o endereço completo; área em recuperação mostra rua e bairro, sem número; alojamento mostra só o bairro. Quem foi afetado e precisa de algo é orientado a **retirar no ponto de coleta mais próximo**, sem informar onde mora.
+
 ### Perfis
 
 1. **Quem quer ajudar:** vê, reserva, entrega ou comparece. Para doar basta nome e telefone.
@@ -69,18 +71,19 @@ Dinheiro/Pix, organizar mensagens do WhatsApp (a COINPEL já faz), cadastro pré
 
 ### P0 — precisa funcionar na demonstração
 
-| ID    | Requisito                                                                                                                            |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| RF-01 | Informante verificado cria um **local de ajuda** (tipo, endereço ou coordenada, foto).                                               |
-| RF-02 | Coordenador abre uma **necessidade** com item, quantidade-meta e validade.                                                           |
-| RF-03 | Cidadão vê no mapa e na lista o que falta, com barra de progresso e selo de confiança do local.                                      |
-| RF-04 | Cidadão **reserva** parte de uma necessidade e recebe QR e código de 6 dígitos, com endereço.                                        |
-| RF-05 | Coordenador **confirma a entrega** por QR ou código; a meta avança.                                                                  |
-| RF-06 | A necessidade sai da lista pública ao atingir a meta, ao expirar ou ao ser pausada.                                                  |
-| RF-07 | Defesa Civil vê todos os locais e **pausa, edita ou remove** qualquer local, necessidade ou tarefa, sem aprovação prévia dos demais. |
-| RF-08 | Necessidade de **medicamento** nunca aparece na lista pública nem para doadores; só a Defesa Civil a vê.                             |
-| RF-09 | Todo dado exibido indica se é **real, simulado ou pendente de validação**; dados de demonstração são marcados como simulados.        |
-| RF-17 | **Assistente de IA** no início do site responde como doar ou ser voluntário, com as regras da Defesa Civil e plano B por FAQ.        |
+| ID    | Requisito                                                                                                                                               |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RF-01 | Informante verificado cria um **local de ajuda** (tipo, endereço ou coordenada, foto).                                                                  |
+| RF-02 | Coordenador abre uma **necessidade** com item, quantidade-meta e validade.                                                                              |
+| RF-03 | Cidadão vê no mapa e na lista o que falta, com barra de progresso e selo de confiança do local.                                                         |
+| RF-04 | Cidadão **reserva** parte de uma necessidade e recebe QR e código de 6 dígitos, com endereço.                                                           |
+| RF-05 | Coordenador **confirma a entrega** por QR ou código; a meta avança.                                                                                     |
+| RF-06 | A necessidade sai da lista pública ao atingir a meta, ao expirar ou ao ser pausada.                                                                     |
+| RF-07 | Defesa Civil vê todos os locais e **pausa, edita ou remove** qualquer local, necessidade ou tarefa, sem aprovação prévia dos demais.                    |
+| RF-08 | Necessidade de **medicamento** nunca aparece na lista pública nem para doadores; só a Defesa Civil a vê.                                                |
+| RF-09 | Todo dado exibido indica se é **real, simulado ou pendente de validação**; dados de demonstração são marcados como simulados.                           |
+| RF-17 | **Assistente de IA** no início do site responde como doar ou ser voluntário, com as regras da Defesa Civil e plano B por FAQ.                           |
+| RF-18 | **Privacidade dos afetados**: nenhuma rota pública mostra endereço de afetado; quem precisa de ajuda é levado ao ponto de coleta mais próximo (DEC-14). |
 
 ### P1 — se o P0 estiver estável
 
@@ -100,22 +103,23 @@ Dinheiro/Pix, organizar mensagens do WhatsApp (a COINPEL já faz), cadastro pré
 
 Execute cada critério antes de marcar o requisito como concluído.
 
-| Req   | Critério                                                                                                                                                                                                                                                                                                         |
-| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| RF-01 | Dado um informante autenticado, ao enviar tipo, localização e foto, o local aparece no mapa com autor e selo "Informado". Sem foto ou sem login, a criação é rejeitada com mensagem de erro.                                                                                                                     |
-| RF-02 | Necessidade exige item, meta > 0 e validade futura. Valores inválidos são rejeitados.                                                                                                                                                                                                                            |
-| RF-03 | A lista mostra apenas necessidades ativas (não expiradas, não pausadas, meta não atingida), ordenadas por urgência (DEC-08) e depois por distância quando houver localização.                                                                                                                                    |
-| RF-04 | Reservar mais que o saldo (meta − reservado − entregue) é rejeitado, inclusive com duas reservas concorrentes. Cada reserva gera QR e código únicos.                                                                                                                                                             |
-| RF-05 | Escanear ou digitar um código válido confirma a reserva uma única vez. Reutilizar o mesmo código não aumenta a meta. Só o coordenador do local confirma.                                                                                                                                                         |
-| RF-06 | Ao atingir a meta, expirar ou pausar, o item some da lista pública sem ação manual (exceto a pausa). O saldo exibido nunca é negativo.                                                                                                                                                                           |
-| RF-07 | Perfil Defesa Civil altera ou remove qualquer item; as ações ficam registradas (quem, quando, o quê). Um informante que teve locais removidos perde a permissão de criar.                                                                                                                                        |
-| RF-08 | Anônimo e doador autenticado não recebem necessidades de medicamento por nenhuma rota. Isso é imposto por RLS, não só pela interface.                                                                                                                                                                            |
-| RF-09 | Nenhuma tela da demonstração apresenta dado simulado sem o rótulo "simulado"; dados reais citam a fonte e a data, com os textos da DEC-09.                                                                                                                                                                       |
-| RF-17 | Na tela inicial, uma pergunta sobre como doar ou ser voluntário recebe resposta em até 10 s. Pedidos de remédio ou Pix são recusados com orientação. Sem chave, com a API fora ou com o banco fora, a resposta vem do FAQ, sem erro na tela. CPF, telefone e e-mail são removidos antes de sair para o provedor. |
+| Req   | Critério                                                                                                                                                                                                                                                                                                                                                 |
+| ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| RF-01 | Dado um informante autenticado, ao enviar tipo, localização e foto, o local aparece no mapa com autor e selo "Informado". Sem foto ou sem login, a criação é rejeitada com mensagem de erro.                                                                                                                                                             |
+| RF-02 | Necessidade exige item, meta > 0 e validade futura. Valores inválidos são rejeitados.                                                                                                                                                                                                                                                                    |
+| RF-03 | A lista mostra apenas necessidades ativas (não expiradas, não pausadas, meta não atingida), ordenadas por urgência (DEC-08) e depois por distância quando houver localização.                                                                                                                                                                            |
+| RF-04 | Reservar mais que o saldo (meta − reservado − entregue) é rejeitado, inclusive com duas reservas concorrentes. Cada reserva gera QR e código únicos.                                                                                                                                                                                                     |
+| RF-05 | Escanear ou digitar um código válido confirma a reserva uma única vez. Reutilizar o mesmo código não aumenta a meta. Só o coordenador do local confirma.                                                                                                                                                                                                 |
+| RF-06 | Ao atingir a meta, expirar ou pausar, o item some da lista pública sem ação manual (exceto a pausa). O saldo exibido nunca é negativo.                                                                                                                                                                                                                   |
+| RF-07 | Perfil Defesa Civil altera ou remove qualquer item; as ações ficam registradas (quem, quando, o quê). Um informante que teve locais removidos perde a permissão de criar.                                                                                                                                                                                |
+| RF-08 | Anônimo e doador autenticado não recebem necessidades de medicamento por nenhuma rota. Isso é imposto por RLS, não só pela interface.                                                                                                                                                                                                                    |
+| RF-09 | Nenhuma tela da demonstração apresenta dado simulado sem o rótulo "simulado"; dados reais citam a fonte e a data, com os textos da DEC-09.                                                                                                                                                                                                               |
+| RF-17 | Na tela inicial, uma pergunta sobre como doar ou ser voluntário recebe resposta em até 10 s. Pedidos de remédio ou Pix são recusados com orientação. Sem chave, com a API fora ou com o banco fora, a resposta vem do FAQ, sem erro na tela. CPF, telefone e e-mail são removidos antes de sair para o provedor.                                         |
+| RF-18 | Anônimo e doador autenticado recebem zero números de casa de área em recuperação e zero endereços ou coordenadas exatas de alojamento, por qualquer rota (banco, telas, mapa, busca, assistente e logs); a regra é imposta no banco. Quem diz precisar de ajuda (tela ou assistente) vê a orientação da DEC-14 com o ponto de coleta ativo mais próximo. |
 
 ### Não funcionais
 
-- **Privacidade:** CPF e telefone só são lidos por quem precisa (Defesa Civil); nunca em páginas públicas, logs ou APIs a doadores.
+- **Privacidade:** CPF e telefone só são lidos por quem precisa (Defesa Civil); nunca em páginas públicas, logs ou APIs a doadores. Endereço de afetado segue a DEC-14.
 - **Segurança:** RLS em todas as tabelas expostas; `service_role` nunca vai ao cliente nem ao repositório; validação de entrada no servidor.
 - **Celular primeiro:** fluxos funcionam em 375 px, com estados de carregamento, vazio, erro e sem conexão.
 - **Reprodutibilidade:** a demonstração roda a partir do README, com dados semente simulados e sem depender de serviço externo imprevisível.
@@ -172,6 +176,22 @@ Os passos 5 a 7 entram se o P1 estiver estável.
   - Q4 continua aberta para a Defesa Civil confirmar.
 
 - **DEC-13 ONGs e paróquias** (2026-12-12, responde Q2): podem ser **pontos de coleta**, com um responsável cadastrado como informante (nome, CPF e foto), seguindo as mesmas regras e selos de qualquer local.
+
+- **DEC-14 Privacidade dos afetados** (2026-12-12, RF-18): **o endereço de quem foi afetado nunca é divulgado**; quem precisa de ajuda retira no ponto de coleta mais próximo.
+  - **Centro de distribuição = ponto de coleta.** O mesmo ponto que recebe doações entrega a quem precisa; não há tipo novo de local.
+  - **O que o público (anônimo e doador) vê, por tipo:**
+
+    | Tipo                | Endereço público             | Mapa                            | Quem vê o endereço completo  |
+    | ------------------- | ---------------------------- | ------------------------------- | ---------------------------- |
+    | Ponto de coleta     | Completo                     | Pino exato                      | Todos                        |
+    | Área em recuperação | Rua e bairro, **sem número** | Pino na rua (sem casa)          | Defesa Civil e coordenadores |
+    | Alojamento          | **Só o bairro**              | Sem pino exato (área do bairro) | Defesa Civil e coordenadores |
+
+  - **Doação para alojamento** é entregue no ponto de coleta mais próximo, nunca direto no alojamento.
+  - **Tarefa em área em recuperação:** o ponto de encontro é um lugar público (esquina, praça), nunca a casa de um morador; nome de morador não aparece.
+  - **Texto da orientação** (tela e assistente), a quem diz precisar de ajuda: "Para proteger quem foi atingido, não pedimos nem mostramos endereços de pessoas afetadas. Você pode retirar o que precisa no ponto de coleta mais próximo: {nome} · {endereço} · a {distância}." Se não houver ponto ativo: "No momento não há ponto de coleta ativo perto de você. Ligue para a Defesa Civil: 199."
+  - **Assistente:** nunca pede, repete nem guarda endereço de afetado; responde com a orientação acima.
+  - **Imposto no banco** (coluna/RLS e RPC), não só na tela, como o RF-08 faz com medicamento.
 
 ### Perguntas em aberto
 
@@ -236,6 +256,7 @@ Tudo é TypeScript (`strict`); sem `.js`/`.jsx`, exceto configs. Por domínio: `
 | RF-08 | Coberto     | —                                                                                                                                                            |
 | RF-09 | **Parcial** | Detalhe do local usa os textos da DEC-09; mapa, Defesa Civil e transparência ainda mostram os rótulos antigos de `ORIGEM` (Felipe)                           |
 | RF-17 | Coberto     | Chat na tela inicial (#61), testado num navegador a 375 px; `GEMINI_API_KEY` já está na Vercel (resposta com `fonte: ia`)                                    |
+| RF-18 | **Aberto**  | Regra decidida (DEC-14). Banco: endereço por tipo e busca do ponto mais próximo (Ramiro); telas (Felipe); assistente (Miguel); testes e seed (Victor)        |
 
 ### Situação do P1 (2026-12-12, depois de #54 a #62)
 
