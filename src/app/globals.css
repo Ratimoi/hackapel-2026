@@ -30,7 +30,7 @@
   --mudo: #5c6269;
   --suave: #8a8f96;
   --areia: #efebe3; /* Areia: fundo quente, a lembrança do pós-enchente */
-  --fundo: var(--areia);
+  --fundo: var(--papel);
   --papel: #f6f7f8;
   --linha: rgba(20, 30, 50, 0.1);
   --sombra: 0 12px 40px rgba(30, 45, 70, 0.14);
