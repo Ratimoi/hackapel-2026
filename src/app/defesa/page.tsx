@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { verificarInformante } from "./actions";
+import { FormOrigem } from "./origem";
 import { VerCpf } from "./ver-cpf";
 import {
   alterarStatusLocal,
@@ -92,7 +93,7 @@ async function Painel() {
     supabase
       .from("locais")
       .select(
-        "id, nome, tipo, status, selo, origem, fonte, verificado_em, autor_nome, necessidades(id, item, categoria, meta, entregue, status, origem)",
+        "id, nome, tipo, status, selo, origem, fonte, verificado_em, autor_nome, necessidades(id, item, categoria, meta, entregue, status, origem, fonte, verificado_em)",
       )
       .order("criado_em", { ascending: false }),
     supabase
@@ -138,6 +139,12 @@ async function Painel() {
                 </Acao>
               )}
             </div>
+            <FormOrigem
+              entidade="local"
+              id={l.id}
+              origem={l.origem}
+              fonte={l.fonte}
+            />
             <ul className="mt-3 flex flex-col gap-2">
               {l.necessidades.map((n) => (
                 <li key={n.id} className="rounded-2xl bg-papel p-3 text-sm">
@@ -146,6 +153,9 @@ async function Painel() {
                     {n.categoria === "medicamento" &&
                       " · medicamento (privado)"}
                   </p>
+                  <div className="mt-1.5">
+                    <Pilula tom={tomOrigem(n)}>{rotuloOrigem(n)}</Pilula>
+                  </div>
                   <div className="mt-2 flex flex-wrap gap-2">
                     <Acao
                       action={alterarStatusNecessidade}
@@ -164,6 +174,12 @@ async function Painel() {
                       </Acao>
                     )}
                   </div>
+                  <FormOrigem
+                    entidade="necessidade"
+                    id={n.id}
+                    origem={n.origem}
+                    fonte={n.fonte}
+                  />
                 </li>
               ))}
             </ul>
