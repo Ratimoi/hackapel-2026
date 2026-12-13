@@ -14,7 +14,7 @@ export async function TelaMapa({
     supabase
       .from("locais")
       .select(
-        "id, nome, tipo, endereco, lat, lng, selo, origem, fonte, verificado_em, necessidades(id, item, meta, entregue, reservado, validade)",
+        "id, nome, tipo, endereco, foto_path, lat, lng, selo, origem, fonte, verificado_em, necessidades(id, item, meta, entregue, reservado, validade)",
       )
       .order("criado_em", { ascending: false }),
     supabase.rpc("necessidades_ativas", {
@@ -42,6 +42,11 @@ export async function TelaMapa({
         nome: l.nome,
         tipo: l.tipo,
         endereco: l.endereco,
+        fotoUrl:
+          l.tipo !== "alojamento" && l.foto_path
+            ? supabase.storage.from("locais-fotos").getPublicUrl(l.foto_path)
+                .data.publicUrl
+            : null,
         lat: l.lat,
         lng: l.lng,
         selo: l.selo,
