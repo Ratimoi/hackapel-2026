@@ -1,7 +1,12 @@
 "use client";
 
 import { useActionState } from "react";
-import { confirmarEntrega, criarNecessidade } from "../actions";
+import {
+  confirmarEntrega,
+  criarNecessidade,
+  editarLocal,
+  editarNecessidade,
+} from "../actions";
 import { Aviso, Campo, botaoCls, inputCls } from "@/components/ui";
 import type { FormState } from "@/lib/form";
 
@@ -81,5 +86,120 @@ export function FormConfirmar() {
         {pending ? "Confirmando…" : "Confirmar entrega"}
       </button>
     </form>
+  );
+}
+
+const resumoCls =
+  "flex min-h-11 cursor-pointer items-center text-sm font-semibold text-azul";
+
+/** RF-07: edição do local, só para a Defesa Civil. */
+export function FormEditarLocal({
+  local,
+}: {
+  local: {
+    id: string;
+    nome: string;
+    endereco: string;
+    selo: string;
+    simulado: boolean;
+  };
+}) {
+  const [state, action, pending] = useActionState(editarLocal, inicial);
+  return (
+    <details>
+      <summary className={resumoCls}>Editar local</summary>
+      <form action={action} className="mt-2 flex flex-col gap-3">
+        <input type="hidden" name="id" value={local.id} />
+        <Campo rotulo="Nome">
+          <input
+            name="nome"
+            required
+            minLength={3}
+            maxLength={120}
+            defaultValue={local.nome}
+            className={inputCls}
+          />
+        </Campo>
+        <Campo rotulo="Endereço">
+          <input
+            name="endereco"
+            maxLength={200}
+            defaultValue={local.endereco}
+            className={inputCls}
+          />
+        </Campo>
+        <Campo rotulo="Selo">
+          <select name="selo" defaultValue={local.selo} className={inputCls}>
+            <option value="informado">Informado</option>
+            <option value="comunidade">Confirmado pela comunidade</option>
+            <option value="defesa_civil" disabled={local.simulado}>
+              Confirmado pela Defesa Civil
+              {local.simulado ? " (não vale para dado simulado)" : ""}
+            </option>
+          </select>
+        </Campo>
+        <Aviso erro={state.error} mensagem={state.message} />
+        <button disabled={pending} className={botaoCls}>
+          {pending ? "Salvando…" : "Salvar local"}
+        </button>
+      </form>
+    </details>
+  );
+}
+
+/** RF-07: edição do pedido, para Defesa Civil e coordenação do local. */
+export function FormEditarNecessidade({
+  necessidade,
+  minimo,
+}: {
+  necessidade: { id: string; item: string; meta: number };
+  /** Reservado + entregue: a meta não pode ficar abaixo disso. */
+  minimo: number;
+}) {
+  const [state, action, pending] = useActionState(editarNecessidade, inicial);
+  return (
+    <details>
+      <summary className={resumoCls}>Editar pedido</summary>
+      <form action={action} className="mt-2 flex flex-col gap-3">
+        <input type="hidden" name="id" value={necessidade.id} />
+        <Campo rotulo="Item">
+          <input
+            name="item"
+            required
+            minLength={2}
+            maxLength={120}
+            defaultValue={necessidade.item}
+            className={inputCls}
+          />
+        </Campo>
+        <div className="grid grid-cols-2 gap-3">
+          <Campo rotulo="Meta">
+            <input
+              name="meta"
+              type="number"
+              min={Math.max(1, minimo)}
+              required
+              inputMode="numeric"
+              defaultValue={necessidade.meta}
+              className={inputCls}
+            />
+          </Campo>
+          <Campo rotulo="Vale por mais (horas)">
+            <input
+              name="horas"
+              type="number"
+              min={1}
+              inputMode="numeric"
+              placeholder="Manter"
+              className={inputCls}
+            />
+          </Campo>
+        </div>
+        <Aviso erro={state.error} mensagem={state.message} />
+        <button disabled={pending} className={botaoCls}>
+          {pending ? "Salvando…" : "Salvar pedido"}
+        </button>
+      </form>
+    </details>
   );
 }

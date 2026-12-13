@@ -3,7 +3,12 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { alterarStatusNecessidade } from "../actions";
 import { ConfirmarComunidade } from "./confirmar";
-import { FormConfirmar, FormNecessidade } from "./painel";
+import {
+  FormConfirmar,
+  FormEditarLocal,
+  FormEditarNecessidade,
+  FormNecessidade,
+} from "./painel";
 import { Icone, Selo } from "@/components/local-ui";
 import { botaoSecCls } from "@/components/ui";
 import { rotuloExpira } from "@/lib/formato";
@@ -241,6 +246,12 @@ async function Detalhe({ id }: { id: string }) {
                     </button>
                   </form>
                 )}
+                {coordena && n.status !== "removida" && (
+                  <FormEditarNecessidade
+                    necessidade={{ id: n.id, item: n.item, meta: n.meta }}
+                    minimo={n.reservado + n.entregue}
+                  />
+                )}
               </article>
             );
           })}
@@ -264,6 +275,17 @@ async function Detalhe({ id }: { id: string }) {
         {coordena && (
           <section className="vidro flex flex-col gap-6 rounded-[28px] p-[22px]">
             <h2 className="text-base font-bold">Coordenação do local</h2>
+            {papel === "defesa_civil" && (
+              <FormEditarLocal
+                local={{
+                  id: local.id,
+                  nome: local.nome,
+                  endereco: completo?.r_endereco ?? local.endereco ?? "",
+                  selo: local.selo,
+                  simulado: local.origem === "simulado",
+                }}
+              />
+            )}
             <FormConfirmar />
             <FormNecessidade local={local.id} />
           </section>
